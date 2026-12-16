@@ -9,6 +9,7 @@ Endereço: https://semedviseu-ai.github.io/
 | EI-…… | Educação Infantil (diario-ei) |
 | CI-…… | Ciclo de Alfabetização, 1º ao 3º ano (diario-ciclo) |
 | 45-…… | 4º e 5º ano (diario-45) |
+| 69-…… | 6º ao 9º ano, um código por turma e componente (diario-69) |
 
 - Com só as 6 letras, a página pergunta à central de qual etapa é o código (precisa de internet).
 - "Minhas turmas neste aparelho" mostra as turmas de todas as etapas já abertas no aparelho.
@@ -22,3 +23,4 @@ Mude `VERSAO` no index.html e no sw.js (portal-v…) e suba os dois.
 
 ## Versões
 - 1.0.0: página de entrada única, reconhece a etapa pelo código, lista as turmas do aparelho, instala como aplicativo, funciona sem internet.
+- 1.1.0: inclui o Diário do 6º ao 9º ano.
