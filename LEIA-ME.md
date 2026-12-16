@@ -1,0 +1,24 @@
+# Diário de Classe – página de entrada (SEMED Viseu)
+
+Endereço: https://semedviseu-ai.github.io/
+
+É a porta única dos diários de classe. O professor digita o código da turma e o sistema abre o diário da etapa certa:
+
+| Código | Diário |
+| --- | --- |
+| EI-…… | Educação Infantil (diario-ei) |
+| CI-…… | Ciclo de Alfabetização, 1º ao 3º ano (diario-ciclo) |
+| 45-…… | 4º e 5º ano (diario-45) |
+
+- Com só as 6 letras, a página pergunta à central de qual etapa é o código (precisa de internet).
+- "Minhas turmas neste aparelho" mostra as turmas de todas as etapas já abertas no aparelho.
+- Instalando esta página, o professor tem um ícone só, "Diário de Classe", para todas as etapas.
+
+Este repositório precisa se chamar exatamente **semedviseu-ai.github.io**, para o endereço ser a raiz da conta.
+Aqui não ficam dados nem senhas.
+
+## Versão nova
+Mude `VERSAO` no index.html e no sw.js (portal-v…) e suba os dois.
+
+## Versões
+- 1.0.0: página de entrada única, reconhece a etapa pelo código, lista as turmas do aparelho, instala como aplicativo, funciona sem internet.
