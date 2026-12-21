@@ -63,19 +63,20 @@ li small{color:var(--mut)}
   <div class="card">
     <h2>Conhecer o diário</h2>
     <p class="sub">Abra o diário da etapa e toque em "Experimentar com uma turma de demonstração".</p>
-    <div class="etapas"><a href="diario-ei/">Educação Infantil</a><a href="diario-ciclo/">1º ao 3º ano</a><a href="diario-45/">4º e 5º ano</a><a href="diario-69/">6º ao 9º ano</a><a href="diario-eja/">EJA 1ª e 2ª etapa</a></div>
+    <div class="etapas"><a href="diario-ei/">Educação Infantil</a><a href="diario-ciclo/">1º ao 3º ano</a><a href="diario-45/">4º e 5º ano</a><a href="diario-69/">6º ao 9º ano</a><a href="diario-eja/">EJA 1ª e 2ª etapa</a><a href="diario-eja34/">EJA 3ª e 4ª etapa</a></div>
   </div>
   <p class="rodape">Escolas e técnicos: <a href="monitoramento/">Monitoramento Escolar</a><br><span id="ver"></span></p>
 </main>
 <script>
-const VERSAO = '1.2.0';
+const VERSAO = '1.3.0';
 const URL_CENTRAL = 'https://script.google.com/macros/s/AKfycbwWKGQA3d97Cjx8nGysDag8VgatVOI5wv9RW7K3mxKoeiEboEWoJEZEMzocmrs3el6V/exec';
 const ETAPAS = [
   { prefixo:'EI', url:'diario-ei/', chave:'diarioEI.v1', acao:'abrirTurmaDiario', nome:'Educação Infantil' },
   { prefixo:'CI', url:'diario-ciclo/', chave:'diarioCiclo.v1', acao:'abrirTurmaCiclo', nome:'Ciclo de Alfabetização (1º ao 3º ano)' },
   { prefixo:'45', url:'diario-45/', chave:'diario45.v1', acao:'abrirTurma45', nome:'4º e 5º ano' },
   { prefixo:'69', url:'diario-69/', chave:'diario69.v1', acao:'abrirTurma69', nome:'6º ao 9º ano' },
-  { prefixo:'EJ', url:'diario-eja/', chave:'diarioEJA.v1', acao:'abrirTurmaEJA', nome:'EJA 1ª e 2ª etapa' }];
+  { prefixo:'EJ', url:'diario-eja/', chave:'diarioEJA.v1', acao:'abrirTurmaEJA', nome:'EJA 1ª e 2ª etapa' },
+  { prefixo:'E3', url:'diario-eja34/', chave:'diarioEJA34.v1', acao:'abrirTurmaEJA34', nome:'EJA 3ª e 4ª etapa' }];
 const $ = s => document.querySelector(s);
 const esc = s => String(s==null?'':s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 
@@ -97,7 +98,7 @@ async function entrar(){
   const m = $('#msg'); m.className='msg'; const r = ler($('#cod').value);
   if(!r){ m.className='msg erro'; m.textContent='Digite as 6 letras e números do código.'; return; }
   if(r.e){ ir(r.e, r.codigo); return; }
-  if(!navigator.onLine){ m.className='msg erro'; m.textContent='Sem internet: digite o código com a etapa na frente (EI, CI, 45, 69 ou EJ), como veio na mensagem da escola.'; return; }
+  if(!navigator.onLine){ m.className='msg erro'; m.textContent='Sem internet: digite o código com a etapa na frente (EI, CI, 45, 69, EJ ou E3), como veio na mensagem da escola.'; return; }
   m.textContent='Procurando a turma…'; $('#ok').disabled=true;
   try{
     for(const e of ETAPAS){ const c=e.prefixo+'-'+r.c6; if(await existe(e, c)){ m.textContent='Turma encontrada: '+e.nome+'. Abrindo…'; ir(e, c); return; } }

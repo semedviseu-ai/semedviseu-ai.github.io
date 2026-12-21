@@ -25,3 +25,4 @@ Mude `VERSAO` no index.html e no sw.js (portal-v…) e suba os dois.
 - 1.0.0: página de entrada única, reconhece a etapa pelo código, lista as turmas do aparelho, instala como aplicativo, funciona sem internet.
 - 1.1.0: inclui o Diário do 6º ao 9º ano.
 - 1.2.0: inclui o diário da EJA 1ª e 2ª etapa (códigos EJ-…).
+- 1.3.0: EJA 3ª e 4ª etapa (códigos E3-…).
