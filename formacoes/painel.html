@@ -1,0 +1,2020 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>Formações e Certificados — SEMED Viseu</title>
+<link rel="stylesheet" href="fontes.css">
+<link rel="stylesheet" href="icones.css"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icone-192.png">
+<script src="chart.js"></script>
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+:root {
+  --navy:      #0d2e1a;
+  --navy2:     #164028;
+  --blue:      #1a6b3a;
+  --blue2:     #218a4a;
+  --blue-lt:   #c3e6cd;
+  --blue-pale: #eaf5ee;
+  --gold:      #f59e0b;
+  --gold-lt:   #fef3c7;
+  --green:     #059669;
+  --green-lt:  #d1fae5;
+  --red:       #dc2626;
+  --red-lt:    #fee2e2;
+  --orange:    #ea580c;
+  --orange-lt: #ffedd5;
+  --purple:    #7c3aed;
+  --purple-lt: #ede9fe;
+  --cyan:      #0891b2;
+  --cyan-lt:   #cffafe;
+  --gray:      #6b7280;
+  --gray-lt:   #f3f4f6;
+  --border:    #e5e7eb;
+  --text:      #111827;
+  --text2:     #374151;
+  --muted:     #6b7280;
+  --white:     #ffffff;
+  --bg:        #f1f5f9;
+  --card:      #ffffff;
+  --sidebar-w: 260px;
+  --header-h:  64px;
+  --r:         12px;
+  --rs:        8px;
+  --shadow:    0 1px 3px rgba(0,0,0,.08), 0 4px 16px rgba(0,0,0,.06);
+  --shadow2:   0 4px 24px rgba(0,0,0,.12);
+  --tap:       42px;
+  --font:      'DM Sans', sans-serif;
+  --font2:     'Sora', sans-serif;
+}
+html { font-size: 15px; }
+body { font-family: var(--font); background: var(--bg); color: var(--text); -webkit-text-size-adjust: 100%; }
+a { text-decoration: none; }
+button { cursor: pointer; font-family: var(--font); }
+input, select, textarea { font-family: var(--font); }
+table { border-collapse: collapse; }
+::-webkit-scrollbar { width: 5px; height: 5px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: #c4c9d4; border-radius: 4px; }
+
+@keyframes fadeIn { from { opacity:0; transform:translateY(8px); } to { opacity:1; transform:none; } }
+@keyframes spin   { to { transform: rotate(360deg); } }
+
+/* ── LOGIN ── */
+#login-screen {
+  min-height: 100vh;
+  background: linear-gradient(135deg, #0a2016 0%, #0d2e1a 50%, #164028 100%);
+  display: flex; align-items: center; justify-content: center;
+  position: relative; overflow: hidden;
+}
+#login-screen::before {
+  content: ''; position: absolute; inset: 0;
+  background:
+    radial-gradient(ellipse 60% 40% at 20% 80%, rgba(26,107,58,.3) 0%, transparent 60%),
+    radial-gradient(ellipse 50% 50% at 80% 20%, rgba(245,158,11,.15) 0%, transparent 60%);
+  pointer-events: none;
+}
+.login-pattern { position: absolute; inset: 0; background-image: radial-gradient(rgba(255,255,255,.04) 1px, transparent 1px); background-size: 32px 32px; pointer-events: none; }
+.login-box { background: rgba(255,255,255,.97); border-radius: 20px; padding: 48px 44px; width: min(420px, calc(100vw - 32px)); box-shadow: 0 32px 80px rgba(0,0,0,.35); animation: fadeIn .5s ease; position: relative; z-index: 1; }
+.login-logo-area { text-align: center; margin-bottom: 32px; }
+.login-logo-area img { height: 60px; margin-bottom: 10px; object-fit: contain; }
+.login-brand { font-family: var(--font2); font-size: 20px; font-weight: 800; color: var(--navy); line-height: 1.2; }
+.login-sub   { font-size: 13px; color: var(--muted); margin-top: 4px; }
+.login-title { font-family: var(--font2); font-size: 16px; font-weight: 700; color: var(--text2); margin-bottom: 24px; padding-bottom: 16px; border-bottom: 1px solid var(--border); }
+.lf { margin-bottom: 16px; }
+.lf label { display: block; font-size: 12px; font-weight: 600; color: var(--muted); text-transform: uppercase; letter-spacing: .4px; margin-bottom: 6px; }
+.lf .inp-wrap { position: relative; }
+.lf .inp-wrap i { position: absolute; left: 14px; top: 50%; transform: translateY(-50%); color: var(--muted); font-size: 14px; }
+.lf input { width: 100%; padding: 12px 14px 12px 40px; border: 1.5px solid var(--border); border-radius: var(--rs); font-size: 15px; transition: .2s; min-height: var(--tap); background: var(--gray-lt); }
+.lf input:focus { outline: none; border-color: var(--blue2); background: #fff; box-shadow: 0 0 0 3px rgba(26,107,58,.12); }
+.btn-login { width: 100%; padding: 14px; background: linear-gradient(135deg, #1a6b3a 0%, #218a4a 100%); color: #fff; border: none; border-radius: var(--rs); font-size: 15px; font-weight: 700; margin-top: 8px; transition: .2s; min-height: var(--tap); letter-spacing: .3px; }
+.btn-login:hover { transform: translateY(-1px); box-shadow: 0 6px 20px rgba(26,107,58,.4); }
+.login-err { background: var(--red-lt); color: var(--red); border-radius: var(--rs); padding: 10px 14px; font-size: 13px; font-weight: 500; margin-top: 12px; display: none; text-align: center; }
+
+/* ── APP SHELL ── */
+#app { display: none; min-height: 100vh; }
+
+/* ── SIDEBAR ── */
+#sidebar { position: fixed; top: 0; left: 0; width: var(--sidebar-w); height: 100vh; background: var(--navy); display: flex; flex-direction: column; z-index: 100; overflow-y: auto; transition: transform .3s cubic-bezier(.4,0,.2,1); }
+.sb-logo { padding: 16px 14px 14px; border-bottom: 1px solid rgba(255,255,255,.1); display: flex; flex-direction: column; align-items: center; gap: 8px; }
+.sb-logo img { height: 48px; max-width: 100%; object-fit: contain; filter: brightness(0) invert(1); }
+.sb-logo-txt .t1 { font-family: var(--font2); font-size: 12px; font-weight: 700; color: rgba(255,255,255,.9); text-align: center; line-height: 1.3; }
+.sb-logo-txt .t2 { font-size: 10px; color: rgba(255,255,255,.45); margin-top: 2px; text-align: center; }
+.sb-user { padding: 14px 16px; display: flex; align-items: center; gap: 10px; background: rgba(255,255,255,.06); border-bottom: 1px solid rgba(255,255,255,.08); }
+.sb-avatar { width: 36px; height: 36px; border-radius: 50%; flex-shrink: 0; background: linear-gradient(135deg, var(--blue2), var(--gold)); display: flex; align-items: center; justify-content: center; font-family: var(--font2); font-size: 14px; font-weight: 700; color: #fff; }
+.sb-user-info .u-name { font-size: 13px; font-weight: 600; color: #fff; }
+.sb-user-info .u-role { font-size: 10px; color: rgba(255,255,255,.5); text-transform: uppercase; letter-spacing: .5px; }
+.sb-nav { padding: 12px 10px; flex: 1; }
+.sb-section { font-size: 9px; font-weight: 700; color: rgba(255,255,255,.3); text-transform: uppercase; letter-spacing: 1px; padding: 12px 10px 6px; }
+.nav-item { display: flex; align-items: center; gap: 10px; padding: 10px 12px; border-radius: 10px; margin-bottom: 2px; color: rgba(255,255,255,.65); font-size: 13.5px; font-weight: 500; cursor: pointer; transition: .15s; border: none; background: none; width: 100%; text-align: left; position: relative; }
+.nav-item i { font-size: 15px; width: 18px; text-align: center; flex-shrink: 0; }
+.nav-item:hover { background: rgba(255,255,255,.08); color: #fff; }
+.nav-item.active { background: rgba(26,107,58,.4); color: #fff; font-weight: 600; }
+.nav-item.active i { color: #86efac; }
+.nav-badge { position: absolute; right: 10px; background: var(--red); color: #fff; border-radius: 20px; font-size: 10px; font-weight: 700; padding: 1px 6px; min-width: 18px; text-align: center; }
+.sb-footer { padding: 12px 10px; border-top: 1px solid rgba(255,255,255,.08); }
+.btn-logout { display: flex; align-items: center; gap: 9px; padding: 10px 12px; border-radius: 10px; color: rgba(255,255,255,.5); font-size: 13px; background: none; border: none; width: 100%; transition: .15s; }
+.btn-logout:hover { background: rgba(220,38,38,.2); color: #f87171; }
+#sb-overlay { display: none; position: fixed; inset: 0; background: rgba(0,0,0,.5); z-index: 99; }
+
+/* ── MAIN ── */
+#main { margin-left: var(--sidebar-w); min-height: 100vh; display: flex; flex-direction: column; }
+#header { height: var(--header-h); background: var(--white); border-bottom: 1px solid var(--border); display: flex; align-items: center; padding: 0 24px; gap: 16px; position: sticky; top: 0; z-index: 50; box-shadow: 0 1px 4px rgba(0,0,0,.06); }
+#sb-toggle { display: none; background: none; border: none; color: var(--text2); font-size: 20px; padding: 4px; }
+.hdr-title { font-family: var(--font2); font-size: 17px; font-weight: 700; color: var(--navy); flex: 1; }
+.hdr-actions { display: flex; align-items: center; gap: 8px; }
+.hdr-btn { width: 36px; height: 36px; border-radius: 10px; border: 1px solid var(--border); background: #fff; display: flex; align-items: center; justify-content: center; color: var(--gray); font-size: 15px; transition: .15s; }
+.hdr-btn:hover { background: var(--gray-lt); color: var(--text); }
+.hdr-date { font-size: 12px; color: var(--muted); white-space: nowrap; }
+#content { padding: 24px; flex: 1; }
+.section { display: none; animation: fadeIn .3s ease; }
+.section.active { display: block; }
+.page-title { font-family: var(--font2); font-size: 22px; font-weight: 800; color: var(--navy); margin-bottom: 20px; display: flex; align-items: center; gap: 10px; }
+.page-title i { font-size: 20px; color: var(--blue2); }
+
+/* ── CARDS ── */
+.card { background: var(--card); border-radius: var(--r); box-shadow: var(--shadow); border: 1px solid var(--border); }
+.card-pad { padding: 20px; }
+.card-head { padding: 16px 20px; border-bottom: 1px solid var(--border); display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+.card-head-title { font-family: var(--font2); font-size: 14px; font-weight: 700; color: var(--navy); }
+.card-body { padding: 20px; }
+
+/* ── STAT CARDS ── */
+.stats-grid   { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-bottom: 20px; }
+.stats-grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-bottom: 20px; }
+.stat-card { border-radius: var(--r); padding: 20px; display: flex; align-items: flex-start; gap: 14px; border: 1px solid var(--border); background: var(--white); box-shadow: var(--shadow); transition: .2s; }
+.stat-card:hover { transform: translateY(-2px); box-shadow: var(--shadow2); }
+.stat-icon { width: 48px; height: 48px; border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 20px; flex-shrink: 0; }
+.stat-val { font-family: var(--font2); font-size: 28px; font-weight: 800; line-height: 1; }
+.stat-lbl { font-size: 12px; color: var(--muted); margin-top: 4px; }
+.stat-card.blue   .stat-icon { background: var(--blue-pale); color: var(--blue2); } .stat-card.blue   .stat-val { color: var(--blue); }
+.stat-card.green  .stat-icon { background: var(--green-lt);  color: var(--green); } .stat-card.green  .stat-val { color: var(--green); }
+.stat-card.gold   .stat-icon { background: var(--gold-lt);   color: var(--gold);  } .stat-card.gold   .stat-val { color: #92400e; }
+.stat-card.purple .stat-icon { background: var(--purple-lt); color: var(--purple);} .stat-card.purple .stat-val { color: var(--purple); }
+.stat-card.red    .stat-icon { background: var(--red-lt);    color: var(--red);   } .stat-card.red    .stat-val { color: var(--red); }
+.stat-card.cyan   .stat-icon { background: var(--cyan-lt);   color: var(--cyan);  } .stat-card.cyan   .stat-val { color: var(--cyan); }
+.stat-card.orange .stat-icon { background: var(--orange-lt); color: var(--orange);} .stat-card.orange .stat-val { color: var(--orange); }
+.stat-card.navy   { background: var(--navy); } .stat-card.navy .stat-icon { background: rgba(255,255,255,.12); color: #fff; } .stat-card.navy .stat-val { color: #fff; } .stat-card.navy .stat-lbl { color: rgba(255,255,255,.6); }
+
+/* ── TABLES ── */
+.tbl-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+.tbl { width: 100%; font-size: 13px; }
+.tbl th { background: #f8fafc; padding: 11px 14px; text-align: left; font-weight: 600; color: var(--muted); font-size: 11px; text-transform: uppercase; letter-spacing: .4px; border-bottom: 1px solid var(--border); white-space: nowrap; }
+.tbl td { padding: 12px 14px; border-bottom: 1px solid #f0f0f0; vertical-align: middle; color: var(--text2); }
+.tbl tbody tr:last-child td { border-bottom: none; }
+.tbl tbody tr:hover td { background: var(--blue-pale); }
+.tbl-empty { text-align: center; padding: 40px 20px; color: var(--muted); }
+.tbl-empty i { font-size: 36px; display: block; margin-bottom: 8px; opacity: .3; }
+
+/* ── BADGES ── */
+.badge { display: inline-flex; align-items: center; gap: 4px; padding: 3px 9px; border-radius: 20px; font-size: 11px; font-weight: 600; white-space: nowrap; }
+.badge-blue    { background: var(--blue-pale); color: var(--blue); }
+.badge-green   { background: var(--green-lt);  color: var(--green); }
+.badge-red     { background: var(--red-lt);     color: var(--red); }
+.badge-gold    { background: var(--gold-lt);    color: #92400e; }
+.badge-purple  { background: var(--purple-lt);  color: var(--purple); }
+.badge-orange  { background: var(--orange-lt);  color: var(--orange); }
+.badge-gray    { background: var(--gray-lt);    color: var(--gray); }
+.badge-navy    { background: var(--navy);        color: #fff; }
+.badge-cyan    { background: var(--cyan-lt);     color: var(--cyan); }
+.badge-admin   { background: var(--navy); color: #fff; }
+.badge-operador{ background: var(--blue-lt); color: var(--blue); }
+
+/* ── BUTTONS ── */
+.btn { display: inline-flex; align-items: center; gap: 7px; padding: 9px 16px; border-radius: var(--rs); font-size: 13px; font-weight: 600; border: none; transition: .15s; min-height: var(--tap); white-space: nowrap; }
+.btn-primary   { background: var(--blue2); color: #fff; } .btn-primary:hover  { background: var(--blue); transform: translateY(-1px); }
+.btn-secondary { background: #fff; color: var(--text2); border: 1px solid var(--border); } .btn-secondary:hover { background: var(--gray-lt); }
+.btn-danger    { background: var(--red-lt); color: var(--red); border: 1px solid #fca5a5; } .btn-danger:hover  { background: var(--red); color: #fff; }
+.btn-success   { background: var(--green-lt); color: var(--green); border: 1px solid #6ee7b7; } .btn-success:hover { background: var(--green); color: #fff; }
+.btn-gold      { background: var(--gold-lt); color: #92400e; border: 1px solid #fcd34d; } .btn-gold:hover    { background: var(--gold); color: #fff; }
+.btn-purple    { background: var(--purple-lt); color: var(--purple); border: 1px solid #c4b5fd; } .btn-purple:hover  { background: var(--purple); color: #fff; }
+.btn-cyan      { background: var(--cyan-lt); color: var(--cyan); border: 1px solid #a5f3fc; } .btn-cyan:hover    { background: var(--cyan); color: #fff; }
+.btn-sm        { padding: 5px 10px; font-size: 12px; min-height: 28px; }
+.btn:disabled  { opacity: .5; pointer-events: none; }
+
+/* ── TOOLBAR ── */
+.toolbar { display: flex; align-items: center; gap: 10px; margin-bottom: 16px; flex-wrap: wrap; }
+.search-box { position: relative; flex: 1; min-width: 200px; }
+.search-box i { position: absolute; left: 12px; top: 50%; transform: translateY(-50%); color: var(--muted); font-size: 14px; }
+.search-box input { width: 100%; padding: 9px 12px 9px 36px; border: 1px solid var(--border); border-radius: var(--rs); font-size: 13px; min-height: var(--tap); background: #fff; transition: .15s; }
+.search-box input:focus { outline: none; border-color: var(--blue2); box-shadow: 0 0 0 3px rgba(26,107,58,.12); }
+.filter-sel { padding: 9px 12px; border: 1px solid var(--border); border-radius: var(--rs); font-size: 13px; min-height: var(--tap); background: #fff; color: var(--text2); cursor: pointer; }
+.filter-sel:focus { outline: none; border-color: var(--blue2); }
+
+/* ── FORMS ── */
+.fg { margin-bottom: 16px; }
+.fg label { display: block; font-size: 11px; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: .4px; margin-bottom: 6px; }
+.fg input, .fg select, .fg textarea { width: 100%; padding: 10px 12px; border: 1.5px solid var(--border); border-radius: var(--rs); font-size: 14px; color: var(--text); transition: .15s; min-height: var(--tap); background: #fff; }
+.fg input:focus, .fg select:focus, .fg textarea:focus { outline: none; border-color: var(--blue2); box-shadow: 0 0 0 3px rgba(26,107,58,.12); }
+.fg textarea { resize: vertical; min-height: 80px; }
+.fg .hint { font-size: 11px; color: var(--muted); margin-top: 4px; }
+.form-grid   { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.form-grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 14px; }
+.col-span-2  { grid-column: span 2; }
+.col-span-3  { grid-column: span 3; }
+
+/* ── MODALS ── */
+.modal-ov { display: none; position: fixed; inset: 0; background: rgba(13,46,26,.55); z-index: 200; align-items: center; justify-content: center; overflow-y: auto; backdrop-filter: blur(3px); }
+.modal-ov.open { display: flex; }
+.modal { background: #fff; border-radius: 16px; width: min(580px, calc(100vw - 32px)); max-height: 90vh; overflow-y: auto; box-shadow: 0 24px 80px rgba(0,0,0,.3); animation: fadeIn .25s ease; }
+.modal-lg { width: min(780px, calc(100vw - 32px)); }
+.modal-head { padding: 20px 24px; border-bottom: 1px solid var(--border); display: flex; align-items: center; gap: 10px; position: sticky; top: 0; background: #fff; z-index: 1; border-radius: 16px 16px 0 0; }
+.modal-head-icon { width: 36px; height: 36px; border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 16px; background: var(--blue-pale); color: var(--blue2); flex-shrink: 0; }
+.modal-head-title { font-family: var(--font2); font-size: 16px; font-weight: 700; color: var(--navy); flex: 1; }
+.modal-close { width: 32px; height: 32px; border-radius: 8px; border: none; background: var(--gray-lt); color: var(--muted); font-size: 16px; display: flex; align-items: center; justify-content: center; }
+.modal-close:hover { background: var(--red-lt); color: var(--red); }
+.modal-body { padding: 24px; }
+.modal-foot { padding: 16px 24px; border-top: 1px solid var(--border); display: flex; gap: 10px; justify-content: flex-end; background: #fafafa; border-radius: 0 0 16px 16px; flex-wrap: wrap; }
+
+/* ── PRESENÇA TOGGLE ── */
+.toggle-cell { display: flex; align-items: center; justify-content: center; gap: 6px; }
+.toggle-cell input[type=checkbox] { width: 20px; height: 20px; accent-color: var(--green); cursor: pointer; }
+.toggle-label { font-size: 11px; color: var(--muted); min-width: 52px; }
+.presente { color: var(--green) !important; font-weight: 600; }
+.ausente  { color: var(--muted) !important; }
+
+/* ── CHARTS ── */
+.charts-grid { display: grid; grid-template-columns: 2fr 1fr; gap: 16px; margin-bottom: 20px; }
+.chart-wrap canvas { max-height: 220px; }
+
+/* ── ALERTS ── */
+.alert { padding: 12px 16px; border-radius: var(--rs); font-size: 13px; font-weight: 500; margin-bottom: 16px; display: flex; align-items: center; gap: 10px; }
+.alert-info { background: var(--blue-pale); color: var(--blue);  border: 1px solid #bfdbfe; }
+.alert-warn { background: var(--gold-lt);   color: #92400e;      border: 1px solid #fcd34d; }
+.alert-ok   { background: var(--green-lt);  color: var(--green); border: 1px solid #6ee7b7; }
+.alert-red  { background: var(--red-lt);    color: var(--red);   border: 1px solid #fca5a5; }
+
+/* ── CERT VALID ── */
+.cert-valido   { background: var(--green-lt); border: 1px solid #6ee7b7; border-radius: var(--r); padding: 28px; text-align: center; }
+.cert-invalido { background: var(--red-lt);   border: 1px solid #fca5a5; border-radius: var(--r); padding: 28px; text-align: center; }
+.cert-valido h2   { color: var(--green); font-size: 22px; margin-bottom: 16px; font-family: var(--font2); }
+.cert-invalido h2 { color: var(--red);   font-size: 20px; margin-bottom: 8px;  font-family: var(--font2); }
+
+/* ── LOADING / EMPTY ── */
+.loading-state { text-align: center; padding: 48px; color: var(--muted); }
+.spinner { width: 36px; height: 36px; border: 3px solid var(--border); border-top-color: var(--blue2); border-radius: 50%; animation: spin .7s linear infinite; margin: 0 auto 12px; }
+.empty-state { text-align: center; padding: 48px 20px; color: var(--muted); }
+.empty-state i { font-size: 40px; display: block; margin-bottom: 10px; opacity: .25; }
+.empty-state .empty-title { font-weight: 600; margin-bottom: 4px; }
+
+/* ── TOAST ── */
+#toast { position: fixed; bottom: 24px; right: 24px; z-index: 999; display: flex; flex-direction: column; gap: 8px; pointer-events: none; }
+.toast-item { display: flex; align-items: center; gap: 10px; padding: 13px 18px; border-radius: 12px; font-size: 14px; font-weight: 500; box-shadow: 0 8px 24px rgba(0,0,0,.2); animation: fadeIn .3s ease; color: #fff; pointer-events: all; max-width: 360px; }
+.toast-item.ok  { background: #10b981; }
+.toast-item.err { background: var(--red); }
+.toast-item.inf { background: var(--blue2); }
+
+/* ── HIST TIMELINE ── */
+.hist-item { display: flex; gap: 12px; padding: 12px 0; border-bottom: 1px solid #f0f0f0; }
+.hist-item:last-child { border-bottom: none; }
+.hist-dot { width: 34px; height: 34px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 13px; flex-shrink: 0; }
+.hist-dot.FORMACAO     { background: var(--blue-pale); color: var(--blue2); }
+.hist-dot.PARTICIPANTE { background: var(--gold-lt);   color: #92400e; }
+.hist-dot.CERTIFICADO  { background: var(--green-lt);  color: var(--green); }
+.hist-dot.USUARIO      { background: rgba(13,46,26,.08); color: var(--navy); }
+.hist-dot.LOGIN        { background: var(--gray-lt);   color: var(--gray); }
+.hist-dot.INSCRICAO    { background: var(--cyan-lt);   color: var(--cyan); }
+.hist-info { flex: 1; min-width: 0; }
+.hist-desc { font-size: 13px; font-weight: 500; color: var(--text2); }
+.hist-meta { font-size: 11px; color: var(--muted); margin-top: 2px; }
+
+/* ── PROGRESS ── */
+.progress-bar  { background: var(--gray-lt); border-radius: 4px; height: 6px; overflow: hidden; }
+.progress-fill { height: 100%; border-radius: 4px; transition: width .6s ease; }
+
+/* ── LINK BOX ── */
+.link-box { display: flex; align-items: center; gap: 8px; background: var(--gray-lt); border: 1px solid var(--border); border-radius: var(--rs); padding: 10px 12px; }
+.link-box span { flex: 1; font-size: 12px; color: var(--text2); word-break: break-all; font-family: monospace; }
+
+/* ── EMAIL LOG ── */
+.email-stat-grid { display: grid; grid-template-columns: repeat(4,1fr); gap: 12px; margin-bottom: 16px; }
+.email-stat { border-radius: var(--rs); padding: 14px; text-align: center; border: 1px solid var(--border); }
+.email-stat-val { font-family: var(--font2); font-size: 24px; font-weight: 800; }
+.email-stat-lbl { font-size: 11px; color: var(--muted); margin-top: 4px; }
+
+/* ── CARGO / SEC TAGS EDITOR ── */
+.cargo-tags-wrap { border: 1.5px solid var(--border); border-radius: var(--rs); padding: 8px; min-height: 44px; background: #fff; display: flex; flex-wrap: wrap; gap: 6px; align-items: flex-start; cursor: text; transition: .15s; }
+.cargo-tags-wrap:focus-within { border-color: var(--blue2); box-shadow: 0 0 0 3px rgba(26,107,58,.12); }
+.cargo-tag { display: inline-flex; align-items: center; gap: 5px; background: var(--blue-pale); color: var(--blue2); border: 1px solid var(--blue-lt); border-radius: 6px; padding: 3px 8px; font-size: 12px; font-weight: 600; white-space: nowrap; }
+.cargo-tag button { background: none; border: none; color: var(--blue2); padding: 0; line-height: 1; font-size: 13px; cursor: pointer; opacity: .6; transition: .1s; }
+.cargo-tag button:hover { opacity: 1; color: var(--red); }
+.cargo-tag-input { border: none; outline: none; font-size: 13px; font-family: var(--font); flex: 1; min-width: 120px; padding: 3px 4px; background: transparent; color: var(--text); }
+.cargo-presets { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 8px; }
+.cargo-preset-btn { background: var(--gray-lt); border: 1px solid var(--border); color: var(--text2); border-radius: 6px; padding: 3px 8px; font-size: 11px; font-weight: 600; cursor: pointer; transition: .12s; }
+.cargo-preset-btn:hover { background: var(--blue-pale); border-color: var(--blue-lt); color: var(--blue2); }
+
+/* ── ARTE PREVIEW ── */
+.arte-preview-wrap { margin-top: 8px; }
+.arte-preview-img { width: 100%; max-height: 100px; object-fit: cover; border-radius: var(--rs); border: 1px solid var(--border); display: none; }
+.arte-preview-img.visible { display: block; }
+
+/* ── v4.2: PAINEL DE PROGRESSO DE EMISSÃO ── */
+.prog-box {
+  background: var(--blue-pale); border: 1px solid var(--blue-lt);
+  border-radius: var(--r); padding: 20px 24px; margin-bottom: 16px;
+  animation: fadeIn .3s ease;
+}
+.prog-title {
+  font-family: var(--font2); font-size: 14px; font-weight: 700;
+  color: var(--navy); margin-bottom: 14px;
+  display: flex; align-items: center; gap: 8px; flex-wrap: wrap;
+}
+.prog-bar-wrap { background: #e0e7ef; border-radius: 6px; height: 12px; overflow: hidden; margin-bottom: 8px; }
+.prog-bar-fill {
+  height: 100%; border-radius: 6px;
+  background: linear-gradient(90deg, var(--blue2), var(--green));
+  transition: width .5s ease;
+}
+.prog-nums { display: flex; gap: 12px; flex-wrap: wrap; }
+.prog-num  { display: flex; flex-direction: column; align-items: center;
+             background: #fff; border: 1px solid var(--border); border-radius: var(--rs);
+             padding: 8px 14px; min-width: 72px; }
+.prog-num-val { font-family: var(--font2); font-size: 20px; font-weight: 800; color: var(--navy); }
+.prog-num-lbl { font-size: 10px; color: var(--muted); text-transform: uppercase; letter-spacing: .4px; margin-top: 2px; }
+.prog-num.ok   .prog-num-val { color: var(--green); }
+.prog-num.err  .prog-num-val { color: var(--red);   }
+.prog-num.pend .prog-num-val { color: #92400e;      }
+.prog-num.mail .prog-num-val { color: var(--cyan);  }
+
+/* ── v4.2: PAINEL DE FILA DE E-MAILS ── */
+.fila-box {
+  background: var(--cyan-lt); border: 1px solid #a5f3fc;
+  border-radius: var(--r); padding: 14px 18px;
+  display: flex; align-items: center; gap: 14px; flex-wrap: wrap;
+  margin-bottom: 16px;
+}
+.fila-box-txt { flex: 1; font-size: 13px; color: var(--text2); line-height: 1.6; }
+
+/* ── v4.4: MODAL DE QR CHECK-IN ── */
+#modal-qr-checkin .modal { max-width: 460px; }
+.qr-modal-img-wrap {
+  width: 240px; height: 240px; margin: 0 auto;
+  border: 1px solid var(--border); border-radius: 12px;
+  padding: 14px; background: #fff; display: flex; align-items: center; justify-content: center;
+}
+.qr-modal-img-wrap img { width: 100%; height: 100%; object-fit: contain; }
+
+/* ── RESPONSIVE ── */
+@media (max-width: 900px) {
+  #sidebar { transform: translateX(-100%); }
+  #sidebar.open { transform: none; }
+  #sb-toggle { display: flex; }
+  #main { margin-left: 0; }
+  .stats-grid  { grid-template-columns: repeat(2, 1fr); }
+  .charts-grid { grid-template-columns: 1fr; }
+  .form-grid   { grid-template-columns: 1fr; }
+  .form-grid-3 { grid-template-columns: 1fr 1fr; }
+  .col-span-2, .col-span-3 { grid-column: span 1; }
+  #content { padding: 16px; }
+  .email-stat-grid { grid-template-columns: repeat(2,1fr); }
+  .stats-grid-3 { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 560px) {
+  .stats-grid { grid-template-columns: repeat(2,1fr); gap: 10px; }
+  .stat-val   { font-size: 22px; }
+  .toolbar    { flex-direction: column; align-items: stretch; }
+  .hdr-date   { display: none; }
+  .email-stat-grid { grid-template-columns: repeat(2,1fr); }
+  .qr-modal-img-wrap { width: 200px; height: 200px; }
+}
+#papel{display:none}.charts-grid>*,.stats-grid>*{min-width:0}
+@media print{@page{size:A4 landscape;margin:10mm}body>*{display:none!important}#papel{display:block!important;font:11px Arial,sans-serif;color:#111}#papel .pc{display:flex;gap:18px;align-items:center;border-bottom:3px solid #1a6b3a;padding-bottom:8px;margin-bottom:8px}#papel img{height:42px}#papel p{margin:6px 0 10px;font-weight:bold}#papel table{width:99.7%;border-collapse:collapse}#papel th,#papel td{border:1px solid #999;padding:4px 6px;text-align:left}#papel th{background:#e8f0ea;-webkit-print-color-adjust:exact;print-color-adjust:exact}#papel tr{break-inside:avoid}#papel thead{display:table-header-group}}
+</style>
+</head>
+<body>
+
+<!-- ── LOGIN ── -->
+<div id="login-screen">
+  <div class="login-pattern"></div>
+  <div class="login-box">
+    <div class="login-logo-area">
+      <img src="logo.png" alt="SEMED"
+           onerror="this.replaceWith(Object.assign(document.createElement('div'),{innerHTML:'<i class=\'fa-solid fa-graduation-cap\'></i>',style:'font-size:46px;color:var(--blue2)'}))">
+      <div class="login-brand">Sistema de Formações</div>
+      <div class="login-sub">Secretaria Municipal de Educação — SEMED Viseu, PA</div>
+    </div>
+    <div class="login-title"><i class="fa-solid fa-certificate" style="color:var(--blue2);margin-right:8px"></i>Gestão de Certificados</div>
+    <div class="lf">
+      <label>Usuário</label>
+      <div class="inp-wrap"><i class="fa-solid fa-user"></i><input type="text" id="l-user" placeholder="login" autocomplete="username"></div>
+    </div>
+    <div class="lf">
+      <label>Senha</label>
+      <div class="inp-wrap"><i class="fa-solid fa-lock"></i><input type="password" id="l-pass" placeholder="••••••••" autocomplete="current-password"></div>
+    </div>
+    <button class="btn-login" id="btn-login" onclick="doLogin()"><i class="fa-solid fa-right-to-bracket"></i> Entrar</button>
+    <div class="login-err" id="login-err"></div>
+    <p style="text-align:center;font-size:11px;color:var(--muted);margin-top:18px">Em caso de dúvidas, contate o setor de TI da SEMED.</p>
+  </div>
+</div>
+
+<!-- ── APP ── -->
+<div id="app">
+  <nav id="sidebar">
+    <div class="sb-logo">
+      <img src="logo.png" alt="SEMED"
+           onerror="this.replaceWith(Object.assign(document.createElement('div'),{innerHTML:'<i class=\'fa-solid fa-graduation-cap\'></i>',style:'font-size:28px;color:#fff'}))">
+      <div class="sb-logo-txt">
+        <div class="t1">Formações e Certificados</div>
+        <div class="t2">SEMED Viseu — PA</div>
+      </div>
+    </div>
+    <div class="sb-user">
+      <div class="sb-avatar" id="sb-avatar">?</div>
+      <div class="sb-user-info">
+        <div class="u-name" id="sb-nome">Usuário</div>
+        <div class="u-role" id="sb-perfil">—</div>
+      </div>
+    </div>
+    <div class="sb-nav">
+      <div class="sb-section">Principal</div>
+      <button class="nav-item active" onclick="goto('dashboard')" id="nav-dashboard"><i class="fa-solid fa-gauge-high"></i> Dashboard</button>
+      <div class="sb-section">Gestão</div>
+      <button class="nav-item" onclick="goto('formacoes')"     id="nav-formacoes"><i class="fa-solid fa-calendar-days"></i> Formações</button>
+      <button class="nav-item" onclick="goto('inscricoes')"    id="nav-inscricoes"><i class="fa-solid fa-file-pen"></i> Inscrições <span class="nav-badge" id="badge-inscricoes" style="display:none">0</span></button>
+      <button class="nav-item" onclick="goto('participantes')" id="nav-participantes"><i class="fa-solid fa-users"></i> Participantes</button>
+      <button class="nav-item" onclick="goto('presenca')"      id="nav-presenca"><i class="fa-solid fa-clipboard-check"></i> Presença</button>
+      <div class="sb-section">Certificados</div>
+      <button class="nav-item" onclick="goto('certificados')"  id="nav-certificados"><i class="fa-solid fa-certificate"></i> Emitir Certificados</button>
+      <button class="nav-item" onclick="goto('emails')"        id="nav-emails"><i class="fa-solid fa-envelope-circle-check"></i> Relatório de E-mails</button>
+      <button class="nav-item" onclick="goto('validar')"       id="nav-validar"><i class="fa-solid fa-magnifying-glass"></i> Validar</button>
+      <button class="nav-item" onclick="goto('relatorios')" id="nav-relatorios"><i class="fa-solid fa-chart-column"></i> Relatórios</button>
+      <a class="nav-item" href="equipe.html" style="text-decoration:none"><i class="fa-solid fa-mobile-screen"></i> Presença no celular</a>
+      <div class="sb-section admin-only" style="display:none">Administração</div>
+      <button class="nav-item admin-only" style="display:none" onclick="goto('historico')" id="nav-historico"><i class="fa-solid fa-clock-rotate-left"></i> Histórico</button>
+      <button class="nav-item admin-only" style="display:none" onclick="goto('usuarios')"  id="nav-usuarios"><i class="fa-solid fa-users-gear"></i> Usuários</button>
+    </div>
+    <div class="sb-footer">
+      <button class="btn-logout" style="margin-bottom:8px" onclick="pedirSenhaNova()"><i class="fa-solid fa-key"></i> Trocar senha</button><button class="btn-logout" onclick="doLogout()"><i class="fa-solid fa-right-from-bracket"></i> Sair do sistema</button>
+    </div>
+  </nav>
+  <div id="sb-overlay" onclick="closeSidebar()"></div>
+
+  <div id="main">
+    <div id="header">
+      <button id="sb-toggle" onclick="toggleSidebar()"><i class="fa-solid fa-bars"></i></button>
+      <div class="hdr-title" id="hdr-title">Dashboard</div>
+      <div class="hdr-actions">
+        <span class="hdr-date" id="hdr-date"></span>
+        <button class="hdr-btn" onclick="refresh()" title="Atualizar"><i class="fa-solid fa-rotate-right"></i></button>
+      </div>
+    </div>
+
+    <div id="content">
+
+      <!-- ══ DASHBOARD ══ -->
+      <div class="section active" id="sec-dashboard">
+        <div class="page-title"><i class="fa-solid fa-gauge-high"></i> Dashboard</div>
+        <div class="stats-grid" id="dash-stats">
+          <div class="loading-state" style="grid-column:1/-1"><div class="spinner"></div></div>
+        </div>
+        <div class="stats-grid" id="dash-stats2" style="display:none"></div>
+        <div class="charts-grid" id="dash-charts" style="display:none">
+          <div class="card">
+            <div class="card-head"><span class="card-head-title"><i class="fa-solid fa-chart-line" style="color:var(--blue2)"></i> Movimentação Mensal</span></div>
+            <div class="card-body"><div class="chart-wrap"><canvas id="chart-mov"></canvas></div></div>
+          </div>
+          <div class="card">
+            <div class="card-head"><span class="card-head-title"><i class="fa-solid fa-building-columns" style="color:var(--gold)"></i> Top Secretarias</span></div>
+            <div class="card-body" id="dash-secs"></div>
+          </div>
+        </div>
+        <div class="card" id="dash-recentes" style="display:none">
+          <div class="card-head"><span class="card-head-title"><i class="fa-solid fa-clock-rotate-left" style="color:var(--blue2)"></i> Formações Recentes</span></div>
+          <div class="card-body" style="padding:0">
+            <div class="tbl-wrap"><table class="tbl">
+              <thead><tr><th>Nome</th><th>Período</th><th>Local</th><th>CH</th><th>Participantes</th><th>Inscrições</th><th>Certificados</th><th>Status</th></tr></thead>
+              <tbody id="tbody-recentes"></tbody>
+            </table></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ══ FORMAÇÕES ══ -->
+      <div class="section" id="sec-formacoes">
+        <div class="page-title"><i class="fa-solid fa-calendar-days"></i> Formações</div>
+        <div class="card">
+          <div class="card-head">
+            <span class="card-head-title">Formações cadastradas</span>
+            <button class="btn btn-primary admin-only" style="display:none" onclick="openModalFormacao(null)"><i class="fa-solid fa-plus"></i> Nova Formação</button>
+          </div>
+          <div class="card-body">
+            <div class="toolbar">
+              <div class="search-box"><i class="fa-solid fa-search"></i><input type="text" id="form-search" placeholder="Buscar formação..." oninput="renderFormacoes()"></div>
+              <select class="filter-sel" id="form-status" onchange="renderFormacoes()">
+                <option value="">Todos os status</option>
+                <option value="Ativa">Ativas</option>
+                <option value="Encerrada">Encerradas</option>
+              </select>
+            </div>
+            <div class="tbl-wrap"><table class="tbl">
+              <thead><tr><th>Nome</th><th>Período</th><th>Local</th><th>CH Total</th><th>Turnos</th><th>Vagas</th><th>Status</th><th>Ações</th></tr></thead>
+              <tbody id="tbody-formacoes"><tr><td colspan="8" class="tbl-empty"><div class="spinner" style="margin:0 auto 8px"></div></td></tr></tbody>
+            </table></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ══ INSCRIÇÕES ══ -->
+      <div class="section" id="sec-inscricoes">
+        <div class="page-title"><i class="fa-solid fa-file-pen"></i> Inscrições</div>
+        <div class="card" style="margin-bottom:16px">
+          <div class="card-head"><span class="card-head-title">Selecionar Formação</span></div>
+          <div class="card-body" style="padding:16px 20px">
+            <div class="form-grid" style="align-items:flex-end">
+              <div class="fg" style="margin-bottom:0">
+                <label>Formação</label>
+                <select id="insc-formacao-sel" onchange="carregarInscricoes()" style="width:100%">
+                  <option value="">Escolha uma formação...</option>
+                </select>
+              </div>
+              <div id="insc-link-area" style="display:none">
+                <label style="font-size:11px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.4px;display:block;margin-bottom:6px">Link do Formulário Público</label>
+                <div class="link-box">
+                  <span id="insc-link-url">—</span>
+                  <button class="btn btn-secondary btn-sm" onclick="copiarLinkFormulario()" title="Copiar link"><i class="fa-solid fa-copy"></i></button>
+                  <a id="insc-link-open" href="#" target="_blank" class="btn btn-cyan btn-sm"><i class="fa-solid fa-arrow-up-right-from-square"></i></a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div id="aviso-aprovacao-auto" class="alert alert-ok" style="display:none;margin-bottom:12px">
+          <i class="fa-solid fa-circle-check"></i>
+          <div><strong>Aprovação automática ativada.</strong> As inscrições deste evento são aprovadas automaticamente — os participantes já entram direto na lista de confirmados.</div>
+        </div>
+        <div id="card-inscricoes" style="display:none">
+          <div class="card">
+            <div class="card-head">
+              <span class="card-head-title" id="insc-card-title">Inscrições</span>
+              <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
+                <button class="btn btn-success btn-sm" id="btn-aprovar-lote" style="display:none" onclick="aprovarTodasPendentes()">
+                  <i class="fa-solid fa-check-double"></i> Aprovar Todas Pendentes
+                </button>
+                <div class="search-box" style="min-width:180px"><i class="fa-solid fa-search"></i><input type="text" id="insc-search" placeholder="Buscar..." oninput="renderInscricoes()"></div>
+                <select class="filter-sel" id="insc-status-filter" onchange="renderInscricoes()">
+                  <option value="">Todos</option>
+                  <option value="Pendente">Pendentes</option>
+                  <option value="Aprovada">Aprovadas</option>
+                  <option value="Cancelada">Canceladas</option>
+                </select>
+              </div>
+            </div>
+            <div class="card-body" style="padding:0">
+              <div class="tbl-wrap"><table class="tbl">
+                <thead><tr><th>#</th><th>Nome</th><th>CPF</th><th>E-mail</th><th>Cargo / Secretaria</th><th>Inscrito em</th><th>Status</th><th>Ações</th></tr></thead>
+                <tbody id="tbody-inscricoes"></tbody>
+              </table></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ══ PARTICIPANTES ══ -->
+      <div class="section" id="sec-participantes">
+        <div class="page-title"><i class="fa-solid fa-users"></i> Participantes</div>
+        <div class="card" style="margin-bottom:16px">
+          <div class="card-head"><span class="card-head-title">Selecionar Formação</span></div>
+          <div class="card-body" style="padding:16px 20px">
+            <div style="display:flex;gap:12px;align-items:flex-end;flex-wrap:wrap">
+              <div class="fg" style="flex:1;min-width:220px;margin-bottom:0">
+                <label>Formação</label>
+                <select id="part-formacao-sel" onchange="carregarParticipantes()" style="width:100%">
+                  <option value="">Escolha uma formação...</option>
+                </select>
+              </div>
+              <button class="btn btn-primary" onclick="openModalParticipante(null)" id="btn-add-part" style="display:none"><i class="fa-solid fa-plus"></i> Adicionar Participante</button>
+            </div>
+          </div>
+        </div>
+        <div class="card" id="card-participantes" style="display:none">
+          <div class="card-head">
+            <span class="card-head-title" id="part-card-title">Participantes</span>
+            <div class="search-box" style="min-width:180px"><i class="fa-solid fa-search"></i><input type="text" id="part-search" placeholder="Buscar..." oninput="renderParticipantes()"></div>
+          </div>
+          <div class="card-body" style="padding:0">
+            <div class="tbl-wrap"><table class="tbl">
+              <thead><tr><th>#</th><th>Nome</th><th>CPF</th><th>Cargo</th><th>Escola / Secretaria</th><th>E-mail</th><th>Ações</th></tr></thead>
+              <tbody id="tbody-participantes"></tbody>
+            </table></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ══ PRESENÇA ══ -->
+      <div class="section" id="sec-presenca">
+        <div class="page-title"><i class="fa-solid fa-clipboard-check"></i> Registro de Presença</div>
+        <div class="card" style="margin-bottom:16px">
+          <div class="card-head"><span class="card-head-title">Selecionar Formação</span></div>
+          <div class="card-body" style="padding:16px 20px">
+            <div class="fg" style="max-width:480px;margin-bottom:0">
+              <label>Formação</label>
+              <select id="pres-formacao-sel" onchange="carregarPresenca()" style="width:100%">
+                <option value="">Escolha uma formação...</option>
+              </select>
+            </div>
+          </div>
+        </div>
+        <div id="pres-turnos-container"></div>
+      </div>
+
+      <!-- ══ CERTIFICADOS ══ -->
+      <div class="section" id="sec-certificados">
+        <div class="page-title"><i class="fa-solid fa-certificate"></i> Emissão de Certificados</div>
+        <div class="card" style="margin-bottom:16px">
+          <div class="card-head"><span class="card-head-title">Selecionar Formação</span></div>
+          <div class="card-body" style="padding:16px 20px">
+            <div class="fg" style="max-width:480px;margin-bottom:0">
+              <label>Formação</label>
+              <select id="cert-formacao-sel" onchange="carregarCertificados()" style="width:100%">
+                <option value="">Escolha uma formação...</option>
+              </select>
+            </div>
+          </div>
+        </div>
+        <div id="cert-lista-container"></div>
+      </div>
+
+      <!-- ══ RELATÓRIO DE E-MAILS ══ -->
+      <div class="section" id="sec-emails">
+        <div class="page-title"><i class="fa-solid fa-envelope-circle-check"></i> Relatório de E-mails</div>
+        <div class="card" style="margin-bottom:16px">
+          <div class="card-head"><span class="card-head-title">Filtrar por Formação</span></div>
+          <div class="card-body" style="padding:16px 20px">
+            <div style="display:flex;gap:12px;align-items:flex-end;flex-wrap:wrap">
+              <div class="fg" style="flex:1;min-width:220px;margin-bottom:0">
+                <label>Formação</label>
+                <select id="email-formacao-sel" onchange="carregarRelatorioEmails()" style="width:100%">
+                  <option value="">Todas as formações</option>
+                </select>
+              </div>
+              <button class="btn btn-secondary" onclick="carregarRelatorioEmails()"><i class="fa-solid fa-rotate-right"></i> Atualizar</button>
+            </div>
+          </div>
+        </div>
+        <div id="email-rel-container">
+          <div class="empty-state"><i class="fa-solid fa-envelope"></i><div class="empty-title">Selecione ou carregue o relatório</div></div>
+        </div>
+      </div>
+
+      <!-- ══ RELATÓRIOS ══ -->
+      <div class="section" id="sec-relatorios">
+        <div class="page-title"><i class="fa-solid fa-chart-column"></i> Relatórios</div>
+        <div class="card" style="margin-bottom:16px"><div class="card-body">
+          <div class="form-grid">
+            <div class="fg"><label>Relatório</label><select id="rel-tipo" onchange="mostrarRelatorio()"><option value="escola">Frequência por escola</option><option value="polo">Frequência por polo</option><option value="cargo">Frequência por cargo</option><option value="servidor">Carga horária por servidor</option><option value="assinatura">Lista de assinatura</option></select></div>
+            <div class="fg"><label>Formação</label><select id="rel-formacao-sel" onchange="carregarRelatorio()"><option value="">Todas as formações</option></select></div>
+            <div class="fg"><label>De</label><input type="date" id="rel-ini" onchange="carregarRelatorio()"></div>
+            <div class="fg"><label>Até</label><input type="date" id="rel-fim" onchange="carregarRelatorio()"></div>
+          </div>
+          <button class="btn btn-primary" onclick="imprimirRelatorio()"><i class="fa-solid fa-print"></i> Imprimir ou salvar PDF</button>
+        </div></div>
+        <div id="rel-corpo"></div>
+      </div>
+
+      <!-- ══ VALIDAR ══ -->
+      <div class="section" id="sec-validar">
+        <div class="page-title"><i class="fa-solid fa-magnifying-glass"></i> Validar Certificado</div>
+        <div class="card" style="max-width:560px;margin:0 auto">
+          <div class="card-head"><span class="card-head-title">Verificar autenticidade</span></div>
+          <div class="card-body">
+            <p style="font-size:14px;color:var(--muted);margin-bottom:20px">Informe o código de autenticidade impresso no certificado para verificar se ele é válido e foi emitido pela SEMED Viseu.</p>
+            <div class="fg" style="margin-bottom:12px">
+              <label>Código do Certificado</label>
+              <input type="text" id="val-id" placeholder="ex: LKJH1A2B3C" style="text-transform:uppercase;letter-spacing:2px;font-size:16px;font-family:monospace" onkeydown="if(event.key==='Enter')validarCert()">
+            </div>
+            <button class="btn btn-primary" style="width:100%;justify-content:center" onclick="validarCert()"><i class="fa-solid fa-shield-halved"></i> Verificar Autenticidade</button>
+            <div id="res-validacao" style="margin-top:20px"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ══ HISTÓRICO ══ -->
+      <div class="section" id="sec-historico">
+        <div class="page-title"><i class="fa-solid fa-clock-rotate-left"></i> Histórico de Ações</div>
+        <div class="card">
+          <div class="card-head">
+            <span class="card-head-title">Todos os registros</span>
+            <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
+              <select class="filter-sel" id="hist-tipo" onchange="renderHistorico()">
+                <option value="">Todos os tipos</option>
+                <option value="FORMACAO">Formações</option>
+                <option value="PARTICIPANTE">Participantes</option>
+                <option value="CERTIFICADO">Certificados</option>
+                <option value="INSCRICAO">Inscrições</option>
+                <option value="USUARIO">Usuários</option>
+                <option value="LOGIN">Logins</option>
+              </select>
+              <button class="btn btn-secondary btn-sm" onclick="loadHistorico()"><i class="fa-solid fa-rotate-right"></i> Atualizar</button>
+            </div>
+          </div>
+          <div class="card-body" id="hist-lista" style="max-height:600px;overflow-y:auto">
+            <div class="loading-state"><div class="spinner"></div></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ══ USUÁRIOS ══ -->
+      <div class="section" id="sec-usuarios">
+        <div class="page-title"><i class="fa-solid fa-users-gear"></i> Usuários do Sistema</div>
+        <div class="card">
+          <div class="card-head">
+            <span class="card-head-title">Gerenciar Usuários</span>
+            <button class="btn btn-primary" onclick="openModalUsuario(null)"><i class="fa-solid fa-plus"></i> Novo Usuário</button>
+          </div>
+          <div class="card-body">
+            <div class="tbl-wrap"><table class="tbl">
+              <thead><tr><th>Nome</th><th>Usuário</th><th>Perfil</th><th>Status</th><th>Criado em</th><th>Ações</th></tr></thead>
+              <tbody id="tbody-usuarios"></tbody>
+            </table></div>
+          </div>
+        </div>
+      </div>
+
+    </div><!-- /content -->
+  </div><!-- /main -->
+</div><!-- /app -->
+
+<!-- ══ MODAL FORMAÇÃO ══ -->
+<div class="modal-ov" id="modal-formacao">
+  <div class="modal modal-lg">
+    <div class="modal-head">
+      <div class="modal-head-icon"><i class="fa-solid fa-calendar-plus"></i></div>
+      <div class="modal-head-title" id="mf-title">Nova Formação</div>
+      <button class="modal-close" onclick="closeModal('modal-formacao')"><i class="fa-solid fa-xmark"></i></button>
+    </div>
+    <div class="modal-body">
+      <input type="hidden" id="mf-id">
+      <div class="fg"><label>Nome do Evento *</label><input type="text" id="mf-nome" placeholder="ex: Encontro de Gestores 2026"></div>
+      <div class="form-grid">
+        <div class="fg"><label>Data de Início *</label><input type="date" id="mf-data-inicio" onchange="renderTurnosLista()"></div>
+        <div class="fg"><label>Data de Fim</label><input type="date" id="mf-data-fim" onchange="renderTurnosLista()"><div class="hint">Deixe igual ao início para eventos de um dia.</div></div>
+      </div>
+      <div class="fg"><label>Local</label><input type="text" id="mf-local" placeholder="ex: Auditório da SEMED"></div>
+      <div class="form-grid">
+        <div class="fg"><label>Vagas (0 = sem limite)</label><input type="number" id="mf-vagas" value="0" min="0"><div class="hint">Deixe 0 para não limitar inscrições.</div></div>
+        <div class="fg"><label>Status</label><select id="mf-status"><option value="Ativa">Ativa</option><option value="Encerrada">Encerrada</option></select></div>
+      </div>
+      <div class="form-grid" style="margin-bottom:4px">
+        <div class="fg"><label>Início das Inscrições</label><input type="date" id="mf-insc-inicio"><div class="hint">Deixe vazio para abrir imediatamente.</div></div>
+        <div class="fg"><label>Fim das Inscrições</label><input type="date" id="mf-insc-fim"><div class="hint">Deixe vazio para não ter prazo.</div></div>
+      </div>
+      <div class="form-grid-3" style="margin-bottom:4px">
+        <div class="fg"><label style="display:flex;align-items:center;gap:8px;cursor:pointer;text-transform:none;font-size:13px;font-weight:600;letter-spacing:0"><input type="checkbox" id="mf-inscricoes-abertas" style="width:18px;height:18px;accent-color:var(--blue2)"> Inscrições abertas ao público</label><div class="hint">O formulário público estará disponível.</div></div>
+        <div class="fg"><label style="display:flex;align-items:center;gap:8px;cursor:pointer;text-transform:none;font-size:13px;font-weight:600;letter-spacing:0"><input type="checkbox" id="mf-exibir-vagas" style="width:18px;height:18px;accent-color:var(--blue2)"> Exibir contador de vagas</label><div class="hint">Mostra vagas restantes no formulário.</div></div>
+        <div class="fg"><label style="display:flex;align-items:center;gap:8px;cursor:pointer;text-transform:none;font-size:13px;font-weight:600;letter-spacing:0"><input type="checkbox" id="mf-aprovar-manual" style="width:18px;height:18px;accent-color:var(--blue2)"> Exigir aprovação manual</label><div class="hint">Desmarcado = inscrição aprovada automaticamente.</div></div>
+      </div>
+      <div class="fg">
+        <label>Arte / Banner do Evento (URL da imagem)</label>
+        <input type="url" id="mf-arte-url" placeholder="https://lh3.googleusercontent.com/d/..." oninput="previewArte()">
+        <div class="hint">Cole a URL de uma imagem do Google Drive. Tamanho recomendado: 600 × 220 px.</div>
+        <div class="arte-preview-wrap"><img id="mf-arte-preview" class="arte-preview-img" alt="Preview" onerror="this.classList.remove('visible')"></div>
+      </div>
+      <div class="fg">
+        <label>Cargos / Funções disponíveis no formulário</label>
+        <div class="cargo-tags-wrap" id="cargo-tags-wrap" onclick="focusCargoInput()">
+          <input type="text" class="cargo-tag-input" id="cargo-tag-input" placeholder="Digite um cargo e pressione Enter..." onkeydown="cargoKeydown(event)" oninput="cargoTagInputResize(this)">
+        </div>
+        <div class="hint">Pressione <kbd>Enter</kbd> ou <kbd>,</kbd> para adicionar. Deixe vazio para campo texto livre.</div>
+        <div style="margin-top:8px"><p style="font-size:11px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.4px;margin-bottom:6px">Adicionar rapidamente:</p><div class="cargo-presets" id="cargo-presets"></div></div>
+      </div>
+      <div class="fg">
+        <label>Nome do campo "Secretaria / Órgão" no formulário público</label>
+        <input type="text" id="mf-sec-label" placeholder="ex: Escola, Secretaria, Órgão..." oninput="onSecLabelChange()">
+        <div class="hint">Se contiver "escola", a lista de escolas da planilha será usada automaticamente.</div>
+      </div>
+      <div id="sec-fonte-info" class="alert alert-ok" style="display:none;margin-bottom:12px"><i class="fa-solid fa-circle-check"></i> Este campo usará automaticamente a lista de escolas cadastradas.</div>
+      <div id="sec-opcoes-custom-wrap" class="fg">
+        <label>Opções para este campo <span style="font-weight:400;text-transform:none;font-size:11px;color:var(--muted)">(deixe vazio = campo texto livre)</span></label>
+        <div class="cargo-tags-wrap" id="sec-tags-wrap" onclick="focusSecInput()">
+          <input type="text" class="cargo-tag-input" id="sec-tag-input" placeholder="Digite uma opção e pressione Enter..." onkeydown="secKeydown(event)" oninput="cargoTagInputResize(this)">
+        </div>
+        <div class="hint">Pressione <kbd>Enter</kbd> ou <kbd>,</kbd> para adicionar.</div>
+      </div>
+      <div style="background:var(--gray-lt);border-radius:var(--rs);padding:14px;margin-top:4px">
+        <p style="font-size:11px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.5px;margin-bottom:10px">Turnos / Sessões do Evento</p>
+        <div id="turnos-lista" style="display:flex;flex-direction:column;gap:8px;margin-bottom:10px"></div>
+        <button type="button" class="btn btn-secondary btn-sm" onclick="addTurnoRow()"><i class="fa-solid fa-plus"></i> Adicionar Turno</button>
+        <div style="margin-top:10px;font-size:12px;color:var(--muted)"><i class="fa-solid fa-info-circle"></i> Ex: "Dia 1 - Manhã", "Dia 2 - Tarde". CH Total = soma de todos os turnos.</div>
+      </div>
+    </div>
+    <div class="modal-foot">
+      <button class="btn btn-danger btn-sm" id="mf-del-btn" style="display:none;margin-right:auto" onclick="deletarFormacao()"><i class="fa-solid fa-trash"></i> Excluir</button>
+      <button class="btn btn-secondary" onclick="closeModal('modal-formacao')">Cancelar</button>
+      <button class="btn btn-primary" id="mf-save-btn" onclick="salvarFormacao()"><i class="fa-solid fa-floppy-disk"></i> Salvar</button>
+    </div>
+  </div>
+</div>
+
+<!-- ══ MODAL PARTICIPANTE ══ -->
+<div class="modal-ov" id="modal-participante">
+  <div class="modal">
+    <div class="modal-head">
+      <div class="modal-head-icon" style="background:var(--gold-lt);color:#92400e"><i class="fa-solid fa-user-plus"></i></div>
+      <div class="modal-head-title" id="mp-title">Cadastrar Participante</div>
+      <button class="modal-close" onclick="closeModal('modal-participante')"><i class="fa-solid fa-xmark"></i></button>
+    </div>
+    <div class="modal-body">
+      <input type="hidden" id="mp-id">
+      <div class="fg"><label>Nome Completo *</label><input type="text" id="mp-nome" placeholder="Nome completo"></div>
+      <div class="form-grid">
+        <div class="fg"><label>CPF *</label><input type="text" id="mp-cpf" placeholder="000.000.000-00" maxlength="14"></div>
+        <div class="fg"><label>E-mail</label><input type="email" id="mp-email" placeholder="Para receber o certificado"></div>
+      </div>
+      <div class="form-grid">
+        <div class="fg"><label>Cargo / Função</label><input type="text" id="mp-cargo" placeholder="ex: Diretor(a) Escolar"></div>
+        <div class="fg"><label>Escola / Secretaria</label><input type="text" id="mp-secretaria" placeholder="ex: E.M. São José"></div>
+      </div>
+    </div>
+    <div class="modal-foot">
+      <button class="btn btn-danger btn-sm" id="mp-del-btn" style="display:none;margin-right:auto" onclick="deletarParticipante()"><i class="fa-solid fa-trash"></i> Remover</button>
+      <button class="btn btn-secondary" onclick="closeModal('modal-participante')">Cancelar</button>
+      <button class="btn btn-primary" id="mp-save-btn" onclick="salvarParticipante()"><i class="fa-solid fa-floppy-disk"></i> Salvar</button>
+    </div>
+  </div>
+</div>
+
+<!-- ══ MODAL REENVIAR CERTIFICADO ══ -->
+<div class="modal-ov" id="modal-reenvio">
+  <div class="modal" style="max-width:440px">
+    <div class="modal-head">
+      <div class="modal-head-icon" style="background:var(--cyan-lt);color:var(--cyan)"><i class="fa-solid fa-paper-plane"></i></div>
+      <div class="modal-head-title">Reenviar Certificado</div>
+      <button class="modal-close" onclick="closeModal('modal-reenvio')"><i class="fa-solid fa-xmark"></i></button>
+    </div>
+    <div class="modal-body">
+      <input type="hidden" id="rev-cert-id">
+      <p style="font-size:14px;color:var(--text2);margin-bottom:16px">Participante: <strong id="rev-nome">—</strong></p>
+      <div class="fg">
+        <label>E-mail de destino</label>
+        <input type="email" id="rev-email" placeholder="email@dominio.com">
+        <div class="hint">Deixe em branco para usar o e-mail cadastrado do participante.</div>
+      </div>
+    </div>
+    <div class="modal-foot">
+      <button class="btn btn-secondary" onclick="closeModal('modal-reenvio')">Cancelar</button>
+      <button class="btn btn-primary" id="rev-save-btn" onclick="confirmarReenvio()"><i class="fa-solid fa-paper-plane"></i> Reenviar</button>
+    </div>
+  </div>
+</div>
+
+<!-- ══ MODAL CONFIRMAR ══ -->
+<div class="modal-ov" id="modal-confirm">
+  <div class="modal" style="max-width:380px">
+    <div class="modal-head" style="border-bottom:none">
+      <div class="modal-head-icon" style="background:var(--red-lt);color:var(--red)"><i class="fa-solid fa-triangle-exclamation"></i></div>
+      <div class="modal-head-title" id="confirm-title">Confirmar ação</div>
+      <button class="modal-close" onclick="closeModal('modal-confirm')"><i class="fa-solid fa-xmark"></i></button>
+    </div>
+    <div class="modal-body" style="padding-top:0"><p id="confirm-msg" style="color:var(--text2);line-height:1.6"></p></div>
+    <div class="modal-foot">
+      <button class="btn btn-secondary" onclick="closeModal('modal-confirm')">Cancelar</button>
+      <button class="btn btn-danger" id="confirm-ok">Confirmar</button>
+    </div>
+  </div>
+</div>
+
+<!-- ══ MODAL USUÁRIO ══ -->
+<div class="modal-ov" id="modal-usuario">
+  <div class="modal">
+    <div class="modal-head">
+      <div class="modal-head-icon" style="background:rgba(13,46,26,.1);color:var(--navy)"><i class="fa-solid fa-user-plus"></i></div>
+      <div class="modal-head-title" id="mu-title">Novo Usuário</div>
+      <button class="modal-close" onclick="closeModal('modal-usuario')"><i class="fa-solid fa-xmark"></i></button>
+    </div>
+    <div class="modal-body">
+      <input type="hidden" id="mu-id">
+      <div class="fg"><label>Nome Completo *</label><input type="text" id="mu-nome" placeholder="Nome do servidor"></div>
+      <div class="form-grid">
+        <div class="fg"><label>Login *</label><input type="text" id="mu-usuario" placeholder="login.usuario"></div>
+        <div class="fg"><label>Perfil *</label><select id="mu-perfil"><option value="formador">Formador (só presença)</option><option value="operador">Operador</option><option value="admin">Administrador</option></select></div>
+      </div>
+      <div class="form-grid">
+        <div class="fg"><label>Senha *</label><input type="password" id="mu-senha" placeholder="Mínimo 8 caracteres"></div>
+        <div class="fg"><label>Confirmar Senha</label><input type="password" id="mu-senha2" placeholder="Repita a senha"></div>
+      </div>
+      <div class="alert alert-info"><i class="fa-solid fa-info-circle"></i> Administradores têm acesso total. Operadores não gerenciam usuários nem excluem dados.</div>
+    </div>
+    <div class="modal-foot">
+      <button class="btn btn-danger btn-sm" id="mu-del-btn" style="display:none;margin-right:auto" onclick="deletarUsuario()"><i class="fa-solid fa-user-slash"></i> Inativar</button>
+      <button class="btn btn-secondary" onclick="closeModal('modal-usuario')">Cancelar</button>
+      <button class="btn btn-primary" id="mu-save-btn" onclick="salvarUsuario()"><i class="fa-solid fa-floppy-disk"></i> Salvar</button>
+    </div>
+  </div>
+</div>
+
+<!-- ══ MODAL TEMPLATE CRIADO ══ -->
+<div class="modal-ov" id="modal-template-criado">
+  <div class="modal" style="max-width:440px">
+    <div class="modal-head" style="border-bottom:none">
+      <div class="modal-head-icon" style="background:var(--green-lt);color:var(--green)"><i class="fa-solid fa-file-circle-check"></i></div>
+      <div class="modal-head-title">Template do Certificado Criado</div>
+      <button class="modal-close" onclick="closeModal('modal-template-criado')"><i class="fa-solid fa-xmark"></i></button>
+    </div>
+    <div class="modal-body" style="padding-top:0">
+      <p style="color:var(--text2);line-height:1.6;font-size:14px">Um documento foi criado automaticamente na pasta <strong>Templates</strong> do Drive com os marcadores já inseridos.</p>
+      <p style="color:var(--muted);font-size:13px;margin-top:10px">Abra o documento para personalizar o layout visual — cores, fontes, brasão e assinaturas.</p>
+    </div>
+    <div class="modal-foot">
+      <button class="btn btn-secondary" onclick="closeModal('modal-template-criado')">Fazer depois</button>
+      <a class="btn btn-primary" id="btn-abrir-template" href="#" target="_blank" onclick="closeModal('modal-template-criado')"><i class="fa-solid fa-arrow-up-right-from-square"></i> Abrir template agora</a>
+    </div>
+  </div>
+</div>
+
+<!-- ══ MODAL SENHA ══ -->
+<div class="modal-ov" id="modal-senha"><div class="modal" style="max-width:420px">
+  <div class="modal-head"><div class="modal-head-icon"><i class="fa-solid fa-key"></i></div><div class="modal-head-title">Criar nova senha</div><button class="modal-close" onclick="closeModal('modal-senha')"><i class="fa-solid fa-xmark"></i></button></div>
+  <div class="modal-body"><p id="sn-motivo" class="alert alert-warn" style="margin-bottom:14px">Esta é a senha de fábrica, que qualquer pessoa pode descobrir. Crie a sua para continuar.</p>
+    <div class="fg" id="sn-atual-cx"><label>Senha atual</label><input type="password" id="sn-atual" autocomplete="current-password"></div>
+    <div class="fg"><label>Nova senha (8 caracteres ou mais)</label><input type="password" id="sn-1" autocomplete="new-password"></div>
+    <div class="fg"><label>Repita a nova senha</label><input type="password" id="sn-2" autocomplete="new-password"></div></div>
+  <div class="modal-foot"><button class="btn btn-primary" id="sn-btn" onclick="salvarSenha()">Salvar senha</button></div>
+</div></div>
+
+<div id="papel"></div>
+<div id="toast"></div>
+
+<script src="config.js"></script>
+<script src="qrcode.js"></script>
+<script src="comum.js"></script>
+<script>
+// Liga as telas à central: cada chamada leva o acesso de quem entrou
+var PN = 'formacoes_painel', acesso = ler(PN) || {};
+var LISTAS = /^get(Participantes|Presencas|Inscricoes|Usuarios|Historico|ResumoFormacao)$/;
+var google = { script: { get run() { return chamada({}); } } };
+function chamada(h) {
+  return new Proxy({}, { get: function (_, nome) {
+    if (nome === 'withSuccessHandler') return function (f) { return chamada({ s: f, f: h.f }); };
+    if (nome === 'withFailureHandler') return function (f) { return chamada({ s: h.s, f: f }); };
+    return function () {
+      central(nome, [].slice.call(arguments), acesso.token).then(function (r) {
+        if (r && (r.sessao || r.trocar)) { if (r.trocar) pedirSenhaNova(); else sair('Seu acesso venceu. Entre de novo.'); return; }
+        if (r && r.ok === false && LISTAS.test(nome)) throw new Error(r.error);
+        if (h.s) h.s(r);
+      }).catch(function (e) { if (h.f) h.f(e.message || e); else console.warn(nome, e); });
+    };
+  } });
+}
+
+// ─── ESTADO GLOBAL ───────────────────────────────────────
+var S = {
+  user: null, formacoes: [], participantes: [], presencas: [],
+  inscricoes: [], usuarios: [], historico: [], charts: {}, formacaoAtiva: null,
+};
+var _busy                = false;
+var _cargosList          = [];
+var _secList              = [];
+var _turnosList           = [];
+var _turnosFormacaoAtiva  = [];
+var _pollingTimer         = null;   // v4.2
+var _qrAtual              = null;   // v4.4 — { url, qrImg, eventoNome, turnoNome }
+
+var CARGOS_PRESET = [
+  'PROFESSOR(A)', 'DIRETOR(A)', 'VICE DIRETOR(A)', 'COORDENADOR(A)',
+  'SECRETÁRIO(A) ESCOLAR', 'AUXILIAR ADMINISTRATIVO', 'ASSISTENTE SOCIAL',
+  'PSICÓLOGO(A)', 'NUTRICIONISTA', 'MERENDEIRO(A)', 'VIGILANTE', 'PORTEIRO(A)'
+];
+
+// ─── HELPERS ─────────────────────────────────────────────
+function fmtDate(s) {
+  if (!s) return '—';
+  var d = String(s).substring(0, 10);
+  if (d.length < 10) return s;
+  var p = d.split('-');
+  return p[2] + '/' + p[1] + '/' + p[0];
+}
+function fmtTs(s) {
+  if (!s) return '—';
+  var t = String(s).substring(11, 16);
+  return fmtDate(s) + (t ? ' ' + t : '');
+}
+function fmtCPF(cpf) {
+  var s = String(cpf || '').replace(/\D/g, '').padStart(11, '0');
+  return s.replace(/(\d{3})(\d{3})(\d{3})(\d{2})/, '$1.$2.$3-$4');
+}
+function initDate() {
+  var n = new Date();
+  var dias  = ['Domingo','Segunda','Terça','Quarta','Quinta','Sexta','Sábado'];
+  var meses = ['jan','fev','mar','abr','mai','jun','jul','ago','set','out','nov','dez'];
+  document.getElementById('hdr-date').textContent =
+    dias[n.getDay()] + ', ' + n.getDate() + ' de ' + meses[n.getMonth()] + '. ' + n.getFullYear();
+}
+
+// ─── TOAST ───────────────────────────────────────────────
+function toast(msg, type) {
+  var t    = document.getElementById('toast');
+  var icon = type === 'err' ? 'fa-circle-xmark' : type === 'inf' ? 'fa-circle-info' : 'fa-circle-check';
+  var el   = document.createElement('div');
+  el.className = 'toast-item ' + (type || 'ok');
+  el.innerHTML = '<i class="fa-solid ' + icon + '"></i> ' + esc(msg);
+  t.appendChild(el);
+  setTimeout(function() {
+    el.style.opacity = '0'; el.style.transform = 'translateX(100px)'; el.style.transition = '.3s';
+    setTimeout(function() { el.remove(); }, 320);
+  }, 3500);
+}
+
+// ─── NAVEGAÇÃO ───────────────────────────────────────────
+var PAGE_TITLES = {
+  dashboard:'Dashboard', formacoes:'Formações', inscricoes:'Inscrições',
+  participantes:'Participantes', presenca:'Registro de Presença',
+  certificados:'Emissão de Certificados', emails:'Relatório de E-mails',
+  validar:'Validar Certificado', relatorios:'Relatórios', historico:'Histórico', usuarios:'Usuários',
+};
+function goto(sec) {
+  document.querySelectorAll('.section').forEach(function(s) { s.classList.remove('active'); });
+  document.querySelectorAll('.nav-item').forEach(function(b) { b.classList.remove('active'); });
+  var el = document.getElementById('sec-' + sec);
+  var nb = document.getElementById('nav-' + sec);
+  if (el) el.classList.add('active');
+  if (nb) nb.classList.add('active');
+  document.getElementById('hdr-title').textContent = PAGE_TITLES[sec] || sec;
+  closeSidebar();
+  // Ao sair da seção de certificados, para o polling
+  if (sec !== 'certificados') _pararPolling();
+  if (sec === 'dashboard')    loadDashboard();
+  if (sec === 'historico')    loadHistorico();
+  if (sec === 'usuarios')     loadUsuarios();
+  if (sec === 'emails')       carregarRelatorioEmails();
+  if (sec === 'relatorios' && !REL) carregarRelatorio();
+}
+function toggleSidebar() { document.getElementById('sidebar').classList.toggle('open'); document.getElementById('sb-overlay').classList.toggle('open'); }
+function closeSidebar()  { document.getElementById('sidebar').classList.remove('open'); document.getElementById('sb-overlay').classList.remove('open'); }
+function refresh()       { loadInitData(); loadDashboard(); toast('Dados atualizados.', 'inf'); }
+
+// ─── MODAIS ──────────────────────────────────────────────
+function openModal(id)  { document.getElementById(id).classList.add('open'); }
+function closeModal(id) { document.getElementById(id).classList.remove('open'); }
+document.addEventListener('click', function(e) {
+  if (e.target.classList.contains('modal-ov')) e.target.classList.remove('open');
+});
+function confirm2(title, msg, onOk) {
+  document.getElementById('confirm-title').textContent = title;
+  document.getElementById('confirm-msg').textContent   = msg;
+  var okBtn = document.getElementById('confirm-ok');
+  okBtn.disabled = false; okBtn.innerHTML = 'Confirmar';
+  okBtn.onclick = function() {
+    okBtn.disabled = true;
+    closeModal('modal-confirm');
+    setTimeout(function() { try { onOk(); } catch(e) { toast('Erro: ' + e, 'err'); } }, 120);
+  };
+  openModal('modal-confirm');
+}
+
+// ─── LOGIN ───────────────────────────────────────────────
+document.getElementById('l-user').addEventListener('keydown', function(e) { if (e.key === 'Enter') doLogin(); });
+
+
+// ─── INIT DATA ───────────────────────────────────────────
+function loadInitData() {
+  google.script.run
+    .withSuccessHandler(function(res) {
+      if (!res.ok) return;
+      S.formacoes = res.formacoes || [];
+      populateFormacaoSels();
+      renderFormacoes();
+    })
+    .withFailureHandler(function(e) { toast('Erro ao carregar dados: ' + e, 'err'); })
+    .getInitData();
+}
+
+function populateFormacaoSels() {
+  var sels = ['part-formacao-sel','pres-formacao-sel','cert-formacao-sel','insc-formacao-sel','email-formacao-sel','rel-formacao-sel'];
+  sels.forEach(function(id) {
+    var sel = document.getElementById(id);
+    if (!sel) return;
+    var cur = sel.value;
+    var baseOpt = id === 'email-formacao-sel' || id === 'rel-formacao-sel'
+      ? '<option value="">Todas as formações</option>'
+      : '<option value="">Escolha uma formação...</option>';
+    sel.innerHTML = baseOpt + S.formacoes.filter(function(f) {
+      return f && f.id && f.nome && f.nome.trim();
+    }).map(function(f) {
+      return '<option value="' + f.id + '"' + (f.id === cur ? ' selected' : '') + '>' +
+        esc(f.nome) + ' — ' + fmtDate(f.dataInicio) + '</option>';
+    }).join('');
+  });
+}
+
+// ─── DASHBOARD ───────────────────────────────────────────
+function loadDashboard() {
+  document.getElementById('dash-stats').innerHTML = '<div class="loading-state" style="grid-column:1/-1"><div class="spinner"></div></div>';
+  document.getElementById('dash-stats2').style.display   = 'none';
+  document.getElementById('dash-charts').style.display   = 'none';
+  document.getElementById('dash-recentes').style.display = 'none';
+  google.script.run
+    .withSuccessHandler(renderDashboard)
+    .withFailureHandler(function(e) { toast('Erro no dashboard: ' + e, 'err'); })
+    .getDashboard();
+}
+
+function renderDashboard(d) {
+  if (!d.ok) { toast('Erro: ' + d.error, 'err'); return; }
+  document.getElementById('dash-stats').innerHTML =
+    statCard('blue',   'fa-calendar-days',   'Total Formações',      d.totalFormacoes,     'eventos cadastrados')   +
+    statCard('gold',   'fa-users',            'Participantes',         d.totalParticipantes, 'inscrições confirmadas') +
+    statCard('green',  'fa-certificate',       'Certificados Emitidos', d.totalCertificados,  'certificados gerados')  +
+    statCard('purple', 'fa-clipboard-check',   'Presenças Registradas', d.totalPresencas,     'registros de presença');
+
+  var s2 = document.getElementById('dash-stats2');
+  s2.innerHTML =
+    statCard('cyan',   'fa-envelope-circle-check', 'E-mails Enviados',    d.emailEnviados || 0,   'avisos enviados') +
+    statCard('orange', 'fa-envelope-open',          'Na Fila de E-mail',   d.emailFila || 0,       'aguardando envio')       +
+    statCard('red',    'fa-triangle-exclamation',   'Falhas de E-mail',    d.emailFalhas || 0,     'requerem atenção')       +
+    statCard('navy',   'fa-calendar-check',         'Formações Ativas',    d.formacoesAtivas || 0, 'em andamento');
+  s2.style.display = '';
+
+  var badge = document.getElementById('badge-inscricoes');
+  if (d.inscricoesPendentes > 0) { badge.textContent = d.inscricoesPendentes; badge.style.display = ''; }
+  else { badge.style.display = 'none'; }
+
+  document.getElementById('dash-charts').style.display   = '';
+  document.getElementById('dash-recentes').style.display = '';
+
+  var ctxM = document.getElementById('chart-mov').getContext('2d');
+  if (S.charts.mov) S.charts.mov.destroy();
+  S.charts.mov = new Chart(ctxM, {
+    type: 'bar',
+    data: {
+      labels: d.porMes.map(function(m) { return m.mes; }),
+      datasets: [
+        { label:'Formações',    data: d.porMes.map(function(m){ return m.formacoes; }),    backgroundColor:'rgba(26,107,58,.7)',  borderRadius:6 },
+        { label:'Certificados', data: d.porMes.map(function(m){ return m.certificados; }), backgroundColor:'rgba(245,158,11,.7)', borderRadius:6 },
+      ]
+    },
+    options: { responsive:true, plugins:{ legend:{ position:'top' } }, scales:{ y:{ beginAtZero:true, ticks:{ stepSize:1 } } } }
+  });
+
+  var secsEl = document.getElementById('dash-secs');
+  if (d.rankSecretarias && d.rankSecretarias.length) {
+    var max = d.rankSecretarias[0].total || 1;
+    secsEl.innerHTML = d.rankSecretarias.map(function(s, i) {
+      var pct = Math.round((s.total / max) * 100);
+      return '<div style="margin-bottom:12px"><div style="display:flex;justify-content:space-between;font-size:13px;margin-bottom:5px">' +
+        '<span style="font-weight:500;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:180px">' + esc(s.nome) + '</span>' +
+        '<span style="color:var(--muted);font-weight:600;flex-shrink:0;margin-left:8px">' + s.total + '</span></div>' +
+        '<div class="progress-bar"><div class="progress-fill" style="width:' + pct + '%;background:' + ['#1a6b3a','#059669','#f59e0b','#dc2626','#7c3aed','#ea580c'][i%6] + '"></div></div></div>';
+    }).join('');
+  } else {
+    secsEl.innerHTML = '<div class="empty-state"><i class="fa-solid fa-building-columns"></i><div>Sem dados</div></div>';
+  }
+
+  var tb = document.getElementById('tbody-recentes');
+  if (d.recentes && d.recentes.length) {
+    tb.innerHTML = d.recentes.map(function(f) {
+      return '<tr>' +
+        '<td style="font-weight:500">' + esc(f.nome) + '</td>' +
+        '<td>' + fmtDate(f.dataInicio || f.data) + (f.dataFim && f.dataFim !== f.dataInicio ? ' a ' + fmtDate(f.dataFim) : '') + '</td>' +
+        '<td style="font-size:12px;color:var(--muted)">' + esc(f.local || '—') + '</td>' +
+        '<td><span class="badge badge-blue">' + f.chTotal + 'h</span></td>' +
+        '<td><span class="badge badge-gold">' + f.participantes + '</span></td>' +
+        '<td><span class="badge badge-cyan">' + (f.inscricoes || 0) + '</span></td>' +
+        '<td><span class="badge badge-green">' + f.certificados + '</span></td>' +
+        '<td><span class="badge badge-' + (f.status === 'Ativa' ? 'green' : 'gray') + '">' + esc(f.status) + '</span></td></tr>';
+    }).join('');
+  } else {
+    tb.innerHTML = '<tr><td colspan="8" class="tbl-empty"><i class="fa-solid fa-calendar-xmark"></i> Nenhuma formação</td></tr>';
+  }
+}
+
+function statCard(cls, icon, lbl, val, sub) {
+  return '<div class="stat-card ' + cls + '">' +
+    '<div class="stat-icon"><i class="fa-solid ' + icon + '"></i></div>' +
+    '<div class="stat-info"><div class="stat-val">' + val + '</div><div class="stat-lbl">' + lbl + '</div>' +
+    '<div style="font-size:11px;color:var(--muted);margin-top:4px">' + sub + '</div></div></div>';
+}
+
+// ─── FORMAÇÕES ───────────────────────────────────────────
+function renderFormacoes() {
+  var tb = document.getElementById('tbody-formacoes');
+  if (!tb) return;
+  var s    = (document.getElementById('form-search')?.value || '').toLowerCase();
+  var st   = document.getElementById('form-status')?.value || '';
+  var list = S.formacoes.filter(function(f) {
+    if (!f || !f.id || !f.nome) return false;
+    return (!s || f.nome.toLowerCase().includes(s) || (f.local || '').toLowerCase().includes(s)) &&
+           (!st || f.status === st);
+  });
+  var isAdmin = S.user && S.user.perfil === 'admin';
+  if (!list.length) {
+    tb.innerHTML = '<tr><td colspan="8" class="tbl-empty"><i class="fa-solid fa-calendar-xmark"></i> Nenhuma formação encontrada</td></tr>';
+    return;
+  }
+  try {
+    tb.innerHTML = list.map(function(f) {
+      var turnosArr = [];
+      try { turnosArr = JSON.parse(f.turnos || '[]'); } catch(e) {}
+      var turnosBadges = turnosArr.map(function(t) {
+        return '<span class="badge badge-blue">' + esc(t.nome) + ' ' + (t.ch || 0) + 'h</span>';
+      }).join(' ');
+      var vagas = Number(f.vagas) || 0;
+      var inscAberta = f.inscricoesAbertas === 'true';
+      var dataFimNorm = String(f.dataFim || '').substring(0,10);
+      var dataIniNorm = String(f.dataInicio || '').substring(0,10);
+      var periodo = fmtDate(f.dataInicio);
+      var periodoBadge = '';
+      if (dataFimNorm && dataFimNorm !== dataIniNorm) {
+        var diffMs   = new Date(dataFimNorm+'T00:00:00') - new Date(dataIniNorm+'T00:00:00');
+        var diffDias = Math.round(diffMs / 86400000) + 1;
+        periodo += ' a ' + fmtDate(f.dataFim);
+        periodoBadge = ' <span class="badge badge-blue" style="font-size:10px">' + diffDias + ' dias</span>';
+      }
+      return '<tr>' +
+        '<td style="font-weight:500">' + esc(f.nome) + '</td>' +
+        '<td>' + periodo + periodoBadge + '</td>' +
+        '<td style="font-size:12px;color:var(--muted)">' + esc(f.local || '—') + '</td>' +
+        '<td><span class="badge badge-blue">' + f.chTotal + 'h</span></td>' +
+        '<td>' + (turnosBadges || '<span class="badge badge-gray">—</span>') + '</td>' +
+        '<td>' + (vagas > 0 ? '<span class="badge badge-gray">' + vagas + ' vagas</span>' : '<span class="badge badge-gray">Ilimitado</span>') +
+          (inscAberta ? ' <span class="badge badge-green"><i class="fa-solid fa-globe"></i> Aberto</span>' : '') + '</td>' +
+        '<td><span class="badge badge-' + (f.status === 'Ativa' ? 'green' : 'gray') + '">' + esc(f.status) + '</span></td>' +
+        '<td style="white-space:nowrap">' +
+          '<button class="btn btn-secondary btn-sm" onclick="abrirFormacao(\'' + f.id + '\')"><i class="fa-solid fa-arrow-right"></i> Abrir</button>' +
+          (isAdmin ? ' <button class="btn btn-secondary btn-sm" onclick=\'openModalFormacao(' + JSON.stringify(f).replace(/'/g,"&#39;") + ')\'><i class="fa-solid fa-pen"></i></button>' : '') +
+        '</td></tr>';
+    }).join('');
+  } catch(err) {
+    tb.innerHTML = '<tr><td colspan="8" class="tbl-empty"><i class="fa-solid fa-triangle-exclamation"></i> Erro ao renderizar formações.</td></tr>';
+    console.error('renderFormacoes error:', err);
+  }
+}
+
+function abrirFormacao(id) {
+  S.formacaoAtiva = id;
+  document.getElementById('part-formacao-sel').value = id;
+  carregarParticipantes();
+  goto('participantes');
+}
+
+function openModalFormacao(f) {
+  var isEdit = !!(f && f.id);
+  document.getElementById('mf-title').textContent = isEdit ? 'Editar Formação' : 'Nova Formação';
+  document.getElementById('mf-id').value           = isEdit ? f.id : '';
+  document.getElementById('mf-nome').value         = isEdit ? f.nome : '';
+  document.getElementById('mf-data-inicio').value  = isEdit ? String(f.dataInicio || '').substring(0, 10) : '';
+  document.getElementById('mf-data-fim').value     = isEdit ? String(f.dataFim || f.dataInicio || '').substring(0, 10) : '';
+  document.getElementById('mf-local').value        = isEdit ? f.local || '' : '';
+  document.getElementById('mf-status').value       = isEdit ? f.status : 'Ativa';
+  document.getElementById('mf-vagas').value        = isEdit ? (f.vagas || 0) : 0;
+  document.getElementById('mf-inscricoes-abertas').checked = isEdit ? (f.inscricoesAbertas === 'true') : false;
+  document.getElementById('mf-exibir-vagas').checked       = isEdit ? (f.exibirVagas === 'true') : false;
+  document.getElementById('mf-aprovar-manual').checked     = isEdit ? (f.aprovarManual === 'true') : false;
+  document.getElementById('mf-insc-inicio').value = isEdit ? String(f.dataInscricaoInicio || '').substring(0, 10) : '';
+  document.getElementById('mf-insc-fim').value    = isEdit ? String(f.dataInscricaoFim    || '').substring(0, 10) : '';
+  var arteUrl = isEdit ? (f.arteUrl || '') : '';
+  document.getElementById('mf-arte-url').value = arteUrl;
+  var prevImg = document.getElementById('mf-arte-preview');
+  if (arteUrl) { prevImg.src = arteUrl; prevImg.classList.add('visible'); }
+  else { prevImg.classList.remove('visible'); }
+  var cargos = [];
+  if (isEdit && f.listaCargos) { try { cargos = JSON.parse(f.listaCargos); } catch(e) {} }
+  initCargoEditor(cargos);
+  initSecEditor([]);
+  document.getElementById('mf-sec-label').value = '';
+  if (isEdit && f.id) {
+    google.script.run
+      .withSuccessHandler(function(res) {
+        if (res && res.ok && res.campos) {
+          var secCampo = res.campos.find(function(c) { return c.key === 'secretaria'; });
+          if (secCampo) {
+            if (secCampo.label) document.getElementById('mf-sec-label').value = secCampo.label;
+            if (Array.isArray(secCampo.opcoes)) initSecEditor(secCampo.opcoes);
+            onSecLabelChange();
+          }
+        }
+      })
+      .getCamposFormulario(f.id);
+  }
+  onSecLabelChange();
+  var turnos = [];
+  if (isEdit && f.turnos) { try { turnos = JSON.parse(f.turnos); } catch(e) {} }
+  turnos = turnos.map(function(t, i) { return { id: t.id || ('T' + i), nome: t.nome, ch: Number(t.ch) || 4 }; });
+  initTurnosEditor(turnos);
+  document.getElementById('mf-del-btn').style.display = (isEdit && S.user && S.user.perfil === 'admin') ? '' : 'none';
+  resetBtn('mf-save-btn');
+  openModal('modal-formacao');
+}
+
+function salvarFormacao() {
+  if (_busy) return;
+  _busy = true;
+  var id      = document.getElementById('mf-id').value;
+  var nome    = document.getElementById('mf-nome').value.trim();
+  var dataIni = document.getElementById('mf-data-inicio').value;
+  if (!nome || !dataIni) { _busy = false; toast('Preencha nome e data de início.', 'err'); return; }
+  var turnosValidos = _turnosList.filter(function(t) { return t.nome.trim(); });
+  if (!turnosValidos.length) { _busy = false; toast('Adicione ao menos um turno.', 'err'); return; }
+  var payload = {
+    id: id, nome: nome, dataInicio: dataIni,
+    dataFim:          document.getElementById('mf-data-fim').value || dataIni,
+    local:            document.getElementById('mf-local').value.trim(),
+    status:           document.getElementById('mf-status').value,
+    vagas:            Number(document.getElementById('mf-vagas').value) || 0,
+    inscricoesAbertas:document.getElementById('mf-inscricoes-abertas').checked,
+    exibirVagas:      document.getElementById('mf-exibir-vagas').checked,
+    aprovarManual:    document.getElementById('mf-aprovar-manual').checked,
+    arteUrl:          document.getElementById('mf-arte-url').value.trim(),
+    listaCargos:      _cargosList.slice(),
+    dataInscricaoInicio: document.getElementById('mf-insc-inicio').value || '',
+    dataInscricaoFim:    document.getElementById('mf-insc-fim').value    || '',
+    turnos:           turnosValidos,
+    criadoPor:        S.user ? S.user.nome : 'Admin',
+    atualizadoPor:    S.user ? S.user.nome : 'Admin',
+  };
+  lockBtn('mf-save-btn');
+  var cb = function(r) {
+    _busy = false; unlockBtn('mf-save-btn');
+    if (!r.ok) { toast(r.error, 'err'); return; }
+    var fid = r.id || id;
+    if (fid) {
+      google.script.run
+        .withSuccessHandler(function(resC) {
+          if (resC && resC.ok && resC.campos) {
+            var secLabel  = (document.getElementById('mf-sec-label').value || '').trim();
+            var isEscola  = secLabel.toLowerCase().includes('escola');
+            var camposAtu = resC.campos.map(function(c) {
+              if (c.key === 'secretaria') {
+                return Object.assign({}, c, {
+                  label: secLabel || 'Secretaria / Órgão',
+                  opcoes: isEscola ? [] : _secList.slice(),
+                  fonte:  isEscola ? 'ESCOLAS' : '',
+                  tipo:   (isEscola || _secList.length > 0) ? 'select' : 'text',
+                });
+              }
+              return c;
+            });
+            google.script.run.saveCamposFormulario(fid, camposAtu);
+          }
+        })
+        .getCamposFormulario(fid);
+    }
+    if (!id && r.templateDocId) {
+      var urlTpl = 'https://docs.google.com/presentation/d/' + r.templateDocId + '/edit';
+      toast('Formação criada com sucesso!', 'ok');
+      setTimeout(function() {
+        document.getElementById('btn-abrir-template').href = urlTpl;
+        openModal('modal-template-criado');
+      }, 400);
+    } else {
+      toast(id ? 'Formação salva!' : 'Formação criada!', 'ok');
+    }
+    closeModal('modal-formacao');
+    loadInitData(); loadDashboard();
+  };
+  var fn = google.script.run.withSuccessHandler(cb)
+    .withFailureHandler(function(e) { _busy = false; unlockBtn('mf-save-btn'); toast('Erro: ' + e, 'err'); });
+  id ? fn.updateFormacao(payload) : fn.addFormacao(payload);
+}
+
+function deletarFormacao() {
+  var id = document.getElementById('mf-id').value;
+  confirm2('Excluir formação', 'Esta formação será excluída. Deseja continuar?', function() {
+    google.script.run
+      .withSuccessHandler(function(r) {
+        if (!r.ok) { toast(r.error, 'err'); return; }
+        toast('Formação excluída.', 'ok');
+        closeModal('modal-formacao');
+        loadInitData(); loadDashboard();
+      })
+      .withFailureHandler(function(e) { toast('Erro: ' + e, 'err'); })
+      .deleteFormacao(id, S.user ? S.user.nome : 'Admin');
+  });
+}
+
+// ─── TURNOS ──────────────────────────────────────────────
+function _getDiasEvento() {
+  var ini = document.getElementById('mf-data-inicio').value;
+  var fim = document.getElementById('mf-data-fim').value || ini;
+  if (!ini) return [];
+  var dias = []; var cur = new Date(ini + 'T00:00:00'); var end = new Date(fim + 'T00:00:00'); var max = 30;
+  while (cur <= end && max-- > 0) {
+    dias.push({ valor: cur.toISOString().substring(0,10), label: cur.toLocaleDateString('pt-BR', { day:'2-digit', month:'2-digit', weekday:'short', timeZone:'UTC' }) });
+    cur.setUTCDate(cur.getUTCDate() + 1);
+  }
+  return dias;
+}
+
+function initTurnosEditor(lista) { _turnosList = lista && lista.length ? lista.slice() : []; renderTurnosLista(); }
+
+function renderTurnosLista() {
+  var cont = document.getElementById('turnos-lista');
+  if (!cont) return;
+  var dias = _getDiasEvento();
+  var gerarHtml = '';
+  if (dias.length > 1) {
+    gerarHtml = '<div style="margin-bottom:10px;display:flex;flex-wrap:wrap;gap:6px;align-items:center">' +
+      '<span style="font-size:11px;color:var(--muted);font-weight:600">Gerar turnos rápidos:</span>';
+    [{ label:'Manhã + Tarde (por dia)', turnos: ['Manhã','Tarde'] },
+     { label:'Manhã + Tarde + Noite (por dia)', turnos: ['Manhã','Tarde','Noite'] },
+     { label:'Somente Manhã (por dia)', turnos: ['Manhã'] }].forEach(function(op) {
+      gerarHtml += '<button type="button" class="cargo-preset-btn" onclick="gerarTurnosAuto(' + JSON.stringify(op.turnos) + ')">' + op.label + '</button>';
+    });
+    gerarHtml += '</div>';
+  }
+  if (!_turnosList.length) { cont.innerHTML = gerarHtml + '<p style="font-size:12px;color:var(--muted);font-style:italic">Nenhum turno adicionado. Clique em "+ Adicionar Turno".</p>'; return; }
+  cont.innerHTML = gerarHtml + _turnosList.map(function(t, i) {
+    var diasOpts = dias.map(function(d) { return '<option value="' + d.label + '"' + (t.nome && t.nome.includes(d.label) ? ' selected' : '') + '>' + d.label + '</option>'; }).join('');
+    var diaSelector = dias.length > 1 ? '<select style="width:130px;border:1px solid var(--border);border-radius:6px;padding:6px 8px;font-size:12px;min-height:36px;flex-shrink:0" onchange="atualizarNomeTurno(' + i + ',this.value,document.getElementById(\'nome-turno-' + i + '\').value)"><option value="">Dia...</option>' + diasOpts + '</select>' : '';
+    return '<div style="display:flex;align-items:center;gap:8px;background:#fff;border:1px solid var(--border);border-radius:var(--rs);padding:8px 10px">' +
+      diaSelector +
+      '<input type="text" id="nome-turno-' + i + '" value="' + esc(t.nome) + '" placeholder="Nome do turno" oninput="_turnosList[' + i + '].nome=this.value" style="flex:1;border:1px solid var(--border);border-radius:6px;padding:6px 10px;font-size:13px;min-height:36px">' +
+      '<input type="number" value="' + (t.ch || 4) + '" min="1" max="24" oninput="_turnosList[' + i + '].ch=Number(this.value)||0" style="width:70px;border:1px solid var(--border);border-radius:6px;padding:6px 8px;font-size:13px;min-height:36px">' +
+      '<span style="font-size:11px;color:var(--muted);white-space:nowrap">h</span>' +
+      '<button type="button" class="btn btn-danger btn-sm" onclick="removeTurnoRow(' + i + ')"><i class="fa-solid fa-trash"></i></button></div>';
+  }).join('');
+}
+
+function addTurnoRow() { var dias = _getDiasEvento(); var d = dias.length > 0 ? dias[0].label : ''; _turnosList.push({ id: 'T' + Date.now(), nome: d ? d + ' — ' : '', ch: 4 }); renderTurnosLista(); var inputs = document.querySelectorAll('#turnos-lista input[type=text]'); if (inputs.length) inputs[inputs.length - 1].focus(); }
+function removeTurnoRow(i) { _turnosList.splice(i, 1); renderTurnosLista(); }
+function gerarTurnosAuto(nomesTurnos) { var dias = _getDiasEvento(); if (!dias.length) { alert('Preencha as datas do evento primeiro.'); return; } _turnosList = []; dias.forEach(function(d) { nomesTurnos.forEach(function(nome) { _turnosList.push({ id: 'T' + Date.now() + Math.random().toString(36).slice(2), nome: d.label + ' — ' + nome, ch: 4 }); }); }); renderTurnosLista(); }
+function atualizarNomeTurno(i, diaLabel, nomeAtual) { var parteNome = nomeAtual.includes(' — ') ? nomeAtual.split(' — ').slice(1).join(' — ') : nomeAtual; _turnosList[i].nome = diaLabel ? diaLabel + ' — ' + parteNome : parteNome; document.getElementById('nome-turno-' + i).value = _turnosList[i].nome; }
+
+// ─── EDITOR DE CARGOS ────────────────────────────────────
+function initCargoEditor(lista) { _cargosList = lista && lista.length ? lista.slice() : []; renderCargoTags(); renderCargoPresets(); }
+function renderCargoTags() { var wrap = document.getElementById('cargo-tags-wrap'); var input = document.getElementById('cargo-tag-input'); wrap.querySelectorAll('.cargo-tag').forEach(function(t) { t.remove(); }); _cargosList.forEach(function(cargo, i) { var tag = document.createElement('span'); tag.className = 'cargo-tag'; tag.innerHTML = esc(cargo) + '<button type="button" onclick="removeCargoTag(' + i + ')" title="Remover">×</button>'; wrap.insertBefore(tag, input); }); }
+function renderCargoPresets() { var container = document.getElementById('cargo-presets'); container.innerHTML = ''; CARGOS_PRESET.forEach(function(cargo) { if (_cargosList.indexOf(cargo) >= 0) return; var btn = document.createElement('button'); btn.type = 'button'; btn.className = 'cargo-preset-btn'; btn.textContent = '+ ' + cargo; btn.onclick = function() { addCargoTag(cargo); }; container.appendChild(btn); }); }
+function addCargoTag(val) { val = String(val || '').trim().toUpperCase(); if (!val || _cargosList.indexOf(val) >= 0) return; _cargosList.push(val); renderCargoTags(); renderCargoPresets(); document.getElementById('cargo-tag-input').value = ''; }
+function removeCargoTag(i) { _cargosList.splice(i, 1); renderCargoTags(); renderCargoPresets(); }
+function focusCargoInput() { document.getElementById('cargo-tag-input').focus(); }
+function cargoKeydown(e) { if (e.key === 'Enter' || e.key === ',') { e.preventDefault(); addCargoTag(e.target.value); } else if (e.key === 'Backspace' && e.target.value === '' && _cargosList.length > 0) removeCargoTag(_cargosList.length - 1); }
+function cargoTagInputResize(inp) { inp.style.width = Math.max(120, inp.value.length * 9) + 'px'; }
+
+// ─── EDITOR DE SECRETARIA ────────────────────────────────
+function initSecEditor(lista) { _secList = lista && lista.length ? lista.slice() : []; renderSecTags(); }
+function onSecLabelChange() { var infoEl = document.getElementById('sec-fonte-info'); var wrapEl = document.getElementById('sec-opcoes-custom-wrap'); if (!infoEl || !wrapEl) return; var isEscola = (document.getElementById('mf-sec-label').value || '').toLowerCase().includes('escola'); infoEl.style.display = isEscola ? '' : 'none'; wrapEl.style.display = isEscola ? 'none' : ''; }
+function renderSecTags() { var wrap = document.getElementById('sec-tags-wrap'); var input = document.getElementById('sec-tag-input'); wrap.querySelectorAll('.cargo-tag').forEach(function(t) { t.remove(); }); _secList.forEach(function(op, i) { var tag = document.createElement('span'); tag.className = 'cargo-tag'; tag.innerHTML = esc(op) + '<button type="button" onclick="removeSecTag(' + i + ')" title="Remover">×</button>'; wrap.insertBefore(tag, input); }); }
+function addSecTag(val) { val = String(val || '').trim(); if (!val || _secList.indexOf(val) >= 0) return; _secList.push(val); renderSecTags(); document.getElementById('sec-tag-input').value = ''; }
+function removeSecTag(i) { _secList.splice(i, 1); renderSecTags(); }
+function focusSecInput() { document.getElementById('sec-tag-input').focus(); }
+function secKeydown(e) { if (e.key === 'Enter' || e.key === ',') { e.preventDefault(); addSecTag(e.target.value); } else if (e.key === 'Backspace' && e.target.value === '' && _secList.length > 0) removeSecTag(_secList.length - 1); }
+
+// ─── ARTE PREVIEW ────────────────────────────────────────
+function previewArte() { var url = document.getElementById('mf-arte-url').value.trim(); var img = document.getElementById('mf-arte-preview'); if (url) { img.src = url; img.classList.add('visible'); } else { img.classList.remove('visible'); } }
+
+// ─── INSCRIÇÕES ──────────────────────────────────────────
+function carregarInscricoes() {
+  var fid   = document.getElementById('insc-formacao-sel').value;
+  var card  = document.getElementById('card-inscricoes');
+  var lArea = document.getElementById('insc-link-area');
+  if (!fid) { card.style.display = 'none'; lArea.style.display = 'none'; return; }
+  S.formacaoAtiva = fid;
+  var f = S.formacoes.find(function(x) { return x.id === fid; });
+  document.getElementById('insc-card-title').textContent = 'Inscrições — ' + (f ? f.nome : fid);
+  card.style.display = '';
+  var btnLote = document.getElementById('btn-aprovar-lote');
+  if (btnLote) btnLote.style.display = (f && f.aprovarManual === 'true') ? '' : 'none';
+  var avisoAutoEl = document.getElementById('aviso-aprovacao-auto');
+  if (avisoAutoEl) avisoAutoEl.style.display = (f && f.aprovarManual !== 'true') ? '' : 'none';
+  google.script.run.withSuccessHandler(function(res) { if (res.ok) { document.getElementById('insc-link-url').textContent = res.url; document.getElementById('insc-link-open').href = res.url; lArea.style.display = ''; } }).getUrlFormulario(fid);
+  document.getElementById('tbody-inscricoes').innerHTML = '<tr><td colspan="8" class="tbl-empty"><div class="spinner" style="margin:0 auto 8px"></div></td></tr>';
+  google.script.run
+    .withSuccessHandler(function(lista) { S.inscricoes = lista || []; renderInscricoes(); })
+    .withFailureHandler(function(e) { toast('Erro: ' + e, 'err'); })
+    .getInscricoes(fid);
+}
+
+function copiarLinkFormulario() {
+  var url = document.getElementById('insc-link-url').textContent;
+  if (!url || url === '—') return;
+  navigator.clipboard.writeText(url).then(function() { toast('Link copiado!', 'ok'); }).catch(function() {
+    var ta = document.createElement('textarea'); ta.value = url; document.body.appendChild(ta); ta.select(); document.execCommand('copy'); document.body.removeChild(ta); toast('Link copiado!', 'ok');
+  });
+}
+
+function renderInscricoes() {
+  var s    = (document.getElementById('insc-search')?.value || '').toLowerCase();
+  var st   = document.getElementById('insc-status-filter')?.value || '';
+  var list = S.inscricoes.filter(function(i) { return (!s || i.nome.toLowerCase().includes(s) || i.cpf.includes(s) || (i.email||'').toLowerCase().includes(s)) && (!st || i.statusInscricao === st); });
+  var tb      = document.getElementById('tbody-inscricoes');
+  var isAdmin = S.user && S.user.perfil === 'admin';
+  var fid     = document.getElementById('insc-formacao-sel').value;
+  var fAtual  = S.formacoes.find(function(x) { return x.id === fid; });
+  var precisaAprovar = fAtual && fAtual.aprovarManual === 'true';
+  if (!list.length) { tb.innerHTML = '<tr><td colspan="8" class="tbl-empty"><i class="fa-solid fa-file-pen"></i> Nenhuma inscrição encontrada</td></tr>'; return; }
+  tb.innerHTML = list.map(function(ins, i) {
+    var stClass = { 'Pendente':'gold', 'Aprovada':'green', 'Cancelada':'gray' }[ins.statusInscricao] || 'gray';
+    return '<tr><td>' + (i+1) + '</td><td style="font-weight:500">' + esc(ins.nome) + '</td>' +
+      '<td style="font-family:monospace;font-size:12px">' + fmtCPF(ins.cpf) + '</td>' +
+      '<td style="font-size:12px">' + esc(ins.email || '—') + '</td>' +
+      '<td style="font-size:12px">' + esc((ins.cargo ? ins.cargo + ' — ' : '') + (ins.secretaria || '')) + '</td>' +
+      '<td style="font-size:12px;color:var(--muted)">' + fmtDate(ins.criadoEm) + '</td>' +
+      '<td><span class="badge badge-' + stClass + '">' + esc(ins.statusInscricao) + '</span></td>' +
+      '<td style="white-space:nowrap">' +
+        (ins.statusInscricao === 'Pendente' && isAdmin && precisaAprovar
+          ? '<button class="btn btn-success btn-sm" onclick="aprovarInscricao(\'' + ins.id + '\')"><i class="fa-solid fa-check"></i> Aprovar</button> <button class="btn btn-danger btn-sm" onclick="cancelarInscricao(\'' + ins.id + '\')"><i class="fa-solid fa-xmark"></i> Cancelar</button>'
+          : ins.statusInscricao === 'Pendente' && isAdmin
+            ? '<button class="btn btn-danger btn-sm" onclick="cancelarInscricao(\'' + ins.id + '\')"><i class="fa-solid fa-xmark"></i> Cancelar</button>'
+            : '—') +
+      '</td></tr>';
+  }).join('');
+}
+
+function aprovarInscricao(id) { confirm2('Aprovar inscrição', 'O participante será movido para a lista de confirmados. Confirmar?', function() { google.script.run.withSuccessHandler(function(r) { if (!r.ok) { toast(r.error, 'err'); return; } toast('Inscrição aprovada!', 'ok'); carregarInscricoes(); loadDashboard(); }).withFailureHandler(function(e) { toast('Erro: ' + e, 'err'); }).aprovarInscricao(id, S.user ? S.user.nome : 'Admin'); }); }
+function cancelarInscricao(id) { confirm2('Cancelar inscrição', 'Essa inscrição será marcada como cancelada. Confirmar?', function() { google.script.run.withSuccessHandler(function(r) { if (!r.ok) { toast(r.error, 'err'); return; } toast('Inscrição cancelada.', 'ok'); carregarInscricoes(); loadDashboard(); }).withFailureHandler(function(e) { toast('Erro: ' + e, 'err'); }).cancelarInscricao(id, S.user ? S.user.nome : 'Admin'); }); }
+function aprovarTodasPendentes() {
+  var pendentes = S.inscricoes.filter(function(i) { return i.statusInscricao === 'Pendente'; });
+  if (!pendentes.length) { toast('Nenhuma inscrição pendente.', 'inf'); return; }
+  confirm2('Aprovar em lote', 'Aprovar ' + pendentes.length + ' inscrição(ões) pendente(s)?', function() {
+    var total = pendentes.length, done = 0, erros = 0;
+    pendentes.forEach(function(ins) {
+      google.script.run.withSuccessHandler(function(r) { done++; if (!r.ok) erros++; if (done === total) { toast((total - erros) + ' aprovada(s)' + (erros ? ', ' + erros + ' com erro.' : '!'), erros ? 'inf' : 'ok'); carregarInscricoes(); loadDashboard(); } }).withFailureHandler(function() { done++; erros++; }).aprovarInscricao(ins.id, S.user ? S.user.nome : 'Admin');
+    });
+  });
+}
+
+// ─── PARTICIPANTES ───────────────────────────────────────
+function carregarParticipantes() {
+  var fid = document.getElementById('part-formacao-sel').value;
+  var card = document.getElementById('card-participantes'); var btn = document.getElementById('btn-add-part');
+  if (!fid) { card.style.display = 'none'; btn.style.display = 'none'; return; }
+  S.formacaoAtiva = fid;
+  var f = S.formacoes.find(function(x) { return x.id === fid; });
+  document.getElementById('part-card-title').textContent = 'Participantes — ' + (f ? f.nome : fid);
+  card.style.display = ''; btn.style.display = '';
+  document.getElementById('tbody-participantes').innerHTML = '<tr><td colspan="7" class="tbl-empty"><div class="spinner" style="margin:0 auto 8px"></div></td></tr>';
+  google.script.run.withSuccessHandler(function(lista) { S.participantes = lista || []; renderParticipantes(); }).withFailureHandler(function(e) { toast('Erro: ' + e, 'err'); }).getParticipantes(fid);
+}
+
+function renderParticipantes() {
+  var s    = (document.getElementById('part-search')?.value || '').toLowerCase();
+  var list = S.participantes.filter(function(p) { return !s || p.nome.toLowerCase().includes(s) || p.cpf.includes(s) || (p.secretaria||'').toLowerCase().includes(s); });
+  var tb = document.getElementById('tbody-participantes'); var isAdmin = S.user && S.user.perfil === 'admin';
+  if (!list.length) { tb.innerHTML = '<tr><td colspan="7" class="tbl-empty"><i class="fa-solid fa-users"></i> Nenhum participante cadastrado</td></tr>'; return; }
+  tb.innerHTML = list.map(function(p, i) {
+    var origem = p.origem && p.origem.startsWith('INSCRICAO') ? '<span class="badge badge-cyan" style="font-size:9px"><i class="fa-solid fa-globe"></i> Web</span> ' : '';
+    return '<tr><td>' + (i+1) + '</td><td style="font-weight:500">' + origem + esc(p.nome) + '</td>' +
+      '<td style="font-family:monospace;font-size:12px">' + fmtCPF(p.cpf) + '</td>' +
+      '<td style="font-size:12px">' + esc(p.cargo || '—') + '</td>' +
+      '<td style="font-size:12px">' + esc(p.secretaria || '—') + '</td>' +
+      '<td style="font-size:12px">' + esc(p.email || '—') + '</td>' +
+      '<td><button class="btn btn-secondary btn-sm" onclick=\'openModalParticipante(' + JSON.stringify(p).replace(/'/g,"&#39;") + ')\'><i class="fa-solid fa-pen"></i></button>' +
+        (isAdmin ? ' <button class="btn btn-danger btn-sm" onclick=\'confirmarDeletarParticipante("' + p.id + '")\'><i class="fa-solid fa-trash"></i></button>' : '') +
+      '</td></tr>';
+  }).join('');
+}
+
+function openModalParticipante(p) {
+  var isEdit = !!(p && p.id);
+  document.getElementById('mp-title').textContent     = isEdit ? 'Editar Participante' : 'Cadastrar Participante';
+  document.getElementById('mp-id').value              = isEdit ? p.id : '';
+  document.getElementById('mp-nome').value            = isEdit ? p.nome : '';
+  document.getElementById('mp-cpf').value             = isEdit ? fmtCPF(p.cpf) : '';
+  document.getElementById('mp-email').value           = isEdit ? p.email || '' : '';
+  document.getElementById('mp-cargo').value           = isEdit ? p.cargo || '' : '';
+  document.getElementById('mp-secretaria').value      = isEdit ? p.secretaria || '' : '';
+  document.getElementById('mp-del-btn').style.display = (isEdit && S.user && S.user.perfil === 'admin') ? '' : 'none';
+  resetBtn('mp-save-btn'); openModal('modal-participante');
+}
+
+function salvarParticipante() {
+  if (_busy) return;
+  var id = document.getElementById('mp-id').value; var nome = document.getElementById('mp-nome').value.trim(); var cpf = document.getElementById('mp-cpf').value.trim();
+  if (!nome || !cpf) { toast('Nome e CPF são obrigatórios.', 'err'); return; }
+  var fid = S.formacaoAtiva || document.getElementById('part-formacao-sel').value;
+  if (!fid) { toast('Selecione uma formação primeiro.', 'err'); return; }
+  var payload = { id: id, formacaoId: fid, nome: nome, cpf: cpf, email: document.getElementById('mp-email').value.trim(), cargo: document.getElementById('mp-cargo').value.trim(), secretaria: document.getElementById('mp-secretaria').value.trim(), criadoPor: S.user ? S.user.nome : 'Admin' };
+  lockBtn('mp-save-btn');
+  var cb = function(r) { unlockBtn('mp-save-btn'); if (!r.ok) { toast(r.error, 'err'); return; } toast(id ? 'Participante atualizado!' : 'Participante cadastrado!', 'ok'); closeModal('modal-participante'); carregarParticipantes(); };
+  var fn = google.script.run.withSuccessHandler(cb).withFailureHandler(function(e) { unlockBtn('mp-save-btn'); toast('Erro: ' + e, 'err'); });
+  id ? fn.updateParticipante(payload) : fn.addParticipante(payload);
+}
+
+function deletarParticipante() { confirmarDeletarParticipante(document.getElementById('mp-id').value); }
+function confirmarDeletarParticipante(id) { confirm2('Remover participante', 'O participante será removido desta formação. Deseja continuar?', function() { google.script.run.withSuccessHandler(function(r) { if (!r.ok) { toast(r.error, 'err'); return; } toast('Participante removido.', 'ok'); closeModal('modal-participante'); carregarParticipantes(); }).withFailureHandler(function(e) { toast('Erro: ' + e, 'err'); }).deleteParticipante(id, S.user ? S.user.nome : 'Admin'); }); }
+
+// ─── PRESENÇA ────────────────────────────────────────────
+function carregarPresenca() {
+  var fid = document.getElementById('pres-formacao-sel').value; var cont = document.getElementById('pres-turnos-container');
+  if (!fid) { cont.innerHTML = ''; return; }
+  S.formacaoAtiva = fid; cont.innerHTML = '<div class="loading-state"><div class="spinner"></div></div>';
+  var f = S.formacoes.find(function(x) { return x.id === fid; }); var turnosArr = [];
+  try { turnosArr = JSON.parse((f && f.turnos) || '[]'); } catch(e) {}
+  _turnosFormacaoAtiva = turnosArr;
+  Promise.all([
+    new Promise(function(res) { google.script.run.withSuccessHandler(res).withFailureHandler(function(){ res([]); }).getParticipantes(fid); }),
+    new Promise(function(res) { google.script.run.withSuccessHandler(res).withFailureHandler(function(){ res([]); }).getPresencas(fid); }),
+  ]).then(function(results) { S.participantes = results[0] || []; S.presencas = results[1] || []; renderPresencaTable(fid, turnosArr, f); });
+}
+
+function renderPresencaTable(fid, turnosArr, f) {
+  var cont = document.getElementById('pres-turnos-container'); var parts = S.participantes; var pres = S.presencas;
+  if (!parts.length) { cont.innerHTML = '<div class="card"><div class="card-body"><div class="empty-state"><i class="fa-solid fa-users"></i><div class="empty-title">Nenhum participante cadastrado</div></div></div></div>'; return; }
+  var botoesTodos = turnosArr.map(function(t) {
+     return '<button class="btn btn-success btn-sm" onclick="marcarTodos(\'' + t.id + '\',true)"><i class="fa-solid fa-check"></i> ' + esc(t.nome) + '</button>' +
+            '<button class="btn btn-secondary btn-sm" onclick="marcarTodos(\'' + t.id + '\',false)"><i class="fa-solid fa-xmark"></i> Limpar</button>' +
+            '<button class="btn btn-cyan btn-sm" onclick="abrirQrTurno(\'' + t.id + '\',' + JSON.stringify(t.nome).replace(/"/g, '&quot;') + ')"><i class="fa-solid fa-display"></i> Telão ' + esc(t.nome) + '</button>';
+   }).join('');
+  var theadTurnos = turnosArr.map(function(t) { return '<th style="text-align:center">' + esc(t.nome) + '<br><small style="font-weight:400;text-transform:none">' + (t.ch || 0) + 'h</small></th>'; }).join('');
+  var html = '<div class="card"><div class="card-head" style="flex-wrap:wrap;gap:10px"><span class="card-head-title"><i class="fa-solid fa-clipboard-check" style="color:var(--blue2)"></i> Lista de Presença — ' + esc(f ? f.nome : '') + '</span><div style="display:flex;gap:8px;flex-wrap:wrap">' + botoesTodos + '</div></div><div class="card-body" style="padding:0"><div class="tbl-wrap"><table class="tbl"><thead><tr><th>#</th><th>Participante</th><th>Escola / Secretaria</th>' + theadTurnos + '<th style="text-align:center">CH</th></tr></thead><tbody>';
+  parts.forEach(function(p, i) {
+    var chP = 0;
+    var tdsTurnos = turnosArr.map(function(t) { var pr = pres.find(function(x) { return x.participanteId === p.id && x.turno === t.id; }); var chk = pr && pr.presente === 'SIM'; if (chk) chP += Number(t.ch) || 0; return '<td><div class="toggle-cell"><input type="checkbox" id="chk_' + t.id + '_' + p.id + '" ' + (chk ? 'checked' : '') + ' onchange="marcarPresenca(\'' + p.id + '\',\'' + t.id + '\',this.checked)"><span class="toggle-label ' + (chk ? 'presente' : 'ausente') + '" id="lbl_' + t.id + '_' + p.id + '">' + (chk ? 'Presente' : 'Ausente') + '</span></div></td>'; }).join('');
+    html += '<tr><td>' + (i+1) + '</td><td style="font-weight:500">' + esc(p.nome) + '</td><td style="font-size:12px;color:var(--muted)">' + esc(p.secretaria || '—') + '</td>' + tdsTurnos + '<td style="text-align:center"><strong id="ch-' + p.id + '">' + (chP > 0 ? chP + 'h' : '—') + '</strong></td></tr>';
+  });
+  html += '</tbody></table></div></div><div style="padding:14px 20px;background:var(--gray-lt);border-top:1px solid var(--border);font-size:12px;color:var(--muted);border-radius:0 0 12px 12px"><i class="fa-solid fa-info-circle"></i> As presenças são salvas automaticamente ao marcar/desmarcar.</div></div>';
+  cont.innerHTML = html;
+}
+
+function marcarPresenca(participanteId, turnoId, presente) {
+  var fid = S.formacaoAtiva || document.getElementById('pres-formacao-sel').value;
+  var lbl = document.getElementById('lbl_' + turnoId + '_' + participanteId);
+  if (lbl) { lbl.textContent = presente ? 'Presente' : 'Ausente'; lbl.className = 'toggle-label ' + (presente ? 'presente' : 'ausente'); }
+  var chP = _turnosFormacaoAtiva.reduce(function(acc, t) { var chk = document.getElementById('chk_' + t.id + '_' + participanteId); return acc + ((chk && chk.checked) ? (Number(t.ch) || 0) : 0); }, 0);
+  var chEl = document.getElementById('ch-' + participanteId);
+  if (chEl) chEl.textContent = chP > 0 ? chP + 'h' : '—';
+  google.script.run.withFailureHandler(function(e) { toast('Erro ao salvar: ' + e, 'err'); }).registrarPresenca(fid, participanteId, turnoId, presente);
+}
+
+function marcarTodos(turnoId, presente) {
+  var fid = S.formacaoAtiva || document.getElementById('pres-formacao-sel').value;
+  S.participantes.forEach(function(p) {
+    var chk = document.getElementById('chk_' + turnoId + '_' + p.id); var lbl = document.getElementById('lbl_' + turnoId + '_' + p.id);
+    if (chk) chk.checked = presente; if (lbl) { lbl.textContent = presente ? 'Presente' : 'Ausente'; lbl.className = 'toggle-label ' + (presente ? 'presente' : 'ausente'); }
+    var chP = _turnosFormacaoAtiva.reduce(function(acc, t) { var c = document.getElementById('chk_' + t.id + '_' + p.id); return acc + ((c && c.checked) ? (Number(t.ch) || 0) : 0); }, 0);
+    var chEl = document.getElementById('ch-' + p.id); if (chEl) chEl.textContent = chP > 0 ? chP + 'h' : '—';
+  });
+  var lote = S.participantes.map(function(p) { return { participanteId: p.id, presente: presente }; });
+  google.script.run.withSuccessHandler(function(r) { toast(r.total + ' presenças salvas.', 'ok'); }).withFailureHandler(function(e) { toast('Erro: ' + e, 'err'); }).salvarPresencasEmLote(fid, turnoId, lote);
+}
+
+// ─── QR DE CHECK-IN POR TURNO (v4.4 — SEM window.open) ───
+/**
+ * Abre o modal de QR imediatamente (com spinner) e preenche assim que
+ * o backend responder com a URL de check-in. Nunca abre nova janela,
+ * então não há bloqueio de pop-up nem problemas de sandbox.
+ */
+
+/**
+ * Imprime o QR atual usando um <iframe> oculto na própria página —
+ * nunca abre uma nova janela, então nunca esbarra em bloqueio de pop-up.
+ */
+
+/**
+ * Baixa o PNG do QR Code diretamente (fetch + blob), sem abrir nova aba.
+ * Útil para reenviar por WhatsApp/e-mail ou imprimir depois.
+ */
+
+// ─── CERTIFICADOS v4.2 ────────────────────────────────────
+
+
+
+function _carregarResumo(fid) {
+  google.script.run
+    .withSuccessHandler(function(resumo) {
+      _pararPolling();
+      renderCertificados(fid, resumo);
+      google.script.run.withSuccessHandler(function(fila) { _renderFilaEmails(fid, fila); }).getStatusFilaEmails(fid);
+    })
+    .withFailureHandler(function(e) { toast('Erro ao carregar certificados: ' + e, 'err'); document.getElementById('cert-lista-container').innerHTML = ''; })
+    .getResumoFormacao(fid);
+}
+
+function renderCertificados(fid, resumo) {
+  var cont     = document.getElementById('cert-lista-container');
+  var isAdmin  = S.user && S.user.perfil === 'admin';
+  var f        = S.formacoes.find(function(x) { return x.id === fid; });
+  var turnosArr= [];
+  try { turnosArr = JSON.parse((f && f.turnos) || '[]'); } catch(e) {}
+
+  var comPres   = resumo.filter(function(r) { return r.chTotal > 0; }).length;
+  var emitidos  = resumo.filter(function(r) { return r.certStatus === 'Emitido'; }).length;
+  var pendentes = resumo.filter(function(r) { return r.chTotal > 0 && r.certStatus === 'Pendente'; }).length;
+
+  var html = '<div class="stats-grid-3" style="margin-bottom:16px">' +
+    statCard('blue',  'fa-users',          'Total Participantes',   resumo.length, 'cadastrados') +
+    statCard('gold',  'fa-clipboard-check', 'Com Presença',          comPres,       'aptos ao certificado') +
+    statCard('green', 'fa-certificate',     'Certificados Emitidos', emitidos,      'de ' + comPres + ' aptos') +
+    '</div>';
+
+  html += '<div id="fila-emails-panel"></div>';
+
+  if (isAdmin && pendentes > 0) {
+    html += '<div class="card" style="margin-bottom:16px"><div class="card-body" style="display:flex;align-items:center;gap:16px;flex-wrap:wrap">' +
+      '<div><i class="fa-solid fa-rocket" style="color:var(--blue2);font-size:20px"></i></div>' +
+      '<div style="flex:1"><p style="font-weight:600;margin-bottom:2px">Emissão em Lote</p>' +
+      '<p style="font-size:13px;color:var(--muted)">Emitir para <strong>' + pendentes + '</strong> participante(s) com presença. ' +
+      'O certificado fica liberado na hora no portal do participante. O aviso por e-mail sai aos poucos (até 85 por dia).</p></div>' +
+      '<button class="btn btn-success" onclick="emitirLote()"><i class="fa-solid fa-paper-plane"></i> Emitir Todos Pendentes</button>' +
+      '</div></div>';
+  }
+
+  html += '<div id="prog-emissao-panel"></div>';
+
+  var thTurnos = turnosArr.map(function(t) { return '<th>' + esc(t.nome) + '</th>'; }).join('');
+
+  html += '<div class="card"><div class="card-head">' +
+    '<span class="card-head-title"><i class="fa-solid fa-list-check" style="color:var(--blue2)"></i> Situação por Participante</span>' +
+    '<div class="search-box" style="min-width:200px"><i class="fa-solid fa-search"></i><input type="text" id="cert-search" placeholder="Buscar..." oninput="filtrarCertTable()"></div>' +
+    '</div><div class="tbl-wrap"><table class="tbl" id="tbl-certs">' +
+    '<thead><tr><th>Participante</th><th>Cargo / Secretaria</th>' + thTurnos + '<th>CH Total</th><th>Certificado</th><th>Ação</th></tr></thead><tbody>';
+
+  resumo.forEach(function(r) {
+    var tdsTurnos = turnosArr.map(function(t) {
+      var pp  = (r.presencasPorTurno || []).find(function(x) { return x.turnoId === t.id; });
+      var sim = pp && pp.presente === 'SIM';
+      return '<td><span class="badge badge-' + (sim ? 'green' : 'gray') + '">' + (sim ? '✔ Presente' : 'Ausente') + '</span></td>';
+    }).join('');
+    html += '<tr>' +
+      '<td style="font-weight:500">' + esc(r.nome) + '</td>' +
+      '<td style="font-size:12px;color:var(--muted)">' + esc((r.cargo ? r.cargo + ' — ' : '') + (r.secretaria || '')) + '</td>' +
+      tdsTurnos +
+      '<td><strong>' + (r.chTotal > 0 ? r.chTotal + 'h' : '—') + '</strong></td>' +
+      '<td>' + (r.certStatus === 'Emitido'
+        ? '<span class="badge badge-green"><i class="fa-solid fa-check"></i> Emitido</span>'
+        : r.chTotal > 0 ? '<span class="badge badge-gold"><i class="fa-solid fa-clock"></i> Pendente</span>'
+        : '<span class="badge badge-gray">—</span>') + '</td>' +
+      '<td style="white-space:nowrap">' +
+        (r.certStatus === 'Emitido'
+          ? '<button class="btn btn-secondary btn-sm" onclick="pdfCert(\'' + esc(r.certId) + '\',this)"><i class="fa-solid fa-file-pdf" style="color:var(--red)"></i> PDF</button>' +
+            ' <button class="btn btn-cyan btn-sm" onclick=\'openModalReenvio("' + r.certId + '","' + esc(r.nome) + '","' + esc(r.email || '') + '")\'><i class="fa-solid fa-paper-plane"></i> Reenviar</button>'
+          : r.chTotal > 0
+            ? '<button class="btn btn-primary btn-sm" onclick="emitirIndividual(\'' + r.id + '\',this)"><i class="fa-solid fa-certificate"></i> Emitir</button>'
+            : '—') +
+      '</td></tr>';
+  });
+  html += '</tbody></table></div></div>';
+  cont.innerHTML = html;
+}
+
+function carregarCertificados() {
+  var fid = document.getElementById('cert-formacao-sel').value, cont = document.getElementById('cert-lista-container');
+  if (!fid) { cont.innerHTML = ''; return; }
+  S.formacaoAtiva = fid; cont.innerHTML = '<div class="loading-state"><div class="spinner"></div></div>'; _carregarResumo(fid);
+}
+function filtrarCertTable() { var s = (document.getElementById('cert-search')?.value || '').toLowerCase(); document.querySelectorAll('#tbl-certs tbody tr').forEach(function(tr) { tr.style.display = tr.textContent.toLowerCase().includes(s) ? '' : 'none'; }); }
+
+// ── Fila de e-mails ──────────────────────────────────────
+function _renderFilaEmails(fid, fila) {
+  var panel = document.getElementById('fila-emails-panel');
+  if (!panel) return;
+  if (!fila || !fila.ok || fila.total === 0) { panel.innerHTML = ''; return; }
+  var isAdmin = S.user && S.user.perfil === 'admin';
+  panel.innerHTML =
+    '<div class="fila-box">' +
+    '<i class="fa-solid fa-envelope-circle-check" style="font-size:22px;color:var(--cyan);flex-shrink:0"></i>' +
+    '<div class="fila-box-txt">' +
+    '<strong>Fila de e-mails — este evento:</strong> ' +
+    '<span class="badge badge-cyan">' + fila.pendentes + ' pendente(s)</span> ' +
+    '<span class="badge badge-green">' + fila.enviados + ' enviado(s)</span> ' +
+    (fila.falhas > 0 ? '<span class="badge badge-red">' + fila.falhas + ' falha(s)</span> ' : '') +
+    '<br><span style="font-size:12px;color:var(--muted)">Os avisos saem sozinhos a cada 8 horas (até 85 por dia). O participante não precisa esperar o e-mail para baixar.</span>' +
+    '</div>' +
+    (isAdmin && fila.pendentes > 0
+      ? '<button class="btn btn-cyan btn-sm" onclick="dispararEmailsAgora()"><i class="fa-solid fa-paper-plane"></i> Disparar Agora</button>'
+      : '') +
+    '</div>';
+}
+
+function dispararEmailsAgora() {
+  var fid = S.formacaoAtiva || document.getElementById('cert-formacao-sel').value;
+  toast('Disparando lote de e-mails...', 'inf');
+  google.script.run
+    .withSuccessHandler(function(res) {
+      if (!res.ok) { toast('Erro: ' + res.error, 'err'); return; }
+      toast('Lote disparado! Pendentes restantes: ' + res.pendentes, 'ok');
+      google.script.run.withSuccessHandler(function(fila) { _renderFilaEmails(fid, fila); }).getStatusFilaEmails(fid);
+    })
+    .withFailureHandler(function(e) { toast('Erro: ' + e, 'err'); })
+    .dispararEmailsAgora(fid);
+}
+
+// ── Emissão em lote ──────────────────────────────────────
+
+// ── Polling ──────────────────────────────────────────────
+
+function _pararPolling() { if (_pollingTimer) { clearInterval(_pollingTimer); _pollingTimer = null; } }
+
+
+
+function emitirIndividual(participanteId, btn) {
+  var fid = S.formacaoAtiva || document.getElementById('cert-formacao-sel').value;
+  btn.disabled = true; btn.innerHTML = '<i class="fa-solid fa-circle-notch fa-spin"></i>';
+  toast('Gerando certificado...', 'inf');
+  google.script.run
+    .withSuccessHandler(function(r) {
+      if (r.ok) {
+        var msg = 'Certificado emitido!';
+        if (r.emailStatus === 'ENFILEIRADO') msg += ' O aviso por e-mail entra na fila.';
+        toast(msg, 'ok');
+        carregarCertificados();
+      } else {
+        toast(r.error, 'err'); btn.disabled = false; btn.innerHTML = '<i class="fa-solid fa-certificate"></i> Emitir';
+      }
+    })
+    .withFailureHandler(function(e) { toast('Erro: ' + e, 'err'); btn.disabled = false; btn.innerHTML = '<i class="fa-solid fa-certificate"></i> Emitir'; })
+    .emitirCertificadoIndividual(fid, participanteId, S.user ? S.user.nome : 'Admin');
+}
+
+// ─── REENVIO ─────────────────────────────────────────────
+function openModalReenvio(certId, nome, emailAtual) { document.getElementById('rev-cert-id').value = certId; document.getElementById('rev-nome').textContent = nome; document.getElementById('rev-email').value = emailAtual || ''; document.getElementById('rev-email').placeholder = emailAtual || 'email@dominio.com'; resetBtn('rev-save-btn'); openModal('modal-reenvio'); }
+function confirmarReenvio() {
+  var certId = document.getElementById('rev-cert-id').value; var email = document.getElementById('rev-email').value.trim();
+  lockBtn('rev-save-btn');
+  google.script.run.withSuccessHandler(function(r) { unlockBtn('rev-save-btn'); if (!r.ok) { toast(r.error, 'err'); return; } toast(r.mensagem || 'Certificado reenviado!', 'ok'); closeModal('modal-reenvio'); }).withFailureHandler(function(e) { unlockBtn('rev-save-btn'); toast('Erro: ' + e, 'err'); }).reenviarCertificado(certId, email || null, S.user ? S.user.nome : 'Admin');
+}
+
+// ─── RELATÓRIO DE E-MAILS ────────────────────────────────
+function carregarRelatorioEmails() {
+  var fid = document.getElementById('email-formacao-sel')?.value || '';
+  var cont = document.getElementById('email-rel-container');
+  cont.innerHTML = '<div class="loading-state"><div class="spinner"></div></div>';
+  google.script.run.withSuccessHandler(function(res) { if (!res.ok) { toast(res.error, 'err'); return; } renderRelatorioEmails(res.resumo); }).withFailureHandler(function(e) { toast('Erro: ' + e, 'err'); cont.innerHTML = ''; }).getRelatorioEmails(fid || null);
+}
+
+function renderRelatorioEmails(resumo) {
+  var cont = document.getElementById('email-rel-container'); var det = resumo.detalhes || [];
+  var html = '<div class="email-stat-grid">' +
+    '<div class="email-stat" style="background:var(--green-lt);border-color:#6ee7b7"><div class="email-stat-val" style="color:var(--green)">' + resumo.enviados + '</div><div class="email-stat-lbl">Enviados / Reenviados</div></div>' +
+    '<div class="email-stat" style="background:var(--red-lt);border-color:#fca5a5"><div class="email-stat-val" style="color:var(--red)">' + resumo.falhas + '</div><div class="email-stat-lbl">Falhas</div></div>' +
+    '<div class="email-stat" style="background:var(--cyan-lt);border-color:#a5f3fc"><div class="email-stat-val" style="color:var(--cyan)">' + (resumo.enfileirados || 0) + '</div><div class="email-stat-lbl">Enfileirados</div></div>' +
+    '<div class="email-stat" style="background:var(--blue-pale)"><div class="email-stat-val" style="color:var(--blue)">' + resumo.total + '</div><div class="email-stat-lbl">Total de registros</div></div>' +
+    '</div>';
+  if (!det.length) {
+    html += '<div class="empty-state"><i class="fa-solid fa-envelope-open-text"></i><div class="empty-title">Nenhum registro de e-mail</div></div>';
+  } else {
+    var statusMap = { 'ENVIADO':{ cls:'green',txt:'Enviado' }, 'REENVIADO':{ cls:'cyan',txt:'Reenviado' }, 'FALHA':{ cls:'red',txt:'Falha' }, 'FALHA_REENVIO':{ cls:'red',txt:'Falha Reenvio' }, 'SEM_EMAIL':{ cls:'gray',txt:'Sem e-mail' }, 'NAO_ENVIADO':{ cls:'gray',txt:'Não enviado' }, 'ENFILEIRADO':{ cls:'cyan',txt:'Enfileirado' } };
+    html += '<div class="card"><div class="card-head"><span class="card-head-title"><i class="fa-solid fa-envelope-circle-check" style="color:var(--blue2)"></i> Detalhes de Envio</span><div class="search-box" style="min-width:180px"><i class="fa-solid fa-search"></i><input type="text" id="email-search" placeholder="Buscar..." oninput="filtrarEmailTable()"></div></div><div class="tbl-wrap"><table class="tbl" id="tbl-emails"><thead><tr><th>Certificado</th><th>E-mail</th><th>Status</th><th>Tentativa</th><th>Data Envio</th><th>Erro</th></tr></thead><tbody>';
+    det.forEach(function(log) {
+      var st = statusMap[log.status] || { cls:'gray', txt:log.status };
+      html += '<tr><td style="font-size:12px"><code style="font-size:10px;color:var(--muted)">' + esc(log.certificadoId || '—') + '</code></td>' +
+        '<td style="font-size:12px">' + esc(log.email || '—') + '</td>' +
+        '<td><span class="badge badge-' + st.cls + '">' + st.txt + '</span></td>' +
+        '<td style="text-align:center">' + (log.tentativa || '—') + '</td>' +
+        '<td style="font-size:12px;color:var(--muted)">' + fmtTs(log.enviadoEm) + '</td>' +
+        '<td style="font-size:11px;color:var(--red);max-width:200px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap" title="' + esc(log.erro) + '">' + esc(log.erro || '') + '</td></tr>';
+    });
+    html += '</tbody></table></div></div>';
+  }
+  cont.innerHTML = html;
+}
+
+function filtrarEmailTable() { var s = (document.getElementById('email-search')?.value || '').toLowerCase(); document.querySelectorAll('#tbl-emails tbody tr').forEach(function(tr) { tr.style.display = tr.textContent.toLowerCase().includes(s) ? '' : 'none'; }); }
+
+// ─── VALIDAR ─────────────────────────────────────────────
+function validarCert() {
+  var id = (document.getElementById('val-id').value || '').trim().toUpperCase();
+  if (!id) { toast('Informe o código do certificado.', 'err'); return; }
+  document.getElementById('res-validacao').innerHTML = '<div class="loading-state"><div class="spinner"></div></div>';
+  google.script.run
+    .withSuccessHandler(function(r) {
+      var div = document.getElementById('res-validacao');
+      if (r.valido) {
+        div.innerHTML = '<div class="cert-valido"><div style="font-size:48px;margin-bottom:12px">✅</div><h2>Certificado Válido</h2>' +
+          '<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;text-align:left;max-width:400px;margin:0 auto">' +
+          '<div style="margin:6px 0"><strong>Nome:</strong><br>' + esc(r.nome) + '</div>' +
+          '<div style="margin:6px 0"><strong>Formação:</strong><br>' + esc(r.formacao) + '</div>' +
+          '<div style="margin:6px 0"><strong>Carga Horária:</strong><br>' + esc(r.ch) + 'h</div>' +
+          '<div style="margin:6px 0"><strong>Emitido em:</strong><br>' + fmtDate(r.emitidoEm) + '</div>' +
+          '</div>' +
+          (r.url ? '<div style="margin-top:20px"><a href="' + r.url + '" target="_blank" class="btn btn-primary"><i class="fa-solid fa-file-pdf"></i> Abrir PDF</a></div>' : '') +
+          '<p style="margin-top:16px;font-size:12px;color:#555">Documento emitido pela Secretaria Municipal de Educação de Viseu — Pará.</p></div>';
+      } else {
+        div.innerHTML = '<div class="cert-invalido"><div style="font-size:48px;margin-bottom:12px">❌</div><h2>Certificado Não Encontrado</h2><p style="font-size:14px;margin-top:8px">O código <strong>' + esc(id) + '</strong> não corresponde a nenhum certificado emitido pela SEMED Viseu.</p></div>';
+      }
+    })
+    .withFailureHandler(function(e) { document.getElementById('res-validacao').innerHTML = '<div class="alert alert-warn"><i class="fa-solid fa-triangle-exclamation"></i> Erro: ' + esc(String(e)) + '</div>'; })
+    .validarCertificado(id);
+}
+
+// ─── HISTÓRICO ───────────────────────────────────────────
+function loadHistorico() { document.getElementById('hist-lista').innerHTML = '<div class="loading-state"><div class="spinner"></div></div>'; google.script.run.withSuccessHandler(function(rows) { S.historico = rows || []; renderHistorico(); }).withFailureHandler(function(e) { toast('Erro: ' + e, 'err'); }).getHistorico(200); }
+function renderHistorico() {
+  var tipo = document.getElementById('hist-tipo')?.value || '';
+  var list = tipo ? S.historico.filter(function(h) { return h.tipo === tipo; }) : S.historico;
+  var el = document.getElementById('hist-lista');
+  if (!list.length) { el.innerHTML = '<div class="empty-state"><i class="fa-solid fa-clock-rotate-left"></i><div>Nenhum registro</div></div>'; return; }
+  var icons = { FORMACAO:'fa-calendar-days', PARTICIPANTE:'fa-user', CERTIFICADO:'fa-certificate', USUARIO:'fa-user-gear', LOGIN:'fa-right-to-bracket', INSCRICAO:'fa-file-pen' };
+  el.innerHTML = list.map(function(h) {
+    return '<div class="hist-item"><div class="hist-dot ' + h.tipo + '"><i class="fa-solid ' + (icons[h.tipo] || 'fa-circle-dot') + '"></i></div>' +
+      '<div class="hist-info"><div class="hist-desc">' + esc(h.descricao) + '</div>' +
+      '<div class="hist-meta"><i class="fa-solid fa-user" style="font-size:10px"></i> ' + esc(h.usuario || '—') +
+      ' &nbsp;·&nbsp; <i class="fa-solid fa-clock" style="font-size:10px"></i> ' + fmtTs(h.data) +
+      ' &nbsp;·&nbsp; <span class="badge badge-gray" style="font-size:10px">' + h.tipo + '</span></div></div></div>';
+  }).join('');
+}
+
+// ─── USUÁRIOS ────────────────────────────────────────────
+function loadUsuarios() { google.script.run.withSuccessHandler(function(rows) { S.usuarios = rows || []; renderUsuarios(); }).withFailureHandler(function(e) { toast('Erro: ' + e, 'err'); }).getUsuarios(); }
+function renderUsuarios() {
+  var tb = document.getElementById('tbody-usuarios'); if (!tb) return;
+  if (!S.usuarios.length) { tb.innerHTML = '<tr><td colspan="6" class="tbl-empty"><i class="fa-solid fa-users"></i> Nenhum usuário</td></tr>'; return; }
+  tb.innerHTML = S.usuarios.map(function(u) {
+    return '<tr><td style="font-weight:500">' + esc(u.nome) + '</td><td><code style="font-size:12px">' + esc(u.usuario) + '</code></td>' +
+      '<td><span class="badge badge-' + (u.perfil === 'admin' ? 'admin' : 'operador') + '">' + u.perfil.toUpperCase() + '</span></td>' +
+      '<td><span class="badge ' + (u.ativo === 'true' ? 'badge-green' : 'badge-gray') + '">' + (u.ativo === 'true' ? 'Ativo' : 'Inativo') + '</span></td>' +
+      '<td style="font-size:12px;color:var(--muted)">' + fmtDate(u.criadoEm) + '</td>' +
+      '<td><button class="btn btn-secondary btn-sm" onclick=\'openModalUsuario(' + JSON.stringify(u).replace(/'/g,"&#39;") + ')\'><i class="fa-solid fa-pen"></i></button></td></tr>';
+  }).join('');
+}
+function openModalUsuario(u) { var isEdit = !!(u && u.id); document.getElementById('mu-title').textContent = isEdit ? 'Editar Usuário' : 'Novo Usuário'; document.getElementById('mu-id').value = isEdit ? u.id : ''; document.getElementById('mu-nome').value = isEdit ? u.nome : ''; document.getElementById('mu-usuario').value = isEdit ? u.usuario : ''; document.getElementById('mu-perfil').value = isEdit ? u.perfil : 'operador'; document.getElementById('mu-senha').value = ''; document.getElementById('mu-senha2').value = ''; document.getElementById('mu-del-btn').style.display = isEdit ? '' : 'none'; resetBtn('mu-save-btn'); openModal('modal-usuario'); }
+function salvarUsuario() {
+  if (_busy) return;
+  var id = document.getElementById('mu-id').value; var nome = document.getElementById('mu-nome').value.trim(); var user = document.getElementById('mu-usuario').value.trim();
+  var s1 = document.getElementById('mu-senha').value; var s2 = document.getElementById('mu-senha2').value;
+  if (!nome || !user) { toast('Preencha nome e usuário.', 'err'); return; }
+  if (!id && !s1) { toast('Informe a senha.', 'err'); return; }
+  if (s1 && s1 !== s2) { toast('Senhas não coincidem.', 'err'); return; }
+  if (s1 && s1.length < 8) { toast('Senha muito curta (mínimo 8 caracteres).', 'err'); return; }
+  var payload = { id:id, nome:nome, usuario:user, senha:s1, perfil:document.getElementById('mu-perfil').value, ativo:true, criadoPor:S.user?S.user.nome:'Admin' };
+  lockBtn('mu-save-btn');
+  var cb = function(r) { unlockBtn('mu-save-btn'); if (!r.ok) { toast(r.error || 'Erro ao salvar.', 'err'); return; } toast(id ? 'Usuário salvo!' : 'Usuário criado!', 'ok'); closeModal('modal-usuario'); loadUsuarios(); };
+  var fn = google.script.run.withSuccessHandler(cb).withFailureHandler(function(e) { unlockBtn('mu-save-btn'); toast('Erro: ' + e, 'err'); });
+  id ? fn.updateUsuario(payload) : fn.addUsuario(payload);
+}
+function deletarUsuario() {
+  var id = document.getElementById('mu-id').value;
+  confirm2('Inativar usuário', 'O usuário não conseguirá mais fazer login. Deseja continuar?', function() {
+    google.script.run.withSuccessHandler(function(r) { if (!r.ok) { toast(r.error, 'err'); return; } toast('Usuário inativado.', 'ok'); closeModal('modal-usuario'); loadUsuarios(); }).withFailureHandler(function(e) { toast('Erro: ' + e, 'err'); }).deleteUsuario(id);
+  });
+}
+
+// ─── BTN HELPERS ─────────────────────────────────────────
+function lockBtn(id) { var b = document.getElementById(id); if (!b) return; b.disabled = true; b._orig = b.innerHTML; b.innerHTML = '<i class="fa-solid fa-circle-notch fa-spin"></i> Salvando...'; }
+function unlockBtn(id) { var b = document.getElementById(id); if (!b) return; b.disabled = false; b.innerHTML = b._orig || '<i class="fa-solid fa-floppy-disk"></i> Salvar'; }
+function resetBtn(id) { var b = document.getElementById(id); if (!b) return; b.disabled = false; b.innerHTML = '<i class="fa-solid fa-floppy-disk"></i> Salvar'; }
+
+// ─── MÁSCARA CPF ─────────────────────────────────────────
+document.addEventListener('input', function(e) {
+  if (e.target.id !== 'mp-cpf') return;
+  var v = e.target.value.replace(/\D/g,'').substring(0,11);
+  if (v.length > 9)      v = v.replace(/(\d{3})(\d{3})(\d{3})(\d{1,2})/,'$1.$2.$3-$4');
+  else if (v.length > 6) v = v.replace(/(\d{3})(\d{3})(\d{1,3})/,'$1.$2.$3');
+  else if (v.length > 3) v = v.replace(/(\d{3})(\d{1,3})/,'$1.$2');
+  e.target.value = v;
+});
+// ─── ACESSO ──────────────────────────────────────────────
+function abrirPainel(user) {
+  if (user.perfil === 'formador') { location.href = 'equipe.html'; return; }
+  S.user = user;
+  document.getElementById('login-screen').style.display = 'none'; document.getElementById('app').style.display = 'block';
+  document.getElementById('sb-nome').textContent = user.nome; document.getElementById('sb-perfil').textContent = user.perfil.toUpperCase(); document.getElementById('sb-avatar').textContent = user.nome.charAt(0).toUpperCase();
+  document.querySelectorAll('.admin-only').forEach(function (el) { el.style.display = user.perfil === 'admin' ? '' : 'none'; });
+  initDate(); loadInitData(); loadDashboard();
+}
+function doLogin() {
+  var btn = document.getElementById('btn-login'), err = document.getElementById('login-err'), u = document.getElementById('l-user').value.trim(), p = document.getElementById('l-pass').value.trim();
+  if (btn.disabled) return; err.style.display = 'none';
+  function erro(m) { err.textContent = m; err.style.display = 'block'; }
+  if (!u || !p) return erro('Preencha usuário e senha.');
+  btn.disabled = true; btn.innerHTML = '<i class="fa-solid fa-circle-notch fa-spin"></i> Entrando...';
+  central('entrar', [u, p]).then(function (r) {
+    if (!r.ok) throw new Error(r.error); acesso = { token: r.token, user: r.user };
+    if (r.user.trocar) return pedirSenhaNova(p); gravar(PN, acesso); document.getElementById('l-pass').value = ''; abrirPainel(r.user);
+  }).catch(function (e) { erro(e.message); }).then(function () { btn.disabled = false; btn.innerHTML = '<i class="fa-solid fa-right-to-bracket"></i> Entrar'; });
+}
+function sair(m) { acesso = {}; gravar(PN, null); S.user = null; _busy = false; document.getElementById('app').style.display = 'none'; document.getElementById('login-screen').style.display = 'flex'; document.getElementById('l-pass').value = ''; if (m) { var e = document.getElementById('login-err'); e.textContent = m; e.style.display = 'block'; } }
+function doLogout() { sair(); }
+function pedirSenhaNova(atual) {
+  document.getElementById('sn-atual').value = atual || ''; document.getElementById('sn-motivo').style.display = atual ? '' : 'none'; document.getElementById('sn-atual-cx').style.display = atual ? 'none' : '';
+  document.getElementById('sn-1').value = document.getElementById('sn-2').value = ''; openModal('modal-senha');
+}
+function salvarSenha() {
+  var a = document.getElementById('sn-atual').value, n = document.getElementById('sn-1').value.trim(), b = document.getElementById('sn-btn');
+  if (n.length < 8) return toast('A senha precisa ter pelo menos 8 caracteres.', 'err'); if (n !== document.getElementById('sn-2').value.trim()) return toast('As duas senhas não são iguais.', 'err');
+  b.disabled = true; central('trocarSenha', [a, n], acesso.token).then(function (r) { if (!r.ok) throw new Error(r.error); acesso = { token: r.token, user: r.user }; gravar(PN, acesso); closeModal('modal-senha'); toast('Senha trocada.', 'ok'); if (!S.user) abrirPainel(r.user); }).catch(function (e) { toast(e.message, 'err'); }).then(function () { b.disabled = false; });
+}
+
+// ─── CERTIFICADO E TELÃO ─────────────────────────────────
+function pdfCert(id, b) { var t = b.innerHTML; b.disabled = true; b.innerHTML = '<i class="fa-solid fa-circle-notch fa-spin"></i>'; pedirPdf('pdfCertificado', [id], acesso.token).catch(function (e) { toast(e.message, 'err'); }).then(function () { b.disabled = false; b.innerHTML = t; }); }
+function abrirQrTurno(turnoId) { gravar('formacoes_equipe', Object.assign(ler('formacoes_equipe') || {}, { token: acesso.token, user: acesso.user, reentrar: false })); window.open('equipe.html#' + S.formacaoAtiva + '.' + turnoId, '_blank'); }
+function emitirLote() {
+  var fid = S.formacaoAtiva || document.getElementById('cert-formacao-sel').value;
+  confirm2('Emitir certificados', 'Todos os participantes com presença e sem certificado recebem agora. Confira as presenças antes: a carga horária do certificado é a dos turnos marcados.', function () {
+    google.script.run.withSuccessHandler(function (r) { if (!r.ok) { toast(r.error, 'err'); return; } toast(r.total + ' certificado(s) emitido(s).', 'ok'); carregarCertificados(); }).withFailureHandler(function (e) { toast(e, 'err'); }).emitirCertificadosEmLote(fid);
+  });
+}
+
+// ─── RELATÓRIOS ──────────────────────────────────────────
+var REL = null;
+function carregarRelatorio() {
+  var c = document.getElementById('rel-corpo'); c.innerHTML = '<div class="loading-state"><div class="spinner"></div></div>';
+  google.script.run.withSuccessHandler(function (r) { if (!r.ok) { c.innerHTML = ''; toast(r.error, 'err'); return; } REL = r; mostrarRelatorio(); }).withFailureHandler(function (e) { c.innerHTML = ''; toast(e, 'err'); }).relatorio(document.getElementById('rel-ini').value, document.getElementById('rel-fim').value, document.getElementById('rel-formacao-sel').value);
+}
+function tabela(cab, l) { return '<div class="tbl-wrap"><table class="tbl"><thead><tr>' + cab.map(function (x) { return '<th>' + x + '</th>'; }).join('') + '</tr></thead><tbody>' + l.map(function (r) { return '<tr>' + r.map(function (x) { return '<td>' + esc(x) + '</td>'; }).join('') + '</tr>'; }).join('') + '</tbody></table></div>'; }
+function dadosRelatorio() {
+  var t = document.getElementById('rel-tipo').value, g = REL.gente, F = {}; REL.formacoes.forEach(function (f) { F[f.id] = f; });
+  if (t === 'servidor') { var m = {}; g.forEach(function (p) { var x = m[p.k] = m[p.k] || { n: p.nome, c: p.cpf, ca: p.cargo, e: p.escola, f: 0, h: 0 }; if (p.ch) { x.f++; x.h += p.ch; } }); return { cab: ['Servidor','CPF','Cargo','Escola ou setor','Formações com presença','Carga horária'], l: Object.values(m).sort(function (a, b) { return a.n.localeCompare(b.n); }).map(function (x) { return [x.n, x.c, x.ca, x.e, x.f, x.h + ' h']; }) }; }
+  var k = { escola: 'escola', polo: 'polo', cargo: 'cargo' }[t], a = {}; g.forEach(function (p) { var n = p[k] || 'Não informado', x = a[n] = a[n] || [0, 0]; x[0]++; if (p.ch) x[1]++; });
+  return { cab: [{ escola: 'Escola ou setor', polo: 'Polo', cargo: 'Cargo' }[t], 'Inscritos', 'Compareceram', 'Frequência'], l: Object.keys(a).sort(function (x, y) { return x.localeCompare(y); }).map(function (n) { return [n, a[n][0], a[n][1], Math.round(a[n][1] / a[n][0] * 100) + '%']; }) };
+}
+function mostrarRelatorio() {
+  if (!REL) return; var t = document.getElementById('rel-tipo').value, c = document.getElementById('rel-corpo');
+  if (t === 'assinatura') { c.innerHTML = document.getElementById('rel-formacao-sel').value ? '<div class="card"><div class="card-body">Lista com ' + REL.gente.length + ' nome(s) e uma coluna de assinatura por turno. Toque em Imprimir.</div></div>' : '<div class="card"><div class="card-body">Escolha uma formação para montar a lista de assinatura.</div></div>'; return; }
+  var d = dadosRelatorio(), pres = REL.gente.filter(function (p) { return p.ch; }).length;
+  c.innerHTML = '<p style="margin:0 0 12px">' + REL.formacoes.length + ' formação(ões) · ' + REL.gente.length + ' inscrições · ' + pres + ' com presença' + (REL.gente.length ? ' (' + Math.round(pres / REL.gente.length * 100) + '%)' : '') + '</p>' + (d.l.length ? '<div class="card">' + tabela(d.cab, d.l) + '</div>' : '<div class="card"><div class="card-body">Nenhum participante neste período.</div></div>');
+}
+function imprimirRelatorio() {
+  if (!REL) return toast('Gere o relatório primeiro.', 'err'); var t = document.getElementById('rel-tipo').value, f = REL.formacoes[0], h, tit;
+  if (t === 'assinatura') {
+    if (!document.getElementById('rel-formacao-sel').value || !f) return toast('Escolha uma formação.', 'err'); tit = 'LISTA DE PRESENÇA';
+    h = '<table><thead><tr><th style="width:26px">Nº</th><th>Nome</th><th>Cargo</th><th>Escola ou setor</th>' + f.turnos.map(function (x) { return '<th style="width:' + Math.max(12, Math.floor(44 / f.turnos.length)) + '%">' + esc(x.nome) + '</th>'; }).join('') + '</tr></thead><tbody>' + REL.gente.slice().sort(function (a, b) { return a.nome.localeCompare(b.nome); }).map(function (p, i) { return '<tr style="height:30px"><td>' + (i + 1) + '</td><td>' + esc(p.nome) + '</td><td>' + esc(p.cargo) + '</td><td>' + esc(p.escola) + '</td>' + f.turnos.map(function () { return '<td></td>'; }).join('') + '</tr>'; }).join('') + '</tbody></table>';
+  } else { var d = dadosRelatorio(); tit = document.getElementById('rel-tipo').selectedOptions[0].textContent.toUpperCase(); h = '<table><thead><tr>' + d.cab.map(function (x) { return '<th>' + x + '</th>'; }).join('') + '</tr></thead><tbody>' + d.l.map(function (r) { return '<tr>' + r.map(function (x) { return '<td>' + esc(x) + '</td>'; }).join('') + '</tr>'; }).join('') + '</tbody></table>'; }
+  var so = REL.formacoes.length === 1, i = document.getElementById('rel-ini').value, z = document.getElementById('rel-fim').value;
+  document.getElementById('papel').innerHTML = '<div class="pc"><img src="logo.png" alt=""><div><b>PREFEITURA MUNICIPAL DE VISEU<br>SECRETARIA MUNICIPAL DE EDUCAÇÃO - SEMED</b><br>' + tit + '</div></div><p>' + (so ? esc(f.nome) + ' · ' + periodo({ dataInicio: f.data, dataFim: f.fim }) + (f.local ? ' · ' + esc(f.local) : '') : REL.formacoes.length + ' formações' + (i || z ? ' · ' + (i ? 'de ' + br(i) + ' ' : '') + (z ? 'até ' + br(z) : '') : '')) + '</p>' + h; window.print();
+}
+document.getElementById('l-pass').addEventListener('keydown', function (e) { if (e.key === 'Enter') doLogin(); });
+if (acesso.token && acesso.user) abrirPainel(acesso.user);
+</script>
+</body>
+</html>

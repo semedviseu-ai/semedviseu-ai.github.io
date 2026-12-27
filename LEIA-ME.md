@@ -30,3 +30,7 @@ Mude `VERSAO` no index.html e no sw.js (portal-v…) e suba os dois.
 ## Pasta veiculos
 Aplicativo do Controle de Veículo: https://semedviseu-ai.github.io/veiculos/
 É independente dos diários. O endereço da central fica em `veiculos/config.js`. Ao publicar versão nova, mude `VERSAO` em `veiculos/sw.js`.
+
+## Pasta formacoes
+Sistema de Formações: https://semedviseu-ai.github.io/formacoes/ (portal do servidor), `equipe.html` (presença) e `painel.html` (gestão).
+É independente dos diários. O endereço da central fica em `formacoes/config.js`. Ao publicar versão nova, mude `VERSAO` em `formacoes/sw.js`.

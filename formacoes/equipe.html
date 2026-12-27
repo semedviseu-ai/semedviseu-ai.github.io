@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0d2e1a">
+<title>Presença - Formações SEMED</title>
+<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icone-192.png"><link rel="apple-touch-icon" href="icone-180.png">
+<link rel="stylesheet" href="fontes.css"><link rel="stylesheet" href="icones.css"><link rel="stylesheet" href="comum.css">
+</head>
+<body>
+<style>
+.gente{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:#fff;border:1px solid var(--borda);border-radius:12px;padding:11px 13px;margin-bottom:7px;min-height:62px}.gente b{display:block;line-height:1.25;overflow-wrap:anywhere}.gente span{flex:1;min-width:0}.gente i{font-size:26px;color:#b3c0b5}.gente.s{background:var(--claro);border-color:#8fc4a3}.gente.s i{color:var(--verde)}
+.tur{display:flex;gap:7px;overflow-x:auto;padding-bottom:6px;margin-bottom:8px}.tur button{white-space:nowrap;border:2px solid var(--borda);background:#fff;border-radius:10px;min-height:46px;padding:0 14px;font-weight:700}.tur .on{border-color:var(--verde);background:var(--claro);color:#0f5a2a}
+.conta{font:700 30px Sora;color:var(--esc)}.conta small{font:400 15px 'DM Sans';color:var(--fraco)}
+@media(max-width:480px){.topo img{display:none}}.topo button{white-space:nowrap}
+#busca{width:100%;min-height:52px;border:1px solid #93a496;border-radius:12px;padding:10px 14px;margin:10px 0;font-size:17px}
+.tr{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+#telao{position:fixed;inset:0;background:#fff;z-index:50;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:2vh 4vw}#telao h1{font-size:clamp(20px,3.4vw,46px)}#telao p{font-size:clamp(16px,2.2vw,30px);margin-top:.6vh}#telao .q{width:min(62vh,82vw);margin:1vh 0}#telao .q svg{width:100%;height:auto;display:block}#telao button{position:absolute;top:12px;right:12px}
+#cam video{width:100%;border-radius:12px;background:#000;max-height:55vh;object-fit:cover}
+</style>
+<header class="topo"><div><img src="logo.png" alt="SEMED Viseu"><b>Presença</b><button id="sinc" data-a="sinc" hidden></button><a href="./" aria-label="Início"><i class="fa-solid fa-house"></i></a></div></header>
+<main id="tela"></main>
+<dialog id="dlg"></dialog>
+<script src="config.js"></script><script src="qrcode.js"></script><script src="jsqr.js"></script><script src="comum.js"></script>
+<script>
+var CS = 'formacoes_equipe', CE = 'formacoes_eventos', ss = ler(CS) || {}, evs = ler(CE) || {}, at = null, turno = '', filtro = 'todos', enviando = false, telao = null, cam = null;
+// evs[id] = { ev, dif (relógio), fila:[], erros:[], em }
+function salvar() { return gravar(CE, evs); }
+function pend(e) { return (e ? e.fila : [].concat.apply([], Object.values(evs).map(function (x) { return x.fila; }))).length; }
+function barra() { var b = $('sinc'), n = pend(); b.hidden = !ss.token; b.className = n ? 'pend' : ''; b.innerHTML = enviando ? fa('circle-notch fa-spin') + ' Enviando' : n ? fa('cloud-arrow-up') + ' ' + n + ' a enviar' : fa('cloud') + ' Enviado'; }
+function tela(h) { $('tela').innerHTML = h; barra(); }
+function sessao(r) { if (r.sessao || r.trocar) { ss.reentrar = true; gravar(CS, ss); entrar(r.trocar ? 'Troque a senha no Painel de gestão antes de continuar.' : 'Entre de novo. O que você marcou continua guardado.'); return true; } }
+function entrar(m) { at = null; tela('<h1 style="margin-bottom:14px">Entrar</h1><form class="cx" data-f="entrar">' + (m ? '<p class="av">' + esc(m) + '</p>' : '') + '<label class="c">Usuário<input name="u" required autocapitalize="none" autocomplete="username"></label><label class="c">Senha<input name="s" type="password" required autocomplete="current-password"></label><button class="bt p g">Entrar</button><p class="d" style="margin-top:12px">Entre e baixe a lista antes de ir para um lugar sem internet.</p></form>'); }
+function lista(novos) {
+  at = null; var ids = Object.keys(evs), l = novos || [];
+  tela('<h1 style="margin-bottom:14px">Eventos</h1>' + ids.map(function (id) { var e = evs[id]; return '<button class="cx op" data-a="abrir" data-v="' + esc(id) + '">' + fa('circle-check') + '<span class="cresce"><b style="color:var(--txt)">' + esc(e.ev.nome) + '</b>' + periodo(e.ev) + ' · ' + e.ev.gente.length + ' pessoas · lista de ' + br(e.em) + ' ' + e.em.slice(11, 16) + (e.fila.length ? '<br><b style="font-size:14px;color:#8a5200">' + e.fila.length + ' lançamentos a enviar</b>' : '') + '</span></button>'; }).join('') +
+    l.filter(function (f) { return !evs[f.id]; }).map(function (f) { return '<div class="cx"><h3>' + esc(f.nome) + '</h3><p class="d">' + periodo(f) + (f.local ? ' · ' + esc(f.local) : '') + '</p><button class="bt p g" style="margin-top:12px" data-a="baixar" data-v="' + esc(f.id) + '">' + fa('download') + ' Baixar lista para este aparelho</button></div>'; }).join('') + (!novos ? '<p class="vazio">' + (navigator.onLine ? fa('circle-notch fa-spin') + ' Buscando eventos…' : 'Sem internet. Os eventos baixados continuam funcionando.') + '</p>' : !ids.length && !l.length ? '<p class="cx vazio">Nenhum evento ativo.</p>' : '') + '<button class="bt" data-a="sair">Sair</button>');
+  if (!novos && navigator.onLine) central('eventosEquipe', [], ss.token).then(function (r) { if (sessao(r)) return; if (!r.ok) throw new Error(r.error); if (!at) lista(r.eventos); }).catch(function (e) { aviso(e.message, true); if (!at) lista([]); });
+}
+function guardaEvento(r) { var v = evs[r.evento.id] || { fila:[], erros:[] }; v.ev = r.evento; v.dif = r.agora - Date.now(); v.em = agora(); evs[r.evento.id] = v; aplicar(v); return salvar(); }
+function aplicar(v) { var m = {}; v.ev.gente.forEach(function (g) { m[g.id] = g; }); v.fila.forEach(function (o) { if (o.novo) { if (!m[o.p]) { m[o.p] = { id:o.p, nome:o.novo.nome, cpf:'incluído agora', cargo:o.novo.cargo, escola:o.novo.escola, pr:{} }; v.ev.gente.push(m[o.p]); } } else if (m[o.p]) { if (o.sim) m[o.p].pr[o.t] = 1; else delete m[o.p].pr[o.t]; } }); }
+function abrir(id) { at = evs[id]; if (!at) return lista(); if (!at.ev.turnos.some(function (t) { return t.id === turno; })) turno = at.ev.turnos[0] ? at.ev.turnos[0].id : ''; filtro = 'todos';
+  tela('<button class="bt" data-a="voltar" style="margin-bottom:12px">' + fa('arrow-left') + ' Eventos</button><h1>' + esc(at.ev.nome) + '</h1><p class="d" style="margin-bottom:12px">' + periodo(at.ev) + '</p><div id="erros"></div><div class="tur" id="tur"></div><div class="lin" style="margin-bottom:10px"><p class="conta cresce" id="conta"></p><select id="fil" aria-label="Mostrar" style="min-height:46px;border-radius:10px;border:1px solid var(--borda);padding:0 8px;background:#fff"><option value="todos">Todos</option><option value="nao">Faltam</option><option value="sim">Presentes</option></select></div><div class="tr"><button class="bt p" data-a="camera">' + fa('camera') + ' Ler QR</button><button class="bt" data-a="telao">' + fa('display') + ' Telão</button></div><input id="busca" type="search" placeholder="Buscar pelo nome ou escola" aria-label="Buscar" autocomplete="off"><div id="gente"></div><button class="bt g" data-a="nova" style="margin-top:8px">' + fa('user-plus') + ' Incluir pessoa que não está na lista</button>');
+  desenhar();
+}
+function desenhar() {
+  if (!at || !$('gente')) return barra();
+  $('tur').innerHTML = at.ev.turnos.map(function (t) { return '<button data-a="turno" data-v="' + esc(t.id) + '" class="' + (t.id === turno ? 'on' : '') + '" aria-pressed="' + (t.id === turno) + '">' + esc(t.nome) + '</button>'; }).join('');
+  $('erros').innerHTML = at.erros.map(function (x, i) { return '<p class="av e">Não foi aceito: ' + esc(x.nome) + '. ' + esc(x.erro) + ' <button class="bt" data-a="limpar" data-v="' + i + '">Entendi</button></p>'; }).join('');
+  var b = norm($('busca').value), n = at.ev.gente.filter(function (g) { return g.pr[turno]; }).length;
+  $('conta').innerHTML = n + ' <small>de ' + at.ev.gente.length + ' presentes</small>';
+  var l = at.ev.gente.filter(function (g) { return (filtro === 'todos' || (filtro === 'sim') === !!g.pr[turno]) && (!b || norm(g.nome + ' ' + g.escola).indexOf(b) >= 0); }).sort(function (x, y) { return x.nome.localeCompare(y.nome); });
+  $('gente').innerHTML = l.slice(0, 150).map(function (g) { var s = !!g.pr[turno]; return '<button class="gente' + (s ? ' s' : '') + '" data-a="marcar" data-v="' + esc(g.id) + '" aria-pressed="' + s + '"><span><b>' + esc(g.nome) + '</b><span class="d">' + esc([g.cargo, g.escola].filter(Boolean).join(' · ') || g.cpf) + '</span></span>' + fa(s ? 'circle-check' : 'circle') + '</button>'; }).join('') + (l.length > 150 ? '<p class="vazio">Mais ' + (l.length - 150) + ' pessoas. Use a busca.</p>' : '') || '<p class="vazio">Ninguém com esse nome na lista.</p>';
+  barra();
+}
+function op(o) { o.op = Math.random().toString(36).slice(2) + Date.now().toString(36); at.fila.push(o); salvar(); }
+function marcar(id, sim) { var g = at.ev.gente.find(function (x) { return x.id === id; }); if (sim) g.pr[turno] = 1; else delete g.pr[turno]; op({ p:id, t:turno, sim:sim, em:agora(), nome:g.nome }); desenhar(); agendar(); }
+var tEnv; function agendar() { clearTimeout(tEnv); tEnv = setTimeout(enviar, 4000); }
+function enviar(manual) {
+  if (enviando || !ss.token || ss.reentrar) return; var id = Object.keys(evs).find(function (k) { return evs[k].fila.length; });
+  if (!navigator.onLine) { if (manual) aviso('Sem internet. Tudo fica guardado e sobe depois.'); return; }
+  if (!id && manual) id = at ? at.ev.id : ''; if (!id) { if (manual) lista(); return; }
+  var v = evs[id], ops = v.fila.slice(0, 500); enviando = true; barra();
+  central('enviarPresencas', [id, ops], ss.token).then(function (r) {
+    enviando = false; if (sessao(r)) return; if (!r.ok) throw new Error(r.error);
+    var res = {}; r.resultados.forEach(function (x) { res[x.op] = x; });
+    v.fila = v.fila.filter(function (o) { var x = res[o.op]; if (x && !x.ok) v.erros.push({ nome:o.nome || o.novo && o.novo.nome || '', erro:x.erro }); return !x; });
+    guardaEvento(r); if (manual) aviso('Tudo enviado.'); desenhar(); if (pend()) agendar();
+  }).catch(function (e) { enviando = false; barra(); if (manual) aviso(e.message, true); });
+}
+function dlg(h) { $('dlg').innerHTML = h; if (!$('dlg').open) $('dlg').showModal(); }
+function fecharCam() { if (cam) { cam.getTracks().forEach(function (t) { t.stop(); }); cam = null; } }
+function camera() {
+  if (!navigator.mediaDevices) return aviso('Este aparelho não permite usar a câmera aqui.', true);
+  dlg('<div id="cam"><h2 style="margin-top:0">Aponte para o QR do participante</h2><video playsinline muted></video><p id="lido" class="av a" style="margin:12px 0">Procurando…</p><button class="bt g" data-a="fechar">Fechar</button></div>');
+  navigator.mediaDevices.getUserMedia({ video:{ facingMode:'environment' } }).then(function (s) {
+    if (!$('dlg').open) { s.getTracks().forEach(function (t) { t.stop(); }); return; }
+    cam = s; var v = $('dlg').querySelector('video'), c = document.createElement('canvas'), x = c.getContext('2d', { willReadFrequently:true }), ult = '', tu = 0; v.srcObject = s; v.play();
+    (function passo() { if (!cam) return; if (v.videoWidth) { var e = Math.min(1, 640 / v.videoWidth); c.width = v.videoWidth * e; c.height = v.videoHeight * e; x.drawImage(v, 0, 0, c.width, c.height); var q = jsQR(x.getImageData(0, 0, c.width, c.height).data, c.width, c.height, { inversionAttempts:'dontInvert' }); if (q && q.data && (q.data !== ult || Date.now() - tu > 4000)) { ult = q.data; tu = Date.now(); lido(q.data); } } setTimeout(passo, 160); })();
+  }).catch(function () { $('lido').className = 'av e'; $('lido').textContent = 'A câmera está bloqueada. Libere nas permissões ou marque pelo nome.'; });
+}
+function lido(t) {
+  var m = /^SEMED:([A-Z0-9]{5,30})$/.exec(t), g = m && at.ev.gente.find(function (x) { return x.id === m[1]; }), p = $('lido');
+  if (navigator.vibrate) navigator.vibrate(g ? 120 : [80, 60, 80]);
+  if (!g) { p.className = 'av e'; p.textContent = m ? 'Esta pessoa não está na lista deste evento. Atualize a lista ou inclua o nome.' : 'Este não é um QR de participante.'; return; }
+  var ja = g.pr[turno]; if (!ja) marcar(g.id, true); p.className = 'av v'; p.innerHTML = '<b>' + esc(g.nome) + '</b><br>' + (ja ? 'Já estava presente.' : 'Presença marcada.');
+}
+// Telão: o código muda a cada 30 s e é calculado aqui, sem precisar de internet
+function abrirTelao() {
+  var k = at.ev.chaves[turno], t = at.ev.turnos.find(function (x) { return x.id === turno; }), id = at.ev.id, tn = turno, dif = at.dif, n0 = 0; if (!k) return;
+  var d = document.createElement('div'); d.id = 'telao'; d.innerHTML = '<button class="bt">Fechar</button><h1>' + esc(at.ev.nome) + '</h1><p>' + esc(t.nome) + '</p><div class="q"></div><p><b>Aponte a câmera do celular para confirmar sua presença</b></p><p id="tt"></p>'; document.body.appendChild(d);
+  var trava = null, vigia; function acorda() { if (navigator.wakeLock && !document.hidden) navigator.wakeLock.request('screen').then(function (w) { trava = w; }).catch(function () {}); } acorda(); document.addEventListener('visibilitychange', acorda);
+  if (d.requestFullscreen) d.requestFullscreen().catch(function () {});
+  crypto.subtle.importKey('raw', new TextEncoder().encode(k), { name:'HMAC', hash:'SHA-256' }, false, ['sign']).then(function (ch) {
+    function bate() { var a = Date.now() + dif, n = Math.floor(a / 30000); $('tt').textContent = 'Muda em ' + (30 - Math.floor(a % 30000 / 1000)) + ' s'; if (n === n0) return; n0 = n;
+      crypto.subtle.sign('HMAC', ch, new TextEncoder().encode(String(n))).then(function (s) { var c = btoa(String.fromCharCode.apply(null, new Uint8Array(s))).replace(/\+/g, '-').replace(/\//g, '_').slice(0, 10); var url = new URL('./', location.href).href + '?c=' + [id, tn, c].join('.'); d.dataset.url = url; d.querySelector('.q').innerHTML = desenhaQr(url); }); }
+    bate(); vigia = setInterval(bate, 500);
+  });
+  d.querySelector('button').onclick = function () { clearInterval(vigia); document.removeEventListener('visibilitychange', acorda); if (trava) trava.release(); if (document.fullscreenElement) document.exitFullscreen(); d.remove(); };
+}
+var A = {
+  abrir: abrir, voltar: function () { lista(); }, camera: camera, telao: abrirTelao, sinc: function () { enviar(true); },
+  baixar: function (id, b) { b.disabled = true; b.innerHTML = fa('circle-notch fa-spin') + ' Baixando…'; central('baixarEvento', [id], ss.token).then(function (r) { if (sessao(r)) return; if (!r.ok) throw new Error(r.error); if (guardaEvento(r)) { aviso('Lista guardada neste aparelho.'); abrir(id); } }).catch(function (e) { b.disabled = false; b.innerHTML = 'Baixar lista'; aviso(e.message, true); }); },
+  turno: function (v) { turno = v; desenhar(); }, limpar: function (i) { at.erros.splice(+i, 1); salvar(); desenhar(); },
+  marcar: function (id) { var g = at.ev.gente.find(function (x) { return x.id === id; }); if (!g.pr[turno]) return marcar(id, true); dlg('<h2 style="margin-top:0">Tirar a presença?</h2><p>' + esc(g.nome) + '</p><div class="tr" style="margin-top:16px"><button class="bt" data-a="fechar">Voltar</button><button class="bt r" data-a="tirar" data-v="' + esc(id) + '">Tirar presença</button></div>'); },
+  tirar: function (id) { $('dlg').close(); marcar(id, false); }, fechar: function () { $('dlg').close(); },
+  nova: function () { dlg('<form data-f="nova"><h2 style="margin-top:0">Incluir pessoa</h2><label class="c">Nome completo<input name="nome" required data-maiusc="1" value="' + esc($('busca').value.toUpperCase()) + '"></label><label class="c">CPF<input name="cpf" required inputmode="numeric" placeholder="000.000.000-00"></label><label class="c">E-mail<input name="email" type="email" autocapitalize="none"><small>Sem e-mail, a pessoa não consegue baixar o certificado sozinha.</small></label><label class="c">Cargo<input name="cargo" list="lc"></label><label class="c">Escola ou setor<input name="escola" list="le"></label><datalist id="lc">' + at.ev.cargos.map(function (c) { return '<option value="' + esc(c) + '">'; }).join('') + '</datalist><datalist id="le">' + at.ev.escolas.map(function (c) { return '<option value="' + esc(c) + '">'; }).join('') + '</datalist><div class="tr"><button type="button" class="bt" data-a="fechar">Voltar</button><button class="bt p">Incluir e marcar</button></div></form>'); },
+  sair: function () { if (pend()) return aviso('Há presenças que ainda não foram enviadas. Conecte à internet antes de sair.', true); dlg('<h2 style="margin-top:0">Sair?</h2><p>As listas baixadas serão apagadas deste aparelho.</p><div class="tr" style="margin-top:16px"><button class="bt" data-a="fechar">Voltar</button><button class="bt r" data-a="sair2">Sair</button></div>'); },
+  sair2: function () { $('dlg').close(); ss = {}; evs = {}; gravar(CS, null); gravar(CE, null); entrar(); }
+};
+var F = {
+  entrar: function (f, o) { ocupar(f, true); central('entrar', [o.u, o.s]).then(function (r) { if (!r.ok) throw new Error(r.error); if (r.user.trocar) throw new Error('Esta é a senha de fábrica. Entre primeiro no Painel de gestão para criar a sua.'); if (pend() && ss.user && ss.user.id !== r.user.id) throw new Error('Há presenças marcadas por ' + ss.user.nome + ' neste aparelho. Entre com esse usuário para enviar primeiro.'); ss = { token:r.token, user:r.user }; gravar(CS, ss); if (navigator.storage && navigator.storage.persist) navigator.storage.persist(); lista(); enviar(); }).catch(function (e) { ocupar(f, false); aviso(e.message, true); }); },
+  nova: function (f, o) {
+    if (!cpfOk(o.cpf)) return aviso('CPF inválido. Confira os números.', true); if (o.nome.split(/\s+/).length < 2) return aviso('Informe o nome completo.', true);
+    var id = 'N' + Date.now().toString(36).toUpperCase() + Math.random().toString(36).slice(2, 8).toUpperCase(); o.cpf = o.cpf.replace(/\D/g, '');
+    at.ev.gente.push({ id:id, nome:o.nome, cpf:'incluído agora', cargo:o.cargo, escola:o.escola, pr:{} }); op({ p:id, novo:o }); $('dlg').close(); $('busca').value = ''; marcar(id, true); aviso(o.nome + ' incluído e presente.');
+  }
+};
+$('dlg').addEventListener('close', fecharCam);
+document.addEventListener('click', function (e) { var b = e.target.closest('[data-a]'); if (b) A[b.dataset.a](b.dataset.v, b); });
+document.addEventListener('submit', function (e) { e.preventDefault(); F[e.target.dataset.f](e.target, form(e.target)); });
+document.addEventListener('input', function (e) { if (e.target.id === 'busca') desenhar(); });
+document.addEventListener('change', function (e) { if (e.target.id === 'fil') { filtro = e.target.value; desenhar(); } });
+addEventListener('online', function () { enviar(); }); document.addEventListener('visibilitychange', function () { if (!document.hidden) enviar(); }); setInterval(enviar, 60000);
+if (!ss.token) { var pn = ler('formacoes_painel'); if (pn && pn.token) { ss = { token:pn.token, user:pn.user }; gravar(CS, ss); } }
+var alvo = location.hash.slice(1).split('.'); history.replaceState(null, '', location.pathname);
+if (ss.token && !ss.reentrar && alvo[0]) { turno = alvo[1]; tela('<p class="vazio">' + fa('circle-notch fa-spin') + '<br>Preparando o telão…</p>'); central('baixarEvento', [alvo[0]], ss.token).then(function (r) { if (sessao(r)) return; if (!r.ok) throw new Error(r.error); guardaEvento(r); turno = alvo[1]; abrir(alvo[0]); abrirTelao(); }).catch(function (e) { aviso(e.message, true); lista(); }); }
+else if (ss.token && !ss.reentrar) { lista(); enviar(); } else entrar(ss.token ? 'Entre de novo. O que você marcou continua guardado.' : '');
+</script>
+</body>
+</html>
