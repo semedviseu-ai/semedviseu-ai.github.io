@@ -26,3 +26,7 @@ Mude `VERSAO` no index.html e no sw.js (portal-v…) e suba os dois.
 - 1.1.0: inclui o Diário do 6º ao 9º ano.
 - 1.2.0: inclui o diário da EJA 1ª e 2ª etapa (códigos EJ-…).
 - 1.3.0: EJA 3ª e 4ª etapa (códigos E3-…).
+
+## Pasta veiculos
+Aplicativo do Controle de Veículo: https://semedviseu-ai.github.io/veiculos/
+É independente dos diários. O endereço da central fica em `veiculos/config.js`. Ao publicar versão nova, mude `VERSAO` em `veiculos/sw.js`.

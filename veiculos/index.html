@@ -1,0 +1,723 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#1a6b3a">
+<title>Controle de Veículo - SEMED Viseu</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icone-192.png">
+<link rel="apple-touch-icon" href="icone-180.png">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--verde:#1a6b3a;--verde2:#0f5a2a;--claro:#e8f5ee;--amarelo:#f5c500;--fundo:#f2f5f2;--borda:#d0dcd0;--texto:#1a1f1a;--fraco:#556455;--verm:#b3261e;--verm-f:#fdecea;--lar:#8a4b08;--lar-f:#fff4dd;--lar-b:#e79a1c;--azul:#1d4ed8;--azul-f:#e4edff;--cinza-f:#eee;--r:12px}
+html{-webkit-text-size-adjust:100%}
+body{font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;background:var(--fundo);color:var(--texto);min-height:100vh;font-size:15px;line-height:1.4}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;-webkit-tap-highlight-color:transparent}
+:focus-visible{outline:3px solid #2f7cf6;outline-offset:2px}
+.i{width:1.25em;height:1.25em;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none;vertical-align:-.25em}
+[hidden]{display:none!important}
+.topo{background:var(--verde);color:#fff;border-bottom:5px solid var(--amarelo);padding:calc(10px + env(safe-area-inset-top)) 14px 10px}
+.topo>div{max-width:1000px;margin:auto;display:flex;align-items:center;gap:12px}
+.topo img{height:32px;filter:brightness(0) invert(1)}
+.topo .t{flex:1;min-width:0}.topo b{font-size:16px;display:block}.topo small{opacity:.9;font-size:13px;display:block}
+.sinc{display:flex;align-items:center;gap:6px;background:#ffffff24;border:1px solid #ffffff55;color:#fff;border-radius:20px;padding:0 12px;min-height:44px;font-size:13px;font-weight:600;text-align:left;line-height:1.15}
+.sinc.pend{background:var(--amarelo);color:#3a2f00;border-color:var(--amarelo)}
+.sinc.gira .i{animation:g 1s linear infinite}@keyframes g{to{transform:rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){.sinc.gira .i{animation:none}}
+.abas{background:#fff;border-bottom:1px solid var(--borda);position:sticky;top:0;z-index:5}
+.abas>div{display:flex;max-width:1000px;margin:auto}
+.abas button{flex:1;min-width:0;border:0;background:none;padding:9px 2px 8px;font-size:12.5px;color:var(--fraco);border-bottom:3px solid transparent;min-height:58px;position:relative}
+.abas .i{display:block;margin:0 auto 3px;width:24px;height:24px}
+.abas .on{color:var(--verde);border-color:var(--verde);font-weight:700}
+.abas em{position:absolute;top:4px;left:calc(50% + 8px);background:var(--verm);color:#fff;border-radius:10px;font:700 11px/18px system-ui;padding:0 5px;min-width:18px}
+main{max-width:1000px;margin:auto;padding:14px 12px calc(40px + env(safe-area-inset-bottom))}
+h2{font-size:18px;color:var(--verde);margin:4px 0 10px}h3{font-size:15px;margin:18px 0 8px;color:var(--fraco)}
+.cx{background:#fff;border:1px solid var(--borda);border-radius:var(--r);padding:14px;margin-bottom:10px}
+.bt{display:inline-flex;align-items:center;justify-content:center;gap:7px;border-radius:10px;border:1px solid var(--borda);background:#fff;min-height:46px;padding:9px 15px;font-weight:600}
+.bt.p{background:var(--verde);border-color:var(--verde);color:#fff}.bt.p:hover{background:var(--verde2)}
+.bt.r{color:var(--verm);border-color:#e2aaa6}.bt.g{width:100%;min-height:54px;font-size:17px}
+.bt:disabled{opacity:.55}
+.lin{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.lin.fim{margin-top:14px}.lin.fim .p{flex:1}
+label.c{display:block;margin-bottom:12px;font-size:14px;font-weight:600}
+label.c input,label.c select,label.c textarea,.fil select{display:block;width:100%;min-height:48px;margin-top:4px;border:1px solid #9fb09f;border-radius:9px;background:#fff;padding:9px 11px;font-size:16px;font-weight:400}
+label.c textarea{min-height:76px;resize:vertical}
+label.c small{font-weight:400;color:var(--fraco);display:block;margin-top:3px}
+.km input{font-size:26px!important;font-weight:700!important;letter-spacing:.5px;min-height:60px!important}
+.dois{display:grid;grid-template-columns:1fr 1fr;gap:10px}.dois>*{min-width:0}
+.av{border-radius:10px;padding:11px 13px;margin-bottom:10px;border:1px solid var(--lar-b);background:var(--lar-f);color:var(--lar);font-size:14px}
+.av.e{border-color:#e2aaa6;background:var(--verm-f);color:var(--verm)}.av.a{border-color:#a9c2fa;background:var(--azul-f);color:#173c9c}.av.v{border-color:#8fc4a3;background:var(--claro);color:var(--verde2)}
+.tag{display:inline-flex;align-items:center;gap:4px;font-size:12px;font-weight:700;border-radius:20px;padding:3px 9px;white-space:nowrap;background:var(--cinza-f);color:#444}
+.tag .i{width:14px;height:14px}
+.t-done{background:var(--claro);color:var(--verde2)}.t-pending,.p-2{background:var(--lar-f);color:var(--lar)}.t-viagem{background:var(--azul-f);color:var(--azul)}.t-atraso,.p-1{background:var(--verm-f);color:var(--verm)}.p-3{background:var(--claro);color:var(--verde2)}
+.vg{display:block;width:100%;text-align:left;background:#fff;border:1px solid var(--borda);border-left:5px solid var(--verde);border-radius:var(--r);padding:12px;margin-bottom:8px}
+.vg.busy{border-left-color:#c0392b}.vg.partial{border-left-color:var(--lar-b)}.vg.cancelled{border-left-color:#888;color:#555}
+.vg b{display:block;font-size:16px;margin:3px 0 1px;overflow-wrap:anywhere}.vg .d{font-size:14px;color:var(--fraco);overflow-wrap:anywhere}.vg .tg{display:flex;gap:5px;flex-wrap:wrap;margin-top:7px}
+.mes{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}.mes h2{margin:0;font-size:20px}
+.cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;margin-bottom:12px}
+.cal>span{text-align:center;font-size:12px;font-weight:700;color:var(--fraco);padding:4px 0}
+.dia{min-height:66px;border:1px solid var(--borda);background:#fff;border-radius:8px;padding:5px 4px;text-align:left;display:flex;flex-direction:column;gap:2px;overflow:hidden}
+.dia b{font-size:16px}.dia small{font-size:11px;line-height:1.15;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;width:100%;display:flex;align-items:center;gap:3px}
+.dia.hj{outline:2px solid var(--verde);outline-offset:-1px}.dia.busy{background:var(--verm-f);border-color:#d98880}.dia.partial{background:var(--lar-f);border-color:var(--lar-b)}.dia.available{background:var(--claro);border-color:#6fae88}.dia.cancelled{background:#eee;border-color:#aaa}
+.pt{width:8px;height:8px;border-radius:50%;flex:none;background:var(--lar-b)}.pt.done{background:var(--verde)}.pt.cancelled{background:#777}.pt.viagem{background:var(--azul)}
+.leg{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:13px;color:var(--fraco);margin-bottom:14px}.leg span{display:inline-flex;align-items:center;gap:5px}
+.fil{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin-bottom:12px}.fil select{margin:0}
+.esc{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin-bottom:12px;border:0}.esc legend{font-size:14px;font-weight:600;margin-bottom:4px}
+.esc label{position:relative}.esc input{position:absolute;opacity:0;inset:0}.esc span{display:flex;align-items:center;justify-content:center;text-align:center;border:2px solid var(--borda);border-radius:9px;min-height:48px;padding:5px;background:#fff;font-size:14px;font-weight:600}
+.esc input:checked+span{border-color:var(--verde);background:var(--claro);color:var(--verde2)}.esc input:focus-visible+span{outline:3px solid #2f7cf6}
+dialog{border:0;border-radius:16px;padding:18px;width:min(540px,calc(100vw - 20px));max-height:calc(100dvh - 30px);overflow:auto;margin:auto;color:inherit}
+dialog::backdrop{background:#0009}
+.dt{display:flex;justify-content:space-between;align-items:flex-start;gap:8px;margin-bottom:12px}.dt h2{margin:6px 0 0}
+.fx{width:44px;height:44px;border:0;background:none;border-radius:50%;flex:none}
+dl{display:grid;grid-template-columns:auto 1fr;gap:7px 14px;margin-bottom:12px}dt{color:var(--fraco);font-size:14px}dd{font-weight:600;overflow-wrap:anywhere}
+.aviso{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom));transform:translateX(-50%);background:#17301f;color:#fff;border-radius:10px;padding:12px 18px;font-weight:600;max-width:calc(100vw - 24px);width:max-content;box-shadow:0 4px 18px #0005;border:0;inset-block-start:auto;margin:0}
+.aviso.e{background:var(--verm)}
+.vazio{text-align:center;color:var(--fraco);padding:30px 14px}
+.entra{max-width:420px;margin:0 auto}.anda{border:2px solid var(--azul)}
+.rel{overflow-x:auto;background:#fff;border:1px solid var(--borda);border-radius:8px;padding:12px}
+.folha{font-family:Arial,Helvetica,sans-serif;font-size:10px;color:#111;min-width:960px;line-height:1.3}
+.folha .cab{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}.folha .cab img{height:50px}.folha .cab div{text-align:right;font-size:11px}.folha .cab b{font-size:12px;line-height:1.5}
+.folha .fx2{height:3px;background:linear-gradient(to right,#1a6b3a,#f5c500);margin-bottom:8px}
+.folha table{width:100%;border-collapse:collapse;margin-bottom:6px}.folha td{border:1px solid #bbb;padding:5px 4px;overflow-wrap:anywhere}.folha th{background:#1a6b3a;color:#fff;border:1px solid #1a6b3a;padding:6px 3px;font-size:9px}
+.folha .q{table-layout:fixed;font-size:9px}.folha .q tr:nth-child(even) td{background:#f0f7f0}.folha .q .m{text-align:center}
+.folha .ass{margin-top:22px;break-inside:avoid;font-size:11px}.folha .ass div{margin:36px 0 0 auto;width:310px;border-top:1px solid #333;padding-top:6px;text-align:center}
+.mk{display:flex;gap:10px;align-items:flex-start;border:1px solid var(--borda);border-radius:10px;padding:12px;margin-bottom:12px;font-size:14px}.mk input{width:24px;height:24px;flex:none;accent-color:var(--verde)}
+.tb{width:100%;border-collapse:collapse}.tb th{text-align:left;font-size:13px;color:var(--fraco)}.tb td,.tb th{padding:8px 8px 8px 0;border-bottom:1px solid var(--borda);vertical-align:top}.tb td:not(:first-child){white-space:nowrap}
+#escuro{position:fixed;inset:0;background:#000;color:#9a9a9a;border:0;z-index:50;font-size:20px;width:100%}
+#papel{display:none}
+@media print{@page{size:A4 landscape;margin:8mm}body{background:#fff}body>*{display:none!important}#papel{display:block!important}.folha{min-width:0}.folha *{-webkit-print-color-adjust:exact;print-color-adjust:exact}thead{display:table-header-group}tr{break-inside:avoid}}
+@media(max-width:430px){.topo img{display:none}.abas button{font-size:11.5px}}
+</style>
+</head>
+<body>
+<svg style="display:none"><symbol id="i-car" viewBox="0 0 24 24"><path stroke="none" d="M0 0h24v24H0z" fill="none"/><path d="M7 17m-2 0a2 2 0 1 0 4 0a2 2 0 1 0 -4 0" /><path d="M17 17m-2 0a2 2 0 1 0 4 0a2 2 0 1 0 -4 0" /><path d="M5 17h-2v-6l2 -5h9l4 5h1a2 2 0 0 1 2 2v4h-2m-4 0h-6m-6 -6h15m-6 0v-5" /></symbol><symbol id="i-calendar" viewBox="0 0 24 24"><path stroke="none" d="M0 0h24v24H0z" fill="none"/><path d="M4 7a2 2 0 0 1 2 -2h12a2 2 0 0 1 2 2v12a2 2 0 0 1 -2 2h-12a2 2 0 0 1 -2 -2v-12z" /><path d="M16 3v4" /><path d="M8 3v4" /><path d="M4 11h16" /><path d="M11 15h1" /><path d="M12 15v3" /></symbol><symbol id="i-list" viewBox="0 0 24 24"><path stroke="none" d="M0 0h24v24H0z" fill="none"/><path d="M9 6l11 0" /><path d="M9 12l11 0" /><path d="M9 18l11 0" /><path d="M5 6l0 .01" /><path d="M5 12l0 .01" /><path d="M5 18l0 .01" /></symbol><symbol id="i-alert-triangle" viewBox="0 0 24 24"><path stroke="none" d="M0 0h24v24H0z" fill="none"/><path d="M12 9v4" /><path d="M10.363 3.591l-8.106 13.534a1.914 1.914 0 0 0 1.636 2.871h16.214a1.914 1.914 0 0 0 1.636 -2.87l-8.106 -13.536a1.914 1.914 0 0 0 -3.274 0z" /><path d="M12 16h.01" /></symbol><symbol id="i-file-text" viewBox="0 0 24 24"><path stroke="none" d="M0 0h24v24H0z" fill="none"/><path d="M14 3v4a1 1 0 0 0 1 1h4" /><path d="M17 21h-10a2 2 0 0 1 -2 -2v-14a2 2 0 0 1 2 -2h7l5 5v11a2 2 0 0 1 -2 2z" /><path d="M9 9l1 0" /><path d="M9 13l6 0" /><path d="M9 17l6 0" /></symbol><symbol id="i-settings" viewBox="0 0 24 24"><path stroke="none" d="M0 0h24v24H0z" fill="none"/><path d="M10.325 4.317c.426 -1.756 2.924 -1.756 3.35 0a1.724 1.724 0 0 0 2.573 1.066c1.543 -.94 3.31 .826 2.37 2.37a1.724 1.724 0 0 0 1.065 2.572c1.756 .426 1.756 2.924 0 3.35a1.724 1.724 0 0 0 -1.066 2.573c.94 1.543 -.826 3.31 -2.37 2.37a1.724 1.724 0 0 0 -2.572 1.065c-.426 1.756 -2.924 1.756 -3.35 0a1.724 1.724 0 0 0 -2.573 -1.066c-1.543 .94 -3.31 -.826 -2.37 -2.37a1.724 1.724 0 0 0 -1.065 -2.572c-1.756 -.426 -1.756 -2.924 0 -3.35a1.724 1.724 0 0 0 1.066 -2.573c-.94 -1.543 .826 -3.31 2.37 -2.37c1 .608 2.296 .07 2.572 -1.065z" /><path d="M9 12a3 3 0 1 0 6 0a3 3 0 0 0 -6 0" /></symbol><symbol id="i-chevron-left" viewBox="0 0 24 24"><path stroke="none" d="M0 0h24v24H0z" fill="none"/><path d="M15 6l-6 6l6 6" /></symbol><symbol id="i-chevron-right" viewBox="0 0 24 24"><path stroke="none" d="M0 0h24v24H0z" fill="none"/><path d="M9 6l6 6l-6 6" /></symbol><symbol id="i-plus" viewBox="0 0 24 24"><path stroke="none" d="M0 0h24v24H0z" fill="none"/><path d="M12 5l0 14" /><path d="M5 12l14 0" /></symbol><symbol id="i-x" viewBox="0 0 24 24"><path stroke="none" d="M0 0h24v24H0z" fill="none"/><path d="M18 6l-12 12" /><path d="M6 6l12 12" /></symbol><symbol id="i-check" viewBox="0 0 24 24"><path stroke="none" d="M0 0h24v24H0z" fill="none"/><path d="M5 12l5 5l10 -10" /></symbol><symbol id="i-clock" viewBox="0 0 24 24"><path stroke="none" d="M0 0h24v24H0z" fill="none"/><path d="M3 12a9 9 0 1 0 18 0a9 9 0 0 0 -18 0" /><path d="M12 7v5l3 3" /></symbol><symbol id="i-ban" viewBox="0 0 24 24"><path stroke="none" d="M0 0h24v24H0z" fill="none"/><path d="M12 12m-9 0a9 9 0 1 0 18 0a9 9 0 1 0 -18 0" /><path d="M5.7 5.7l12.6 12.6" /></symbol><symbol id="i-edit" viewBox="0 0 24 24"><path stroke="none" d="M0 0h24v24H0z" fill="none"/><path d="M7 7h-1a2 2 0 0 0 -2 2v9a2 2 0 0 0 2 2h9a2 2 0 0 0 2 -2v-1" /><path d="M20.385 6.585a2.1 2.1 0 0 0 -2.97 -2.97l-8.415 8.385v3h3l8.385 -8.415z" /><path d="M16 5l3 3" /></symbol><symbol id="i-trash" viewBox="0 0 24 24"><path stroke="none" d="M0 0h24v24H0z" fill="none"/><path d="M4 7l16 0" /><path d="M10 11l0 6" /><path d="M14 11l0 6" /><path d="M5 7l1 12a2 2 0 0 0 2 2h8a2 2 0 0 0 2 -2l1 -12" /><path d="M9 7v-3a1 1 0 0 1 1 -1h4a1 1 0 0 1 1 1v3" /></symbol><symbol id="i-lock" viewBox="0 0 24 24"><path stroke="none" d="M0 0h24v24H0z" fill="none"/><path d="M5 13a2 2 0 0 1 2 -2h10a2 2 0 0 1 2 2v6a2 2 0 0 1 -2 2h-10a2 2 0 0 1 -2 -2v-6z" /><path d="M11 16a1 1 0 1 0 2 0a1 1 0 0 0 -2 0" /><path d="M8 11v-4a4 4 0 1 1 8 0v4" /></symbol><symbol id="i-logout" viewBox="0 0 24 24"><path stroke="none" d="M0 0h24v24H0z" fill="none"/><path d="M14 8v-2a2 2 0 0 0 -2 -2h-7a2 2 0 0 0 -2 2v12a2 2 0 0 0 2 2h7a2 2 0 0 0 2 -2v-2" /><path d="M9 12h12l-3 -3" /><path d="M18 15l3 -3" /></symbol><symbol id="i-refresh" viewBox="0 0 24 24"><path stroke="none" d="M0 0h24v24H0z" fill="none"/><path d="M20 11a8.1 8.1 0 0 0 -15.5 -2m-.5 -4v4h4" /><path d="M4 13a8.1 8.1 0 0 0 15.5 2m.5 4v-4h-4" /></symbol><symbol id="i-cloud-check" viewBox="0 0 24 24"><path stroke="none" d="M0 0h24v24H0z" fill="none"/><path d="M11 18.004h-4.343c-2.572 -.004 -4.657 -2.011 -4.657 -4.487c0 -2.475 2.085 -4.482 4.657 -4.482c.393 -1.762 1.794 -3.2 3.675 -3.773c1.88 -.572 3.956 -.193 5.444 1c1.488 1.19 2.162 3.007 1.77 4.769h.99c1.388 0 2.585 .82 3.138 2.007" /><path d="M15 19l2 2l4 -4" /></symbol><symbol id="i-cloud-upload" viewBox="0 0 24 24"><path stroke="none" d="M0 0h24v24H0z" fill="none"/><path d="M7 18a4.6 4.4 0 0 1 0 -9a5 4.5 0 0 1 11 2h1a3.5 3.5 0 0 1 0 7h-1" /><path d="M9 15l3 -3l3 3" /><path d="M12 12l0 9" /></symbol><symbol id="i-cloud-off" viewBox="0 0 24 24"><path stroke="none" d="M0 0h24v24H0z" fill="none"/><path d="M9.58 5.548c.24 -.11 .492 -.207 .752 -.286c1.88 -.572 3.956 -.193 5.444 1c1.488 1.19 2.162 3.007 1.77 4.769h.99c1.913 0 3.464 1.56 3.464 3.486c0 .957 -.383 1.824 -1.003 2.454m-2.997 1.033h-11.343c-2.572 -.004 -4.657 -2.011 -4.657 -4.487c0 -2.475 2.085 -4.482 4.657 -4.482c.13 -.582 .37 -1.128 .7 -1.62" /><path d="M3 3l18 18" /></symbol><symbol id="i-map-pin" viewBox="0 0 24 24"><path stroke="none" d="M0 0h24v24H0z" fill="none"/><path d="M9 11a3 3 0 1 0 6 0a3 3 0 0 0 -6 0" /><path d="M17.657 16.657l-4.243 4.243a2 2 0 0 1 -2.827 0l-4.244 -4.243a8 8 0 1 1 11.314 0z" /></symbol><symbol id="i-user" viewBox="0 0 24 24"><path stroke="none" d="M0 0h24v24H0z" fill="none"/><path d="M8 7a4 4 0 1 0 8 0a4 4 0 0 0 -8 0" /><path d="M6 21v-2a4 4 0 0 1 4 -4h4a4 4 0 0 1 4 4v2" /></symbol><symbol id="i-notes" viewBox="0 0 24 24"><path stroke="none" d="M0 0h24v24H0z" fill="none"/><path d="M5 3m0 2a2 2 0 0 1 2 -2h10a2 2 0 0 1 2 2v14a2 2 0 0 1 -2 2h-10a2 2 0 0 1 -2 -2z" /><path d="M9 7l6 0" /><path d="M9 11l6 0" /><path d="M9 15l4 0" /></symbol><symbol id="i-flag" viewBox="0 0 24 24"><path stroke="none" d="M0 0h24v24H0z" fill="none"/><path d="M5 5a5 5 0 0 1 7 0a5 5 0 0 0 7 0v9a5 5 0 0 1 -7 0a5 5 0 0 0 -7 0v-9z" /><path d="M5 21v-7" /></symbol><symbol id="i-player-play" viewBox="0 0 24 24"><path stroke="none" d="M0 0h24v24H0z" fill="none"/><path d="M7 4v16l13 -8z" /></symbol><symbol id="i-flag-check" viewBox="0 0 24 24"><path stroke="none" d="M0 0h24v24H0z" fill="none"/><path d="M13.767 15.12a4.983 4.983 0 0 1 -1.767 -1.12a5 5 0 0 0 -7 0v-9a5 5 0 0 1 7 0a5 5 0 0 0 7 0v8.5" /><path d="M5 21v-7" /><path d="M15 19l2 2l4 -4" /></symbol><symbol id="i-printer" viewBox="0 0 24 24"><path stroke="none" d="M0 0h24v24H0z" fill="none"/><path d="M17 17h2a2 2 0 0 0 2 -2v-4a2 2 0 0 0 -2 -2h-14a2 2 0 0 0 -2 2v4a2 2 0 0 0 2 2h2" /><path d="M17 9v-4a2 2 0 0 0 -2 -2h-6a2 2 0 0 0 -2 2v4" /><path d="M7 13m0 2a2 2 0 0 1 2 -2h6a2 2 0 0 1 2 2v4a2 2 0 0 1 -2 2h-6a2 2 0 0 1 -2 -2z" /></symbol><symbol id="i-download" viewBox="0 0 24 24"><path stroke="none" d="M0 0h24v24H0z" fill="none"/><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2 -2v-2" /><path d="M7 11l5 5l5 -5" /><path d="M12 4l0 12" /></symbol><symbol id="i-steering-wheel" viewBox="0 0 24 24"><path stroke="none" d="M0 0h24v24H0z" fill="none"/><path d="M12 12m-9 0a9 9 0 1 0 18 0a9 9 0 1 0 -18 0" /><path d="M12 12m-2 0a2 2 0 1 0 4 0a2 2 0 1 0 -4 0" /><path d="M12 14l0 7" /><path d="M10 12l-6.75 -2" /><path d="M14 12l6.75 -2" /></symbol><symbol id="i-eye" viewBox="0 0 24 24"><path stroke="none" d="M0 0h24v24H0z" fill="none"/><path d="M10 12a2 2 0 1 0 4 0a2 2 0 0 0 -4 0" /><path d="M21 12c-2.4 4 -5.4 6 -9 6c-3.6 0 -6.6 -2 -9 -6c2.4 -4 5.4 -6 9 -6c3.6 0 6.6 2 9 6" /></symbol><symbol id="i-user-plus" viewBox="0 0 24 24"><path stroke="none" d="M0 0h24v24H0z" fill="none"/><path d="M8 7a4 4 0 1 0 8 0a4 4 0 0 0 -8 0" /><path d="M16 19h6" /><path d="M19 16v6" /><path d="M6 21v-2a4 4 0 0 1 4 -4h4" /></symbol><symbol id="i-road" viewBox="0 0 24 24"><path stroke="none" d="M0 0h24v24H0z" fill="none"/><path d="M4 19l4 -14" /><path d="M16 5l4 14" /><path d="M12 8v-2" /><path d="M12 13v-2" /><path d="M12 18v-2" /></symbol><symbol id="i-building" viewBox="0 0 24 24"><path stroke="none" d="M0 0h24v24H0z" fill="none"/><path d="M3 21l18 0" /><path d="M9 8l1 0" /><path d="M9 12l1 0" /><path d="M9 16l1 0" /><path d="M14 8l1 0" /><path d="M14 12l1 0" /><path d="M14 16l1 0" /><path d="M5 21v-16a2 2 0 0 1 2 -2h10a2 2 0 0 1 2 2v16" /></symbol></svg>
+<header class="topo"><div><img src="logo.png" alt="SEMED Viseu"><div class="t"><b>Controle de Veículo</b><small id="sub">SEMED Viseu</small></div><button class="sinc" id="sinc" data-a="sinc" hidden></button></div></header>
+<nav class="abas" id="abas" hidden></nav>
+<main id="tela"></main>
+<dialog id="dlg"></dialog>
+<div class="aviso" id="aviso" role="status" popover="manual"></div>
+<div id="papel"></div>
+<script src="config.js"></script>
+<script>
+'use strict';
+var CHAVE = 'veiculos_v1';
+var MESES = ['Janeiro','Fevereiro','Março','Abril','Maio','Junho','Julho','Agosto','Setembro','Outubro','Novembro','Dezembro'];
+var ST = { available:'Disponível', busy:'Ocupado', partial:'Parcialmente livre', cancelled:'Cancelado' };
+var PRI = { 1:'Alta', 2:'Média', 3:'Baixa' };
+var KM_MAX = 2000;
+var S = { token:'', usuario:null, dados:null, fila:[], problemas:[] };
+var aba = 'cal', mes = new Date().getMonth(), ano = new Date().getFullYear();
+var filtro = { st:'', vg:'', pri:'', mes:'' }, rel = { tipo:'both' };
+var enviando = false, deNovo = false, falha = '', instalador = null, visao = null;
+
+// ── utilidades ──
+function $(id) { return document.getElementById(id); }
+function esc(v) { return String(v === undefined || v === null ? '' : v).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;'); }
+function ic(n) { return '<svg class="i" aria-hidden="true"><use href="#i-' + n + '"/></svg>'; }
+function p2(n) { return String(n).padStart(2, '0'); }
+function dia(d) { return d.getFullYear() + '-' + p2(d.getMonth() + 1) + '-' + p2(d.getDate()); }
+function hoje() { return dia(new Date()); }
+function hora() { var d = new Date(); return p2(d.getHours()) + ':' + p2(d.getMinutes()); }
+function agora() { return hoje() + ' ' + hora() + ':' + p2(new Date().getSeconds()); }
+function br(d) { return d ? d.split('-').reverse().join('/') : ''; }
+function km(v) { return v ? Number(v).toLocaleString('pt-BR') : ''; }
+function num(v) { return Number(String(v || '').replace(/\D/g, '')) || 0; }
+function uid(p) { return p + Date.now().toString(36) + Math.random().toString(36).slice(2, 8); }
+function periodo(e) { return br(e.date) + (e.dateEnd && e.dateEnd !== e.date ? ' a ' + br(e.dateEnd) : ''); }
+function fimDe(e) { return e.dateEnd && e.dateEnd > e.date ? e.dateEnd : e.date; }
+function admin() { return S.usuario && S.usuario.papel === 'admin'; }
+function motorista() { return S.usuario && S.usuario.papel === 'motorista'; }
+function emViagem(e) { return e.motInicio && !e.motFim && e.tripStatus === 'pending'; }
+function atrasada(e) { return e.tripStatus === 'pending' && !emViagem(e) && e.status !== 'available' && fimDe(e) < hoje(); }
+
+var tAviso;
+function aviso(t, erro) {
+  var a = $('aviso'); a.textContent = t; a.className = 'aviso' + (erro ? ' e' : '');
+  if (a.showPopover) { try { a.hidePopover(); } catch (x) {} a.showPopover(); }
+  clearTimeout(tAviso); tAviso = setTimeout(function () { if (a.hidePopover) a.hidePopover(); }, erro ? 6000 : 3500);
+}
+function guardar() {
+  visao = null;
+  try { localStorage.setItem(CHAVE, JSON.stringify(S)); return true; }
+  catch (x) { aviso('A memória deste aparelho está cheia. Não feche o aplicativo antes de sincronizar.', true); return false; }
+}
+function carregar() { try { var g = JSON.parse(localStorage.getItem(CHAVE)); if (g) Object.assign(S, g); } catch (x) {} }
+
+// ── o que está na tela = dados da central + o que ainda não foi enviado ──
+function lista() {
+  if (visao) return visao;
+  var m = {}, l = (S.dados && S.dados.entries || []).map(function (e) {
+    var c = Object.assign({ tripStatus:'pending', prioridade:'2', status:'busy' }, e); return (m[c.id] = c);
+  });
+  S.fila.forEach(function (op) {
+    if (op.tipo === 'trajeto') return;
+    var e = m[op.id], d = op.dados || {};
+    if (!e) {
+      if (op.tipo !== 'salvar' && !op.viagem) return;
+      e = m[op.id] = Object.assign({ id:op.id, tripStatus:'pending', prioridade:'2', status:'busy', resp:S.usuario.nome }, op.viagem); l.push(e);
+    }
+    e.espera = true;
+    if (op.tipo === 'salvar') { Object.assign(e, d); if (e.tripStatus === 'cancelled') { e.tripStatus = 'pending'; e.cancelReason = ''; } }
+    if (op.tipo === 'confirmar') { Object.assign(e, { tripStatus:'done', kmStart:d.kmStart, kmEnd:d.kmEnd, kmTotal:d.kmEnd - d.kmStart, conferir:'' }); if (e.status === 'cancelled') e.status = 'busy'; if (d.timeStart) e.timeStart = d.timeStart; if (d.timeEnd) e.timeEnd = d.timeEnd; }
+    if (op.tipo === 'cancelar') Object.assign(e, { tripStatus:'cancelled', status:'cancelled', cancelReason:d.motivo, conferir:'' });
+    if (op.tipo === 'conferido') e.conferir = '';
+    if (op.tipo === 'excluir') e.excluida = true;
+    if (op.tipo === 'nova') e.origem = 'motorista';
+    if (op.tipo === 'iniciar') { e.motInicio = d.inicio; e.motKmStart = d.kmStart; if (e.tripStatus === 'pending') { e.kmStart = d.kmStart; e.timeStart = d.inicio.slice(11); } }
+    if (op.tipo === 'encerrar') { Object.assign(e, { motFim:d.fim, motKmStart:d.kmStart, motKmEnd:d.kmEnd, motObs:d.obs }); if (e.tripStatus === 'pending') Object.assign(e, { tripStatus:'done', kmStart:d.kmStart, kmEnd:d.kmEnd, kmTotal:d.kmEnd - d.kmStart, dateEnd:d.fim.slice(0, 10), timeEnd:d.fim.slice(11) }); }
+  });
+  return (visao = l.filter(function (e) { return !e.excluida; }));
+}
+function acha(id) { return lista().find(function (e) { return e.id === id; }); }
+function cfg() { return S.dados && S.dados.config || {}; }
+function ultimoKm() {
+  var v = num(cfg().kmAtual);
+  S.fila.forEach(function (o) { if ((o.tipo === 'encerrar' || o.tipo === 'confirmar') && o.dados.kmEnd > v && o.dados.kmEnd - o.dados.kmStart <= KM_MAX) v = o.dados.kmEnd; });
+  return v;
+}
+function choques(x) {
+  if (x.status === 'cancelled' || x.status === 'available' || x.tripStatus === 'cancelled') return [];
+  function ini(e) { return e.date + (e.timeStart || '00:00'); }
+  function fim(e) { var f = fimDe(e) + (e.timeEnd || '23:59'); return f > ini(e) ? f : fimDe(e) + '23:59'; }
+  return lista().filter(function (e) {
+    return e.id !== x.id && e.status !== 'cancelled' && e.status !== 'available' && e.tripStatus !== 'cancelled' && ini(e) < fim(x) && ini(x) < fim(e);
+  });
+}
+
+// ── fila e envio ──
+function lancar(tipo, id, dados, extra) {
+  var e = acha(id), op = Object.assign({ op:uid('o'), id:id, tipo:tipo, dados:dados || {}, em:agora(), base:e && e.rev || '' }, extra);
+  S.fila.push(op); guardar(); desenhar(); sincronizar();
+}
+function chamar(corpo) {
+  if (!URL_CENTRAL) return Promise.reject(new Error('Falta ligar o aplicativo à central. Avise o administrador.'));
+  var c = new AbortController(), t = setTimeout(function () { c.abort(); }, 45000);
+  return fetch(URL_CENTRAL, { method:'POST', body:JSON.stringify(corpo), headers:{ 'Content-Type':'text/plain;charset=utf-8' }, signal:c.signal })
+    .then(function (r) { return r.text(); })
+    .then(function (t) { try { return JSON.parse(t); } catch (x) { throw new Error('A central não respondeu como esperado. Confira a implantação do Apps Script.'); } }, function () { throw new Error(navigator.onLine ? 'Não foi possível falar com a central agora.' : 'Sem internet.'); })
+    .finally(function () { clearTimeout(t); });
+}
+function sincronizar(manual) {
+  if (!S.usuario) return Promise.resolve();
+  if (enviando) { deNovo = true; return Promise.resolve(); }
+  if (!navigator.onLine) { falha = 'Sem internet.'; barra(); if (manual) aviso('Sem internet. Os lançamentos ficam guardados e sobem depois.'); return Promise.resolve(); }
+  enviando = true; deNovo = false; barra();
+  var visita = S.usuario.papel === 'visitante', ops = S.fila.slice(0, 100);
+  return chamar(visita ? { acao:'consulta' } : { acao:'sync', token:S.token, ops:ops }).then(function (r) {
+    if (r.sessao) { S.reentrar = true; guardar(); desenhar(); throw new Error('Entre novamente para enviar.'); }
+    if (!r.ok) throw new Error(r.erro || 'Não foi possível sincronizar.');
+    (r.resultados || []).forEach(function (x) {
+      var i = S.fila.findIndex(function (o) { return o.op === x.op; }); if (i < 0) return;
+      var op = S.fila.splice(i, 1)[0];
+      if (x.ok && op.tipo === 'trajeto') return; else if (x.ok) S.fila.forEach(function (o) { if (o.id === op.id && x.rev) o.base = x.rev; });
+      else S.problemas.push({ op:op, erro:x.erro, conflito:x.conflito, atual:x.atual });
+    });
+    S.dados = r.dados; S.ultima = agora(); falha = '';
+    if (!S.fila.some(function (o) { return o.tipo === 'trajeto'; }) && !S.problemas.some(function (p) { return p.op.tipo === 'trajeto'; })) S.lugares = [];
+    guardar();
+    if ((r.resultados || []).some(function (x) { return !x.ok; })) aviso('Um lançamento não foi aceito. Veja o aviso na tela.', true);
+    else if (manual) aviso('Tudo atualizado.');
+    if (S.fila.length) deNovo = true;
+  }).catch(function (e) { falha = e.message; if (manual) aviso(e.message, true); }).then(function () {
+    enviando = false; desenhar(true); if (deNovo && !falha) sincronizar();
+  });
+}
+
+// ── telas ──
+function barra() {
+  var b = $('sinc'), n = S.fila.length; b.hidden = !S.usuario;
+  b.className = 'sinc' + (n ? ' pend' : '') + (enviando ? ' gira' : '');
+  b.innerHTML = enviando ? ic('refresh') + 'Atualizando' : n ? ic('cloud-upload') + n + ' aguardando<br>envio' : falha ? ic('cloud-off') + (navigator.onLine ? 'Sem contato' : 'Sem internet') : ic('cloud-check') + 'Tudo enviado';
+  b.title = S.ultima ? 'Última atualização: ' + br(S.ultima.slice(0, 10)) + ' ' + S.ultima.slice(11, 16) + '. Toque para atualizar.' : 'Toque para atualizar';
+}
+function desenhar(fundo) {
+  barra();
+  var c = cfg();
+  $('sub').textContent = S.usuario ? [String(c.veiculo || '').trim(), c.placa, c.kmAtual || ultimoKm() ? 'KM ' + km(ultimoKm()) : ''].filter(Boolean).join(' · ') : 'SEMED Viseu';
+  var f = document.activeElement;
+  if (fundo && $('tela').contains(f) && /INPUT|SELECT|TEXTAREA/.test(f.tagName)) return;
+  if (fundo && (aba === 'cfg' || aba === 'rel' || aba === 'rot') && admin()) { abas(); return; }
+  abas();
+  $('tela').innerHTML = !S.usuario ? tEntrar() : (S.reentrar ? tReentrar() : '') + problemas() + (motorista() ? tMotorista() : { cal:tCal, ag:tAgenda, conf:tConferir, rel:tRel, rot:tRotas, cfg:tCfg }[aba]());
+  if (S.usuario && aba === 'rel' && !motorista()) gerar();
+}
+function abas() {
+  var n = $('abas'); n.hidden = !S.usuario || motorista(); if (n.hidden) return;
+  var q = admin() ? lista().filter(function (e) { return e.conferir; }).length + S.problemas.length : 0;
+  var l = [['cal','calendar','Calendário'],['ag','list','Agenda']];
+  if (admin()) l.push(['conf','alert-triangle','A conferir'],['rel','file-text','Relatório'],['rot','road','Rotas']);
+  l.push(['cfg','settings', admin() ? 'Ajustes' : 'Entrar']);
+  n.innerHTML = '<div>' + l.map(function (x) { return '<button data-a="aba" data-v="' + x[0] + '" class="' + (aba === x[0] ? 'on' : '') + '"' + (aba === x[0] ? ' aria-current="page"' : '') + '>' + ic(x[1]) + x[2] + (x[0] === 'conf' && q ? '<em>' + q + '</em>' : '') + '</button>'; }).join('') + '</div>';
+}
+function instalar() {
+  if (matchMedia('(display-mode: standalone)').matches || navigator.standalone) return '';
+  if (instalador) return '<button class="bt g" data-a="instalar">' + ic('download') + 'Instalar neste aparelho</button>';
+  if (/iphone|ipad/i.test(navigator.userAgent)) return '<p class="av a">Para instalar no iPhone, abra no Safari, toque em Compartilhar e depois em “Adicionar à Tela de Início”.</p>';
+  return '';
+}
+function formEntrar(papel) {
+  return papel === 'admin'
+    ? '<form data-f="entrar" data-v="admin"><label class="c">Senha do administrativo<input type="password" name="senha" required autocomplete="current-password"></label><button class="bt p g">' + ic('lock') + 'Entrar</button></form>'
+    : '<form data-f="entrar" data-v="motorista"><label class="c">Seu nome<input name="nome" required autocomplete="username" autocapitalize="words"></label><label class="c">PIN de 6 números<input type="password" name="pin" inputmode="numeric" pattern="[0-9]{6}" maxlength="6" required autocomplete="current-password"></label><button class="bt p g">' + ic('steering-wheel') + 'Entrar</button></form>';
+}
+function tEntrar() {
+  return '<div class="entra"><h2>Quem vai usar?</h2><div class="cx"><button class="bt g" data-a="quem" data-v="motorista">' + ic('steering-wheel') + 'Sou motorista</button><div id="q-motorista" hidden style="margin-top:14px">' + formEntrar('motorista') + '</div></div>' +
+    '<div class="cx"><button class="bt g" data-a="quem" data-v="admin">' + ic('building') + 'Administrativo</button><div id="q-admin" hidden style="margin-top:14px">' + formEntrar('admin') + '</div></div>' +
+    '<div class="cx"><button class="bt g" data-a="visitar">' + ic('eye') + 'Só consultar a agenda</button></div>' + instalar() + '</div>';
+}
+function tReentrar() { return '<div class="cx entra"><p class="av">Seu acesso venceu ou foi trocado. Entre de novo para enviar. Nada do que você lançou foi perdido.</p>' + formEntrar(S.usuario.papel) + '</div>'; }
+var NOME_OP = { trajeto:'Trajeto', salvar:'Agendamento', confirmar:'Confirmação', cancelar:'Cancelamento', excluir:'Exclusão', conferido:'Conferência', nova:'Viagem', iniciar:'Início da viagem', encerrar:'Encerramento da viagem' };
+function problemas() {
+  return S.problemas.map(function (p, i) {
+    var e = p.atual || acha(p.op.id) || p.op.viagem || p.op.dados || {}, d = p.op.dados || {};
+    return '<div class="cx"><p class="av e"><b>' + NOME_OP[p.op.tipo] + ' não enviado.</b> ' + esc(p.erro) + '</p><p>' + esc(periodo(e)) + ' · ' + esc(e.dest || 'Sem destino') + '</p>' + (d.kmStart ? '<p>Seu lançamento: KM ' + km(d.kmStart) + (d.kmEnd ? ' a ' + km(d.kmEnd) : '') + '</p>' : '') + (p.atual && p.atual.kmEnd ? '<p>Na central: KM ' + km(p.atual.kmStart) + ' a ' + km(p.atual.kmEnd) + '</p>' : '') +
+      '<div class="lin fim">' + (p.conflito ? '<button class="bt p" data-a="forcar" data-v="' + i + '">Usar o meu</button><button class="bt" data-a="descartar" data-v="' + i + '">Manter o da central</button>' : '<button class="bt p" data-a="forcar" data-v="' + i + '">Tentar de novo</button><button class="bt r" data-a="descartar" data-v="' + i + '">Descartar</button>') + '</div></div>';
+  }).join('');
+}
+function etiquetas(e, semPri) {
+  var t = emViagem(e) ? ['viagem','car','Em viagem'] : e.tripStatus === 'done' ? ['done','check','Realizada'] : e.tripStatus === 'cancelled' ? ['cancelled','ban','Cancelada'] : atrasada(e) ? ['atraso','clock','Sem KM lançado'] : ['pending','clock','Pendente'];
+  if (S.usuario.papel === 'visitante' && t[0] === 'atraso') t = ['pending','clock','Pendente'];
+  return '<span class="tag t-' + t[0] + '">' + ic(t[1]) + t[2] + '</span>' + (semPri ? '' : '<span class="tag p-' + e.prioridade + '">Prioridade ' + PRI[e.prioridade] + '</span>') + (e.conferir ? '<span class="tag t-atraso">' + ic('alert-triangle') + 'A conferir</span>' : '') + (e.espera ? '<span class="tag">' + ic('cloud-upload') + 'Aguardando envio</span>' : '');
+}
+function cartao(e, semPri) {
+  return '<button class="vg ' + e.status + '" data-a="ver" data-v="' + esc(e.id) + '"><span class="d">' + periodo(e) + (e.timeStart || e.timeEnd ? ' · ' + (e.timeStart || '--') + ' às ' + (e.timeEnd || '--') : '') + '</span><b>' + esc(e.dest || 'Sem destino') + '</b><span class="d">' + esc([e.resp, e.setor].filter(Boolean).join(' · ')) + '</span>' + (e.tripStatus === 'done' && e.kmTotal ? '<div class="d">' + km(e.kmStart) + ' a ' + km(e.kmEnd) + ' · <strong>' + km(e.kmTotal) + ' km</strong></div>' : '') + '<div class="tg">' + etiquetas(e, semPri) + '</div></button>';
+}
+
+function porDia() {
+  var m = {};
+  lista().forEach(function (e) {
+    var d = new Date(e.date + 'T12:00'), f = fimDe(e);
+    for (var i = 0; i < 60 && dia(d) <= f; i++) { (m[dia(d)] = m[dia(d)] || []).push(e); d.setDate(d.getDate() + 1); }
+  });
+  Object.keys(m).forEach(function (k) { m[k].sort(function (a, b) { return a.prioridade - b.prioridade || (a.timeStart || '').localeCompare(b.timeStart || ''); }); });
+  return m;
+}
+function tCal() {
+  var m = porDia(), h = ['D','S','T','Q','Q','S','S'].map(function (d) { return '<span>' + d + '</span>'; }).join('');
+  for (var v = new Date(ano, mes, 1).getDay(); v > 0; v--) h += '<i></i>';
+  for (var d = 1, n = new Date(ano, mes + 1, 0).getDate(); d <= n; d++) {
+    var k = ano + '-' + p2(mes + 1) + '-' + p2(d), l = m[k] || [];
+    var st = ['busy','partial','available','cancelled'].find(function (s) { return l.some(function (e) { return e.status === s; }); }) || '';
+    var e = l.find(function (x) { return x.status === st; });
+    h += '<button class="dia ' + st + (k === hoje() ? ' hj' : '') + '" data-a="dia" data-v="' + k + '" aria-label="' + br(k) + ', ' + (l.length ? l.length + ' registro(s)' : 'livre') + '"><b>' + d + '</b>' + (e ? '<small><i class="pt ' + (emViagem(e) ? 'viagem' : e.tripStatus) + '"></i>' + (l.length > 1 ? l.length + ' viagens' : esc((e.dest || ST[st]).slice(0, 18))) + '</small>' : '') + '</button>';
+  }
+  return '<div class="mes"><button class="bt" data-a="mes" data-v="-1" aria-label="Mês anterior">' + ic('chevron-left') + '</button><h2>' + MESES[mes] + ' ' + ano + '</h2><button class="bt" data-a="mes" data-v="1" aria-label="Próximo mês">' + ic('chevron-right') + '</button></div><div class="cal">' + h + '</div>' +
+    '<div class="leg"><span><i class="pt"></i>Pendente</span><span><i class="pt viagem"></i>Em viagem</span><span><i class="pt done"></i>Realizada</span><span><i class="pt cancelled"></i>Cancelada</span></div>' +
+    (admin() ? '<button class="bt p g" data-a="nova">' + ic('plus') + 'Agendar viagem</button>' : '');
+}
+function opcoes(l, v) { return l.map(function (o) { return '<option value="' + esc(o[0]) + '"' + (o[0] === v ? ' selected' : '') + '>' + esc(o[1]) + '</option>'; }).join(''); }
+function tAgenda() {
+  var ms = {}; lista().forEach(function (e) { ms[e.date.slice(0, 7)] = 1; });
+  var l = lista().filter(function (e) {
+    return (!filtro.st || e.status === filtro.st) && (!filtro.pri || e.prioridade === filtro.pri) && (!filtro.mes || e.date.indexOf(filtro.mes) === 0) &&
+      (!filtro.vg || (filtro.vg === 'atraso' ? atrasada(e) : e.tripStatus === filtro.vg));
+  }).sort(function (a, b) { return b.date.localeCompare(a.date) || a.prioridade - b.prioridade; });
+  var vg = [['','Todas as viagens'],['pending','Pendentes'],['done','Realizadas'],['cancelled','Canceladas']]; if (admin()) vg.splice(2, 0, ['atraso','Passadas sem KM']);
+  return '<div class="fil"><select data-m="mes" aria-label="Mês">' + opcoes([['','Todos os meses']].concat(Object.keys(ms).sort().reverse().map(function (m) { return [m, MESES[+m.slice(5) - 1] + ' ' + m.slice(0, 4)]; })), filtro.mes) + '</select><select data-m="vg" aria-label="Viagens">' + opcoes(vg, filtro.vg) + '</select><select data-m="st" aria-label="Situação">' + opcoes([['','Todas as situações']].concat(Object.entries(ST)), filtro.st) + '</select><select data-m="pri" aria-label="Prioridade">' + opcoes([['','Todas as prioridades'],['1','Alta'],['2','Média'],['3','Baixa']], filtro.pri) + '</select></div>' +
+    (admin() ? '<button class="bt p" data-a="nova" style="margin-bottom:12px">' + ic('plus') + 'Agendar viagem</button>' : '') + '<h3 style="margin-top:0">' + l.length + (l.length === 1 ? ' registro' : ' registros') + '</h3>' + (l.map(function (e) { return cartao(e); }).join('') || '<p class="vazio">Nenhum registro com esses filtros.</p>');
+}
+
+var MOTIVO = { nova:'O motorista registrou esta viagem, que não estava na agenda.', km:'O KM precisa ser conferido.', cancelada:'A viagem estava cancelada, mas o motorista lançou que foi feita.', excluida:'O agendamento tinha sido excluído, mas o motorista lançou que foi feita.', motorista:'O lançamento foi feito por um motorista diferente do agendado.' };
+function tConferir() {
+  var l = lista().filter(function (e) { return e.conferir; }), at = lista().filter(atrasada).length;
+  return '<h2>Lançamentos a conferir</h2>' + (l.map(function (e) {
+    var c = e.conferir.split(','), id = '" data-v="' + esc(e.id) + '">', dif = e.motKmEnd && (num(e.kmStart) !== num(e.motKmStart) || num(e.kmEnd) !== num(e.motKmEnd)), b = '';
+    if (dif) b = '<button class="bt p" data-a="usarMot' + id + 'Usar o KM do motorista</button><button class="bt" data-a="ok' + id + (e.tripStatus === 'cancelled' ? 'Manter cancelada' : 'Manter o KM atual') + '</button>';
+    else b = '<button class="bt p" data-a="' + (e.tripStatus === 'done' ? 'usarMot' : 'ok') + id + 'Está certo</button>' + (e.tripStatus === 'done' ? '<button class="bt" data-a="km' + id + 'Corrigir KM</button>' : '');
+    if (c.indexOf('nova') >= 0 || c.indexOf('excluida') >= 0) b += '<button class="bt" data-a="editar' + id + 'Editar</button><button class="bt r" data-a="excluir' + id + 'Excluir</button>';
+    return '<div class="cx"><p class="av">' + c.map(function (x) { return MOTIVO[x] || ''; }).join('<br>') + '</p><p class="lin">' + periodo(e) + '</p><b>' + esc(e.dest || 'Sem destino') + '</b><p>' + esc(e.motNome || e.resp) + (e.obs ? ' · ' + esc(e.obs) : '') + '</p>' +
+      (e.kmEnd ? '<p>KM registrado: ' + km(e.kmStart) + ' a ' + km(e.kmEnd) + ' (' + km(e.kmEnd - e.kmStart) + ' km)</p>' : '') + (dif ? '<p>KM do motorista: ' + km(e.motKmStart) + ' a ' + km(e.motKmEnd) + ' (' + km(e.motKmEnd - e.motKmStart) + ' km)</p>' : '') + (e.motObs ? '<p>Observação: ' + esc(e.motObs) + '</p>' : '') + '<div class="lin fim">' + b + '</div></div>';
+  }).join('') || '<p class="cx vazio">Nada para conferir.</p>') + (at ? '<div class="cx"><b>' + at + (at === 1 ? ' viagem passada está' : ' viagens passadas estão') + ' sem KM lançado</b><p>Confirme com o KM, ou cancele as que não aconteceram.</p><div class="lin fim"><button class="bt" data-a="atrasadas">Ver na agenda</button></div></div>' : '');
+}
+
+function tMotorista() {
+  var l = lista().sort(function (a, b) { return a.date.localeCompare(b.date) || (a.timeStart || '').localeCompare(b.timeStart || ''); }), h = hoje(), a = l.filter(emViagem), v = l.filter(function (e) { return e.tripStatus === 'pending' && !emViagem(e) && e.status !== 'available'; });
+  function bloco(t, x, f) { return x.length ? '<h3>' + t + '</h3>' + x.map(f || function (e) { return cartao(e, true); }).join('') : ''; }
+  function acao(e) { return '<div class="cx"><p>' + periodo(e) + (e.timeStart ? ' · saída ' + e.timeStart : '') + '</p><b style="font-size:18px">' + esc(e.dest || 'Sem destino') + '</b><p>' + esc([e.obs, e.setor].filter(Boolean).join(' · ')) + '</p><div class="lin fim"><button class="bt p g" data-a="iniciar" data-v="' + esc(e.id) + '">' + ic('player-play') + 'Iniciar viagem</button></div></div>'; }
+  return '<h2>Olá, ' + esc(S.usuario.nome.split(' ')[0]) + '</h2>' +
+    a.map(function (e) { return '<div class="cx anda"><span class="tag t-viagem">' + ic('car') + 'Em viagem</span><p style="margin-top:8px"><b style="font-size:19px">' + esc(e.dest || 'Sem destino') + '</b></p><p>Saída ' + br(e.motInicio.slice(0, 10)) + ' às ' + e.motInicio.slice(11) + ' · KM ' + km(e.motKmStart) + '</p><div class="lin fim"><button class="bt p g" data-a="encerrar" data-v="' + esc(e.id) + '">' + ic('flag-check') + 'Encerrar viagem</button></div>' + gCartao(e) + '</div>'; }).join('') +
+    bloco('Hoje', v.filter(function (e) { return e.date <= h && fimDe(e) >= h; }), acao) + (!a.length && !v.some(function (e) { return e.date <= h && fimDe(e) >= h; }) ? '<p class="cx vazio">Nenhuma viagem agendada para hoje.</p>' : '') +
+    '<button class="bt g" data-a="avulsa">' + ic('plus') + 'Registrar viagem não agendada</button>' +
+    bloco('Próximas', v.filter(function (e) { return e.date > h; })) + bloco('Faltou lançar o KM', v.filter(atrasada).reverse()) + bloco('Já lançadas', l.filter(function (e) { return e.motFim || e.tripStatus === 'done'; }).reverse().slice(0, 10)) +
+    '<div class="lin fim">' + instalar() + '<button class="bt" data-a="sair">' + ic('logout') + 'Sair</button></div>';
+}
+
+function tCfg() {
+  if (!admin()) return '<div class="entra"><h2>Entrar</h2><div class="cx">' + formEntrar('admin') + '</div><button class="bt g" data-a="sair">Voltar à tela inicial</button><br><br>' + instalar() + '</div>';
+  var c = cfg(), i = function (n, r, t, d) { return '<label class="c">' + r + '<input name="' + n + '" type="' + (t || 'text') + '" value="' + esc(c[n]) + '">' + (d ? '<small>' + d + '</small>' : '') + '</label>'; };
+  return '<h2>Motoristas</h2><div class="cx">' + ((S.dados.motoristas || []).map(function (m) { return '<div class="lin" style="justify-content:space-between;margin-bottom:8px"><span><b>' + esc(m.nome) + '</b>' + (m.ativo ? '' : ' <span class="tag">Desativado</span>') + '</span><button class="bt" data-a="mot" data-v="' + m.id + '">' + ic('edit') + 'Alterar</button></div>'; }).join('') || '<p style="margin-bottom:10px">Cadastre o motorista para ele lançar o KM pelo celular.</p>') + '<button class="bt p" data-a="mot">' + ic('user-plus') + 'Cadastrar motorista</button></div>' +
+    '<h2>Dados do veículo</h2><form class="cx" data-f="config"><div class="dois">' + i('veiculo', 'Veículo') + i('placa', 'Placa') + i('cor', 'Cor') + i('trocaOleo', 'Troca de óleo', 'date') + '</div>' + i('kmAtual', 'KM atual', 'number', 'Atualizado sozinho a cada viagem encerrada.') + '<h3>Assinatura do relatório</h3>' + i('assinaturaNome', 'Nome') + i('assinaturaCargo', 'Cargo') + '<button class="bt p">' + ic('check') + 'Salvar</button></form>' +
+    '<div class="lin">' + instalar() + '<button class="bt" data-a="sair">' + ic('logout') + 'Sair</button></div>';
+}
+
+// ── relatório ──
+function tRel() {
+  if (!rel.ini) trimestre();
+  return '<h2>Relatório oficial de uso</h2><div class="cx"><div class="dois"><label class="c">Data inicial<input type="date" data-r="ini" value="' + rel.ini + '"></label><label class="c">Data final<input type="date" data-r="fim" value="' + rel.fim + '"></label></div><label class="c">Incluir<select data-r="tipo">' + opcoes(TIPOS, rel.tipo) + '</select></label><div class="lin"><button class="bt p" data-a="imprimir">' + ic('printer') + 'Imprimir ou salvar PDF</button><button class="bt" data-a="trimestre">Trimestre atual</button></div></div><div class="rel" id="rel"></div>';
+}
+var TIPOS = [['both','Realizadas e pendentes'],['done','Somente realizadas'],['pending','Somente pendentes'],['all','Todas (incl. canceladas)']];
+function trimestre() { var d = new Date(), t = Math.floor(d.getMonth() / 3) * 3; rel.ini = dia(new Date(d.getFullYear(), t, 1)); rel.fim = dia(new Date(d.getFullYear(), t + 3, 0)); }
+function gerar() {
+  var c = cfg(), d = new Date();
+  var l = lista().filter(function (e) { return e.date >= rel.ini && e.date <= rel.fim && (rel.tipo === 'all' || (rel.tipo === 'both' ? e.tripStatus !== 'cancelled' : e.tripStatus === rel.tipo)); }).sort(function (a, b) { return a.date.localeCompare(b.date) || (a.timeStart || '').localeCompare(b.timeStart || ''); });
+  $('rel').innerHTML = !rel.ini || !rel.fim || rel.ini > rel.fim ? '<p class="vazio">Confira as datas do período.</p>' : '<div class="folha"><div class="cab"><img src="logo.png" alt=""><div><b>PREFEITURA MUNICIPAL DE VISEU<br>SECRETARIA MUNICIPAL DE EDUCAÇÃO - SEMED<br>CONTROLE DE UTILIZAÇÃO DE VEÍCULOS</b><br>PERÍODO: <strong>' + br(rel.ini) + ' a ' + br(rel.fim) + '</strong><br>Filtro: ' + TIPOS.find(function (t) { return t[0] === rel.tipo; })[1] + '</div></div><div class="fx2"></div>' +
+    '<table><tr><td><b>VEÍCULO:</b> ' + esc(c.veiculo) + '</td><td><b>PLACA:</b> ' + esc(c.placa) + '</td><td><b>COR:</b> ' + esc(c.cor) + '</td><td><b>DATA TROCA DE ÓLEO:</b> ' + br(c.trocaOleo) + '</td></tr></table>' +
+    '<table class="q"><colgroup>' + [8,7,8,5,6,17,10,16,12,11].map(function (w) { return '<col style="width:' + w + '%">'; }).join('') + '</colgroup><thead><tr>' + ['DATA','KM SAÍDA','KM CHEGADA','HR SAÍDA','HR CHEGADA','ORIGEM/DESTINO','MOTORISTA','FINALIDADE','USUÁRIO/SETOR','QUILOMETRAGEM'].map(function (t) { return '<th>' + t + '</th>'; }).join('') + '</tr></thead><tbody>' +
+    l.map(function (e) { var f = e.tripStatus === 'done', x = e.tripStatus === 'cancelled'; return '<tr><td class="m">' + br(e.date) + (fimDe(e) !== e.date ? '<br>até ' + br(e.dateEnd) : '') + '</td><td class="m">' + (f && e.kmStart ? km(e.kmStart) + ' KM' : '') + '</td><td class="m">' + (f && e.kmEnd ? km(e.kmEnd) + ' KM' : '') + '</td><td class="m">' + esc(e.timeStart) + '</td><td class="m">' + esc(e.timeEnd) + '</td><td>' + esc(e.dest) + '</td><td>' + esc(e.resp) + '</td><td>' + esc(e.obs) + (x && e.cancelReason ? '<br><i>' + esc(e.cancelReason) + '</i>' : '') + '</td><td>' + esc(e.setor) + '</td><td class="m"><b>' + (f ? (e.kmTotal ? 'Percurso de ' + km(e.kmTotal) + ' KM' : '') : x ? 'Cancelada' : 'Pendente') + '</b></td></tr>'; }).join('') + '</tbody></table>' +
+    '<p>Realizadas: <b>' + l.filter(function (e) { return e.tripStatus === 'done'; }).length + '</b> &nbsp; Pendentes: <b>' + l.filter(function (e) { return e.tripStatus === 'pending'; }).length + '</b> &nbsp; Canceladas: <b>' + l.filter(function (e) { return e.tripStatus === 'cancelled'; }).length + '</b> &nbsp; KM total: <b>' + (km(l.reduce(function (s, e) { return s + (e.tripStatus === 'done' ? num(e.kmTotal) : 0); }, 0)) || 0) + '</b></p>' +
+    '<div class="ass">VISEU – PA, ' + d.getDate() + ' de ' + MESES[d.getMonth()].toLowerCase() + ' de ' + d.getFullYear() + '<div><b>' + esc(c.assinaturaNome) + '</b><br>' + esc(c.assinaturaCargo) + '</div></div></div>';
+}
+
+// ── janelas ──
+function janela(titulo, corpo) { var d = $('dlg'); d.innerHTML = '<div class="dt"><h2>' + titulo + '</h2><button class="fx" data-a="fechar" aria-label="Fechar">' + ic('x') + '</button></div>' + corpo; if (!d.open) d.showModal(); d.scrollTop = 0; }
+function fechar() { if ($('dlg').open) $('dlg').close(); }
+function perguntar(t, x, bt, fn) { janela(t, '<p>' + x + '</p><div class="lin fim"><button class="bt" data-a="fechar">Voltar</button><button class="bt r" id="sim">' + bt + '</button></div>'); $('sim').onclick = function () { fechar(); fn(); }; }
+function ver(e) {
+  var q = admin() ? choques(e) : [], i = '" data-v="' + esc(e.id) + '">', b = '';
+  var d = [['Período', periodo(e)], ['Horário', e.timeStart || e.timeEnd ? (e.timeStart || '--') + ' às ' + (e.timeEnd || '--') : ''], ['Motorista', e.resp], ['Setor', e.setor], ['Finalidade', e.obs], ['Cancelamento', e.cancelReason], ['KM', e.tripStatus === 'done' && e.kmEnd ? km(e.kmStart) + ' a ' + km(e.kmEnd) + ' (' + km(e.kmTotal) + ' km)' : ''], ['Obs. do motorista', e.motObs]];
+  if (admin()) {
+    if (e.tripStatus === 'pending' && e.date <= hoje()) b += '<button class="bt p" data-a="km' + i + ic('check') + 'Confirmar com KM</button>';
+    if (e.tripStatus === 'done') b += '<button class="bt" data-a="km' + i + 'Corrigir KM</button>';
+    b += '<button class="bt" data-a="editar' + i + ic('edit') + (e.tripStatus === 'cancelled' ? 'Reabrir' : 'Editar') + '</button>';
+    if (e.tripStatus === 'pending') b += '<button class="bt r" data-a="cancelar' + i + ic('ban') + 'Cancelar viagem</button>';
+    b += '<button class="bt r" data-a="excluir' + i + ic('trash') + 'Excluir</button>';
+  } else if (motorista() && e.tripStatus === 'pending') {
+    if (emViagem(e) || e.date <= hoje()) b = emViagem(e) || atrasada(e) ? '<button class="bt p g" data-a="encerrar' + i + ic('flag-check') + (atrasada(e) ? 'Lançar KM' : 'Encerrar viagem') + '</button>' : '<button class="bt p g" data-a="iniciar' + i + ic('player-play') + 'Iniciar viagem</button>';
+  }
+  if (S.usuario.papel !== 'visitante' && e.date <= hoje() && e.tripStatus !== 'cancelled' && !(GPS && GPS.id === e.id)) b += '<button class="bt" data-a="gpx' + i + ic('map-pin') + 'Importar trajeto (GPX)</button>';
+  janela(esc(e.dest || 'Sem destino'), '<div class="lin" style="margin-bottom:12px">' + etiquetas(e, motorista()) + '</div>' + (q.length ? '<p class="av">Mesmo horário de: ' + q.map(function (x) { return esc(x.dest || 'sem destino') + ' (' + periodo(x) + ')'; }).join('; ') + '</p>' : '') + '<dl>' + d.filter(function (x) { return x[1]; }).map(function (x) { return '<dt>' + x[0] + '</dt><dd>' + esc(x[1]) + '</dd>'; }).join('') + '</dl><div class="lin">' + b + '</div>');
+}
+function verDia(k) {
+  var l = porDia()[k] || [];
+  if (!l.length) { if (admin()) formViagem(null, k); return; }
+  if (l.length === 1 && !admin()) return ver(l[0]);
+  janela(br(k), l.map(function (e) { return cartao(e); }).join('') + (admin() ? '<button class="bt p g" data-a="nova" data-v="' + k + '">' + ic('plus') + 'Nova viagem neste dia</button>' : ''));
+}
+function escolha(nome, t, l, v) { return '<fieldset class="esc"><legend>' + t + '</legend>' + l.map(function (o) { return '<label><input type="radio" name="' + nome + '" value="' + o[0] + '"' + (o[0] === v ? ' checked' : '') + '><span>' + o[1] + '</span></label>'; }).join('') + '</fieldset>'; }
+function formViagem(e, k) {
+  e = e || { date:k || '', status:'busy', prioridade:'2', timeStart:'06:00', timeEnd:'18:00' };
+  var i = function (n, r, t, x) { return '<label class="c">' + r + '<input name="' + n + '" type="' + (t || 'text') + '" value="' + esc(e[n]) + '" ' + (x || '') + '></label>'; };
+  var nomes = {}; (S.dados.motoristas || []).forEach(function (m) { if (m.ativo) nomes[m.nome] = 1; });
+  janela(e.id ? (e.tripStatus === 'cancelled' ? 'Reabrir viagem' : 'Editar viagem') : 'Agendar viagem', '<form data-f="viagem" data-v="' + esc(e.id || '') + '"><div class="dois">' + i('date', 'Data de saída', 'date', 'required') + i('dateEnd', 'Data de retorno', 'date') + i('timeStart', 'Hora de saída', 'time') + i('timeEnd', 'Hora de retorno', 'time') + '</div><p class="av" id="choque" hidden></p>' + i('dest', 'Origem / Destino', 'text', 'required') + i('resp', 'Motorista', 'text', 'required list="mots"') + '<datalist id="mots">' + Object.keys(nomes).map(function (n) { return '<option value="' + esc(n) + '">'; }).join('') + '</datalist>' + i('setor', 'Setor ou solicitante') + '<label class="c">Finalidade<textarea name="obs">' + esc(e.obs) + '</textarea></label>' +
+    escolha('prioridade', 'Prioridade', [['1','Alta'],['2','Média'],['3','Baixa']], e.prioridade) + escolha('status', 'Veículo nesse período', [['busy','Ocupado'],['partial','Parcial'],['available','Disponível']], e.status === 'cancelled' ? 'busy' : e.status) + '<div class="lin fim"><button type="button" class="bt" data-a="fechar">Voltar</button><button class="bt p">Salvar</button></div></form>');
+  verChoque();
+}
+function lerForm(f) { var o = {}; new FormData(f).forEach(function (v, k) { o[k] = String(v).trim(); }); return o; }
+function verChoque() {
+  var f = $('dlg').querySelector('[data-f=viagem]'); if (!f) return;
+  var o = lerForm(f); o.id = f.dataset.v; var q = o.date ? choques(o) : [];
+  $('choque').hidden = !q.length;
+  $('choque').textContent = q.length ? 'O veículo já tem viagem nesse horário: ' + q.map(function (x) { return (x.dest || 'sem destino') + ', ' + periodo(x) + ' ' + (x.timeStart || ''); }).join('; ') + '. Você pode salvar assim mesmo.' : '';
+}
+function campoKm(n, r, v, d) { return '<label class="c km">' + r + '<input name="' + n + '" inputmode="numeric" autocomplete="off" required value="' + (v ? km(v) : '') + '">' + (d ? '<small>' + d + '</small>' : '') + '</label>'; }
+function formKm(e) {
+  var u = ultimoKm();
+  janela(e.tripStatus === 'done' ? 'Corrigir KM' : 'Confirmar viagem', '<form data-f="km" data-v="' + esc(e.id) + '"><p style="margin-bottom:10px">' + periodo(e) + ' · ' + esc(e.dest) + '</p><div class="dois">' + campoKm('kmStart', 'KM de saída', e.kmStart, u ? 'Último: ' + km(u) : '') + campoKm('kmEnd', 'KM de chegada', e.kmEnd) + '</div><p class="av v" id="perc" hidden></p><div class="dois"><label class="c">Hora de saída<input type="time" name="timeStart" value="' + esc(e.timeStart) + '"></label><label class="c">Hora de chegada<input type="time" name="timeEnd" value="' + esc(e.timeEnd) + '"></label></div><div class="lin fim"><button type="button" class="bt" data-a="fechar">Voltar</button><button class="bt p">Salvar</button></div></form>');
+  percurso();
+}
+function formInicio(e) {
+  var a = lista().find(emViagem); if (a) return aviso('Encerre primeiro a viagem em andamento.', true);
+  var u = ultimoKm();
+  janela(e ? 'Iniciar viagem' : 'Viagem não agendada', '<form data-f="inicio" data-v="' + esc(e ? e.id : '') + '">' + (e ? '<p style="margin-bottom:10px"><b>' + esc(e.dest || 'Sem destino') + '</b></p>' : '<label class="c">Para onde vai?<input name="dest" required></label><label class="c">Motivo<input name="obs"></label><label class="c">Quem pediu (setor ou pessoa)<input name="setor"></label>') + campoKm('kmStart', 'KM de saída', '', u ? 'Último KM registrado: ' + km(u) : '') + '<p class="av v" id="perc" hidden></p><div class="dois"><label class="c">Dia<input type="date" name="dia" required value="' + hoje() + '" max="' + hoje() + '"></label><label class="c">Hora<input type="time" name="hora" required value="' + hora() + '"></label></div>' + (GPS ? '' : '<label class="mk"><input type="checkbox" name="gps" checked><span><b>Gravar o trajeto pelo GPS</b><br>Funciona sem internet. Precisa ficar com esta tela aberta.</span></label><label class="c">De onde está saindo?<input name="de" list="lugs" value="' + esc(S.sede || 'Viseu (sede)') + '"></label>' + listaLugares()) + '<button class="bt p g">' + ic('player-play') + 'Iniciar</button></form>');
+}
+function formFim(e) {
+  var at = !e.motInicio, u = ultimoKm();
+  janela(at ? 'Lançar KM' : 'Encerrar viagem', '<form data-f="fim" data-v="' + esc(e.id) + '"><p style="margin-bottom:10px"><b>' + esc(e.dest || 'Sem destino') + '</b><br>' + periodo(e) + '</p>' + campoKm('kmStart', 'KM de saída', e.motKmStart, at && u ? 'Último KM registrado: ' + km(u) : '') + campoKm('kmEnd', 'KM de chegada') + '<p class="av v" id="perc" hidden></p><div class="dois"><label class="c">Dia da chegada<input type="date" name="dia" required value="' + (at ? fimDe(e) : hoje()) + '" min="' + e.date + '" max="' + hoje() + '"></label><label class="c">Hora<input type="time" name="hora" required value="' + (at ? esc(e.timeEnd) : hora()) + '"></label></div><div id="gfimc"></div><label class="c">Observação (se precisar)<textarea name="obs"></textarea></label><button class="bt p g">' + ic('flag-check') + (at ? 'Salvar' : 'Encerrar viagem') + '</button></form>');
+  percurso(); gCamposFim(e).then(function (h) { if ($('gfimc')) $('gfimc').innerHTML = h; });
+}
+function percurso() {
+  var p = $('perc'), f = p && p.closest('form'); if (!f) return '';
+  var a = num(f.kmStart.value), b = f.kmEnd ? num(f.kmEnd.value) : 0, u = ultimoKm(), t = '', ruim = '';
+  if (f.kmEnd && a && b && b <= a) ruim = 'O KM de chegada precisa ser maior que o de saída.';
+  else if (f.kmEnd && b - a > KM_MAX) ruim = 'Percurso de ' + km(b - a) + ' km. Confira os números.';
+  else if (f.dataset.f === 'inicio' && a && u && a < u) ruim = 'Menor que o último KM registrado (' + km(u) + '). Confira o painel.';
+  else if (f.dataset.f === 'inicio' && a > u + 50000 && u) ruim = 'Muito acima do último KM registrado (' + km(u) + '). Confira o painel.';
+  else if (f.kmEnd && a && b) t = 'Percurso: ' + km(b - a) + ' km';
+  p.hidden = !(t || ruim); p.className = 'av' + (ruim ? ' e' : ' v'); p.textContent = ruim || t;
+  return ruim;
+}
+function kmValido(f) {
+  var r = percurso(), a = num(f.kmStart.value), b = f.kmEnd && num(f.kmEnd.value);
+  if (!a || (f.kmEnd && b <= a)) { aviso(!a ? 'Informe o KM de saída.' : 'O KM de chegada precisa ser maior que o de saída.', true); return false; }
+  var k = a + '-' + b; if (r && f.dataset.ok !== k) { f.dataset.ok = k; aviso('Confira o KM. Se estiver certo, toque de novo para salvar.', true); return false; }
+  return true;
+}
+function formMot(m) {
+  janela(m ? 'Alterar motorista' : 'Cadastrar motorista', '<form data-f="mot" data-v="' + (m ? m.id : '') + '"><label class="c">Nome<input name="nome" required value="' + esc(m && m.nome) + '"><small>Use o mesmo nome dos agendamentos. “Renato” e “Renato Sousa” são reconhecidos como a mesma pessoa.</small></label><label class="c">' + (m ? 'Novo PIN (deixe vazio para manter)' : 'PIN de 6 números') + '<input name="pin" inputmode="numeric" pattern="[0-9]{6}" maxlength="6" autocomplete="off" ' + (m ? '' : 'required') + '><small>Combine com o motorista. Ele digita só na primeira vez em cada aparelho.</small></label>' + (m ? '<label class="c">Acesso<select name="ativo">' + opcoes([['sim','Ativo'],['nao','Desativado']], m.ativo ? 'sim' : 'nao') + '</select></label>' : '') + '<div class="lin fim"><button type="button" class="bt" data-a="fechar">Voltar</button><button class="bt p">Salvar</button></div></form>');
+}
+
+// ── ações ──
+var A = {
+  aba: function (v) { aba = v; desenhar(); scrollTo(0, 0); }, sinc: function () { sincronizar(true); },
+  mes: function (v) { var d = new Date(ano, mes + Number(v), 1); mes = d.getMonth(); ano = d.getFullYear(); desenhar(); },
+  dia: verDia, ver: function (v) { var e = acha(v); if (e) ver(e); }, fechar: fechar,
+  nova: function (v) { formViagem(null, v || hoje()); }, editar: function (v) { formViagem(acha(v)); }, km: function (v) { formKm(acha(v)); },
+  cancelar: function (v) { janela('Cancelar viagem', '<form data-f="cancelar" data-v="' + esc(v) + '"><label class="c">Motivo do cancelamento<textarea name="motivo" required></textarea></label><div class="lin fim"><button type="button" class="bt" data-a="fechar">Voltar</button><button class="bt r">Cancelar viagem</button></div></form>'); },
+  excluir: function (v) { var e = acha(v); perguntar('Excluir registro?', esc(periodo(e) + ' · ' + (e.dest || 'Sem destino')) + '<br>O registro sai da planilha e não pode ser recuperado. Se a viagem só não aconteceu, prefira cancelar.', 'Excluir', function () { lancar('excluir', v); aviso('Registro excluído.'); }); },
+  usarMot: function (v) { var e = acha(v); lancar('confirmar', v, { kmStart:num(e.motKmStart || e.kmStart), kmEnd:num(e.motKmEnd || e.kmEnd) }); aviso('Conferido.'); },
+  ok: function (v) { lancar('conferido', v); aviso('Conferido.'); },
+  atrasadas: function () { filtro = { st:'', pri:'', mes:'', vg:'atraso' }; A.aba('ag'); },
+  iniciar: function (v) { formInicio(acha(v)); }, encerrar: function (v) { formFim(acha(v)); }, avulsa: function () { formInicio(null); },
+  mot: function (v) { formMot(v && S.dados.motoristas.find(function (m) { return m.id === v; })); },
+  trimestre: function () { trimestre(); desenhar(); },
+  imprimir: function () { $('papel').innerHTML = $('rel').innerHTML; window.print(); },
+  quem: function (v) { ['motorista','admin'].forEach(function (x) { $('q-' + x).hidden = x !== v; }); $('q-' + v).querySelector('input').focus(); },
+  visitar: function () { if (!S.dados) S.dados = { entries:[], config:{} }; S.usuario = { papel:'visitante' }; aba = 'cal'; guardar(); desenhar(); sincronizar(); },
+  instalar: function () { instalador.prompt(); instalador = null; },
+  forcar: function (v) { var p = S.problemas.splice(+v, 1)[0]; if (p.conflito) p.op.forcar = true; p.op.op = uid('o'); S.fila.push(p.op); guardar(); desenhar(); sincronizar(); },
+  descartar: function (v) { var p = S.problemas[+v]; perguntar('Descartar este lançamento?', p.conflito ? 'Fica valendo o que está na central.' : 'Ele será apagado deste aparelho.', 'Descartar', function () { S.problemas.splice(S.problemas.indexOf(p), 1); guardar(); desenhar(); }); },
+  sair: function () {
+    if (GPS) return aviso('Encerre a viagem antes de sair: há um trajeto sendo gravado.', true);
+    if (S.fila.length || S.problemas.length) { aviso('Há lançamentos que ainda não foram enviados. Conecte à internet e envie antes de sair.', true); sincronizar(); return; }
+    var fim = function () { S = { token:'', usuario:null, dados:null, fila:[], problemas:[] }; aba = 'cal'; falha = ''; guardar(); desenhar(); };
+    if (S.usuario.papel === 'visitante') fim(); else perguntar('Sair?', 'Para entrar de novo será preciso internet.', 'Sair', fim);
+  },
+  atualizar: function () { navigator.serviceWorker.getRegistration().then(function (r) { if (r && r.waiting) r.waiting.postMessage('atualizar'); }); }
+};
+function espera(f, sim) { var b = f.querySelector('button:not([type=button])'); if (b) b.disabled = sim; }
+var F = {
+  entrar: function (f, o) {
+    var papel = f.dataset.v; espera(f, true);
+    chamar(Object.assign({ acao:'entrar', papel:papel }, o)).then(function (r) {
+      if (!r.ok) throw new Error(r.erro);
+      if ((S.fila.length || S.problemas.length) && S.usuario && S.usuario.id !== r.usuario.id) throw new Error('Há lançamentos de ' + S.usuario.nome + ' neste aparelho. Entre com esse nome para enviar primeiro.');
+      S.token = r.token; S.usuario = r.usuario; S.dados = r.dados; S.reentrar = false; S.ultima = agora(); falha = ''; aba = 'cal'; guardar();
+      if (navigator.storage && navigator.storage.persist) navigator.storage.persist();
+      document.activeElement.blur(); desenhar(); if (S.fila.length) sincronizar();
+    }).catch(function (e) { espera(f, false); aviso(e.message, true); });
+  },
+  viagem: function (f, o) {
+    if (o.dateEnd && o.dateEnd < o.date) return aviso('A data de retorno não pode ser anterior à saída.', true);
+    var id = f.dataset.v; fechar(); lancar('salvar', id || String(Date.now()), o); aviso(navigator.onLine ? 'Viagem salva.' : 'Salva neste aparelho. Sobe quando houver internet.');
+  },
+  km: function (f, o) { if (!kmValido(f)) return; fechar(); lancar('confirmar', f.dataset.v, { kmStart:num(o.kmStart), kmEnd:num(o.kmEnd), timeStart:o.timeStart, timeEnd:o.timeEnd }); aviso('KM salvo.'); },
+  cancelar: function (f, o) { fechar(); lancar('cancelar', f.dataset.v, o); aviso('Viagem cancelada.'); },
+  inicio: function (f, o) {
+    if (!kmValido(f)) return;
+    var id = f.dataset.v, e = id && acha(id), v = e ? foto(e) : { date:o.dia, dateEnd:o.dia, timeStart:o.hora, dest:o.dest, obs:o.obs, setor:o.setor };
+    fechar(); if (!e) { id = String(Date.now()); lancar('nova', id, {}, { viagem:v }); }
+    lancar('iniciar', id, { kmStart:num(o.kmStart), inicio:o.dia + ' ' + o.hora }, { viagem:v }); if (o.gps) { S.sede = o.de; guardar(); gComecar(id, o.de); desenhar(); } aviso('Boa viagem!');
+  },
+  fim: function (f, o) {
+    if (!kmValido(f)) return;
+    var e = acha(f.dataset.v); fechar(); gEncerrar(e.id, e.date, o).then(function () { desenhar(); sincronizar(); }); lancar('encerrar', e.id, { kmStart:num(o.kmStart), kmEnd:num(o.kmEnd), fim:o.dia + ' ' + o.hora, obs:o.obs }, { viagem:foto(e) });
+    aviso(navigator.onLine ? 'Viagem encerrada.' : 'Guardado neste aparelho. Sobe quando houver internet.');
+  },
+  config: function (f, o) { online(f, { acao:'config', config:o }, 'Dados salvos.'); },
+  mot: function (f, o) { online(f, { acao:'motorista', id:f.dataset.v, nome:o.nome, pin:o.pin, ativo:o.ativo !== 'nao' }, 'Motorista salvo.'); }
+};
+function foto(e) { var v = {}; ['date','dateEnd','timeStart','timeEnd','dest','setor','obs'].forEach(function (c) { if (e[c]) v[c] = e[c]; }); return v; }
+function online(f, corpo, msg) {
+  espera(f, true); corpo.token = S.token;
+  chamar(corpo).then(function (r) { if (r.sessao) S.reentrar = true; if (!r.ok) throw new Error(r.erro); S.dados = r.dados; guardar(); fechar(); desenhar(); aviso(msg); }).catch(function (e) { espera(f, false); aviso(e.message, true); });
+}
+
+// ── trajetos por GPS (não precisa de internet; os pontos ficam no aparelho até o fim da viagem) ──
+var GPS = null, gVigia = null, gTrava = null, gErro = '', gPrec = 0, CG = 'veiculos_gps';
+try { GPS = JSON.parse(localStorage.getItem(CG)); } catch (x) {}
+function gGuardar() { try { if (GPS) localStorage.setItem(CG, JSON.stringify(GPS)); else localStorage.removeItem(CG); } catch (x) {} }
+function gBanco() {
+  return gBanco.p || (gBanco.p = new Promise(function (ok, no) {
+    var r = indexedDB.open('veiculos_trajetos', 1);
+    r.onupgradeneeded = function () { r.result.createObjectStore('p', { autoIncrement:true }).createIndex('v', 'v'); };
+    r.onsuccess = function () { ok(r.result); }; r.onerror = function () { gBanco.p = null; no(r.error); };
+  }));
+}
+function gPonto(p) { return gBanco().then(function (b) { return new Promise(function (ok, no) { var t = b.transaction('p', 'readwrite'); t.objectStore('p').add(p); t.oncomplete = ok; t.onerror = t.onabort = function () { no(t.error); }; }); }); }
+function gLer(v) { return gBanco().then(function (b) { return new Promise(function (ok, no) { var r = b.transaction('p').objectStore('p').index('v').getAll(v); r.onsuccess = function () { ok(r.result.map(function (p) { return [p.a, p.o, p.t]; })); }; r.onerror = function () { no(r.error); }; }); }); }
+function gApagar(v) { return gBanco().then(function (b) { var s = b.transaction('p', 'readwrite').objectStore('p'); s.index('v').openCursor(v).onsuccess = function (e) { var c = e.target.result; if (c) { c.delete(); c.continue(); } }; }); }
+function dist(a, b) { var r = Math.PI / 180, x = Math.sin((b[0] - a[0]) * r / 2), y = Math.sin((b[1] - a[1]) * r / 2), h = x * x + Math.cos(a[0] * r) * Math.cos(b[0] * r) * y * y; return 12742000 * Math.asin(Math.sqrt(h)); }
+function km1(m) { return (m / 1000).toLocaleString('pt-BR', { minimumFractionDigits:1, maximumFractionDigits:1 }); }
+function chave(n) { return String(n || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toUpperCase().replace(/[^A-Z0-9 ]/g, ' ').replace(/\s+/g, ' ').trim(); }
+function lugares() { return (S.dados && S.dados.lugares || []).concat(S.lugares || []); }
+function perto(p, raio) { var m = null, d = raio || 300; lugares().forEach(function (l) { var x = dist(p, [l.lat, l.lon]); if (x < d) { d = x; m = l; } }); return m ? m.n : ''; }
+function listaLugares() { var v = {}; lugares().forEach(function (l) { v[l.n] = 1; }); return '<datalist id="lugs">' + Object.keys(v).sort().map(function (n) { return '<option value="' + esc(n) + '">'; }).join('') + '</datalist>'; }
+
+function gLigar() {
+  if (!GPS || GPS.parado || gVigia !== null) return;
+  if (!navigator.geolocation) { gErro = 'Este aparelho não tem GPS disponível.'; return gMostrar(); }
+  gVigia = navigator.geolocation.watchPosition(gChegou, function (e) {
+    gErro = e.code === 1 ? 'A localização está bloqueada. Libere nas permissões do site ou do aplicativo.' : 'Procurando o sinal do GPS…';
+    if (e.code === 1) gDesligar(); gMostrar();
+  }, { enableHighAccuracy:true, maximumAge:0, timeout:60000 });
+  gTela();
+}
+function gDesligar() { if (gVigia !== null) navigator.geolocation.clearWatch(gVigia); gVigia = null; if (gTrava) { gTrava.release().catch(function () {}); gTrava = null; } }
+function gTela() { if (navigator.wakeLock && gVigia !== null && !document.hidden) navigator.wakeLock.request('screen').then(function (t) { gTrava = t; }).catch(function () {}); }
+function gChegou(pos) {
+  if (!GPS) return;
+  var c = pos.coords, p = [+c.latitude.toFixed(6), +c.longitude.toFixed(6), Math.round(pos.timestamp)], u = GPS.ult;
+  gPrec = Math.round(c.accuracy); gErro = c.accuracy > 60 ? 'Sinal do GPS fraco.' : '';
+  if (c.accuracy <= 60) {
+    var d = u ? dist(u, p) : 0, s = u ? (p[2] - u[2]) / 1000 : 0;
+    var parado = c.speed !== null && c.speed < 0.7 && d < 60;
+    if (!u || (s > 0 && d >= Math.max(12, c.accuracy * 0.8) && !parado && d / s < 50)) {
+      GPS.m += d; GPS.n++; GPS.ult = p; gGuardar();
+      gPonto({ v:GPS.id, a:p[0], o:p[1], t:p[2] }).catch(function () { gErro = 'Não foi possível guardar o trajeto: memória do aparelho cheia.'; gMostrar(); });
+    }
+    GPS.agora = p;
+  }
+  gMostrar();
+}
+function gTexto() { return gErro ? '<b>' + esc(gErro) + '</b>' : GPS.ult ? '<b style="font-size:22px">' + km1(GPS.m) + ' km</b> · precisão de ' + gPrec + ' m' : '<b>Procurando o sinal do GPS…</b>'; }
+function gMostrar() { ['gv', 'gv2'].forEach(function (i) { if ($(i) && GPS) $(i).innerHTML = gTexto(); }); }
+function gCartao(e) {
+  if (!GPS || GPS.id !== e.id) return '<button class="bt" data-a="gravar" data-v="' + esc(e.id) + '" style="margin-top:12px">' + ic('map-pin') + 'Gravar trajeto por GPS</button>';
+  return '<div class="av a" style="margin:12px 0 0"><p id="gv">' + gTexto() + '</p><p style="margin-top:5px">Deixe esta tela aberta e o celular no carregador. Se a tela apagar, a gravação para e só continua quando você voltar.</p><div class="lin" style="margin-top:9px"><button class="bt" data-a="marcar">' + ic('flag') + 'Marcar lugar</button><button class="bt" data-a="escuro">Escurecer tela</button></div><p style="margin-top:7px">Só mexa no celular com o carro parado.' + (GPS.marcas.length ? '<br>Lugares: ' + GPS.marcas.map(function (m) { return esc(m.n); }).join(' → ') : '') + '</p></div>';
+}
+function gComecar(id, de) { GPS = { id:id, de:de || '', m:0, n:0, ult:null, marcas:[] }; gErro = ''; gGuardar(); gLigar(); }
+
+// Paradas de 5 minutos ou mais viram perguntas no fim da viagem
+function gParadas(pts) {
+  var l = [];
+  for (var i = 1; i < pts.length - 1; i++) if (pts[i][2] - pts[i - 1][2] >= 300000 && dist(pts[i], pts[i - 1]) < 300) {
+    var p = pts[i - 1]; if (dist(p, pts[0]) < 300 || (l.length && dist(l[l.length - 1], p) < 300)) continue;
+    if (GPS && GPS.marcas.some(function (m) { return dist([m.lat, m.lon], p) < 300; })) continue;
+    l.push([p[0], p[1], p[2], Math.round((pts[i][2] - p[2]) / 60000)]);
+  }
+  return l;
+}
+// Junta pontos e lugares e calcula a distância de cada trecho pela estrada
+function gMontar(pts, marcas) {
+  var ac = [0], falhas = [], i;
+  for (i = 1; i < pts.length; i++) { var d = dist(pts[i - 1], pts[i]); ac.push(ac[i - 1] + d); if (d > 500 && (pts[i][2] - pts[i - 1][2] > 120000 || !pts[i][2])) falhas.push([i, d]); }
+  function idx(m) { var k = 0, b = Infinity; pts.forEach(function (p, j) { var x = m.t && p[2] ? Math.abs(p[2] - m.t) : dist(p, [m.lat, m.lon]); if (x < b) { b = x; k = j; } }); return k; }
+  var ms = marcas.filter(function (m) { return m.n; }).map(function (m) { return { n:m.n, lat:m.lat, lon:m.lon, i:m.i !== undefined ? m.i : idx(m) }; });
+  lugares().forEach(function (l) { // lugares já conhecidos por onde passou
+    var b = null, fecha = function () { if (b && !ms.some(function (m) { return chave(m.n) === chave(l.n) && Math.abs(ac[m.i] - ac[b.i]) < 1500; })) ms.push({ n:l.n, lat:l.lat, lon:l.lon, i:b.i }); b = null; };
+    pts.forEach(function (p, j) { var x = dist(p, [l.lat, l.lon]); if (x < 300) { if (!b || x < b.x) b = { i:j, x:x }; } else fecha(); }); fecha();
+  });
+  ms.sort(function (a, b) { return a.i - b.i; });
+  ms = ms.filter(function (m, j) { return !j || chave(m.n) !== chave(ms[j - 1].n); });
+  var tr = []; for (i = 1; i < ms.length; i++) { var a = ms[i - 1].i, z = ms[i].i, f = falhas.filter(function (x) { return x[0] > a && x[0] <= z; }).reduce(function (s, x) { return s + x[1]; }, 0); if (ac[z] - ac[a] > 100) tr.push({ de:ms[i - 1].n, para:ms[i].n, m:Math.round(ac[z] - ac[a]), min:pts[z][2] && pts[a][2] ? Math.max(1, Math.round((pts[z][2] - pts[Math.min(a + 1, z)][2]) / 60000)) : 0, falha:Math.round(f) }); }
+  var tol = 6, li; do { li = codificar(simplificar(pts, tol)); tol *= 1.6; } while (li.length > 40000);
+  return { m:Math.round(ac[ac.length - 1]), falha:Math.round(falhas.reduce(function (s, x) { return s + x[1]; }, 0)), lugares:ms.map(function (m) { return { n:m.n, lat:+(+m.lat).toFixed(5), lon:+(+m.lon).toFixed(5) }; }), trechos:tr, linha:li };
+}
+function simplificar(p, tol) {
+  var fica = new Uint8Array(p.length), pilha = [[0, p.length - 1]], kx = 111320 * Math.cos(p[0][0] * Math.PI / 180); fica[0] = fica[p.length - 1] = 1;
+  while (pilha.length) {
+    var s = pilha.pop(), a = p[s[0]], b = p[s[1]], dx = (b[1] - a[1]) * kx, dy = (b[0] - a[0]) * 111320, q = dx * dx + dy * dy, m = 0, k = 0;
+    for (var i = s[0] + 1; i < s[1]; i++) { var x = (p[i][1] - a[1]) * kx, y = (p[i][0] - a[0]) * 111320, t = q ? Math.max(0, Math.min(1, (x * dx + y * dy) / q)) : 0, d = Math.hypot(x - t * dx, y - t * dy); if (d > m) { m = d; k = i; } }
+    if (m > tol) { fica[k] = 1; pilha.push([s[0], k], [k, s[1]]); }
+  }
+  return p.filter(function (x, i) { return fica[i]; });
+}
+function codificar(p) { var s = '', u = [0, 0]; function n(v) { v = v < 0 ? ~(v << 1) : v << 1; var r = ''; while (v >= 32) { r += String.fromCharCode((32 | (v & 31)) + 63); v >>>= 5; } return r + String.fromCharCode(v + 63); } p.forEach(function (q) { var a = Math.round(q[0] * 1e5), o = Math.round(q[1] * 1e5); s += n(a - u[0]) + n(o - u[1]); u = [a, o]; }); return s; }
+function decodificar(s) { var l = [], i = 0, v = [0, 0]; while (i < s.length) { for (var k = 0; k < 2; k++) { var r = 0, d = 0, c; do { c = s.charCodeAt(i++) - 63; r |= (c & 31) << d; d += 5; } while (c >= 32); v[k] += r & 1 ? ~(r >> 1) : r >> 1; } l.push([v[0] / 1e5, v[1] / 1e5]); } return l; }
+
+function gLancar(id, data, pts, marcas, fonte) {
+  var t = gMontar(pts, marcas); t.data = data; t.fonte = fonte;
+  S.lugares = (S.lugares || []).concat(t.lugares.filter(function (l) { return !lugares().some(function (x) { return chave(x.n) === chave(l.n); }); })); // já valem sem internet
+  S.fila.push({ op:uid('o'), id:id, tipo:'trajeto', dados:t, em:agora() }); return guardar() ? t : null;
+}
+// Campos extras do encerramento
+function gCamposFim(e) {
+  if (!GPS || GPS.id !== e.id) return Promise.resolve('');
+  return gLer(e.id).then(function (pts) {
+    if (pts.length < 2) return '<p class="av">O GPS não registrou trajeto nesta viagem.</p>';
+    var fim = pts[pts.length - 1], sede = dist(fim, pts[0]) < 300 ? GPS.de : perto(fim);
+    return '<h3>Trajeto: ' + km1(GPS.m) + ' km pelo GPS</h3>' + listaLugares() + '<label class="c">Onde a viagem terminou?<input name="gfim" list="lugs" value="' + esc(sede) + '"></label>' + gParadas(pts).map(function (p, i) { return '<label class="c">Que lugar é este? Parada às ' + new Date(p[2]).toTimeString().slice(0, 5) + ', ' + p[3] + ' min<input name="gp' + i + '" list="lugs" value="' + esc(perto(p)) + '"><small>Deixe vazio se não for um lugar importante.</small></label>'; }).join('');
+  }).catch(function () { return ''; });
+}
+function gEncerrar(id, data, o) {
+  if (!GPS || GPS.id !== id) return Promise.resolve();
+  gDesligar();
+  return gLer(id).then(function (pts) {
+    if (pts.length > 1) {
+      var a = pts[0], z = pts[pts.length - 1], m = [{ n:GPS.de || perto(a), lat:a[0], lon:a[1], i:0 }].concat(GPS.marcas);
+      gParadas(pts).forEach(function (p, i) { m.push({ n:(o['gp' + i] || '').trim(), lat:p[0], lon:p[1], t:p[2] }); });
+      m.push({ n:o.gfim, lat:z[0], lon:z[1], i:pts.length - 1 });
+      if (!gLancar(id, data, pts, m, 'app')) return;
+    }
+    GPS = null; gGuardar(); return gApagar(id);
+  }).catch(function () { aviso('Não foi possível ler o trajeto gravado.', true); });
+}
+
+// ── aba Rotas ──
+function mediana(l) { l = l.slice().sort(function (a, b) { return a - b; }); return l.length % 2 ? l[(l.length - 1) / 2] : (l[l.length / 2 - 1] + l[l.length / 2]) / 2; }
+function pares() {
+  var m = {};
+  (S.dados.distancias || []).forEach(function (d) { var k = [chave(d.de), chave(d.para)].sort().join('|'); (m[k] = m[k] || { a:d.de, b:d.para, l:[] }).l.push(d); });
+  return Object.values(m).map(function (p) { var bons = p.l.filter(function (d) { return !d.falha; }), l = bons.length ? bons : p.l, t = l.map(function (d) { return d.min; }).filter(Boolean); return { a:p.a, b:p.b, m:mediana(l.map(function (d) { return d.m; })), min:t.length ? mediana(t) : 0, n:p.l.length, falha:!bons.length }; }).sort(function (x, y) { return x.a.localeCompare(y.a) || x.b.localeCompare(y.b); });
+}
+function tRotas() {
+  var p = pares(), t = S.dados.trajetos || [];
+  if (!t.length) return '<h2>Rotas e distâncias</h2><p class="cx vazio">Nenhum trajeto gravado ainda. O motorista grava ao iniciar a viagem no celular. Você também pode abrir uma viagem na agenda e importar um arquivo GPX.</p>';
+  return '<h2>Distâncias entre os lugares</h2><div class="cx" style="overflow-x:auto"><table class="tb"><thead><tr><th>Trecho</th><th>Distância</th><th>Tempo</th><th>Medições</th></tr></thead><tbody>' + p.map(function (x) { return '<tr><td>' + esc(x.a) + ' – ' + esc(x.b) + (x.falha ? '<br><small>Gravação com falha: distância aproximada</small>' : '') + '</td><td><b>' + km1(x.m) + ' km</b></td><td>' + (x.min ? (x.min >= 60 ? Math.floor(x.min / 60) + ' h ' : '') + Math.round(x.min % 60) + ' min' : '') + '</td><td>' + x.n + '</td></tr>'; }).join('') + '</tbody></table></div>' +
+    '<h2>Mapa das rotas</h2><div class="cx"><div id="mapa"><p class="vazio">Toque em “Ver mapa” para buscar as rotas na central.</p></div><div class="lin fim"><button class="bt p" data-a="mapa">Ver mapa</button><button class="bt" data-a="kml">' + ic('download') + 'Baixar KML (Google Earth, QGIS)</button></div></div>' +
+    '<h2>Trajetos gravados</h2>' + t.slice().reverse().slice(0, 50).map(function (x) { return '<div class="cx"><b>' + br(x.data) + ' · ' + km1(x.m) + ' km</b><p>' + esc(x.lugares.join(' → ') || 'Sem lugares marcados') + '</p><p>' + esc(x.mot) + (x.painel ? ' · painel: ' + km(x.painel) + ' km' : '') + (x.falha ? ' · ' + km1(x.falha) + ' km sem gravação (linha reta)' : '') + '</p></div>'; }).join('');
+}
+function linhas() { return chamar({ acao:'linhas', token:S.token }).then(function (r) { if (!r.ok) throw new Error(r.erro); return r.linhas.map(function (l) { l.p = decodificar(l.linha); return l; }); }); }
+function desenharMapa(ls) {
+  var T = [], lg = S.dados.lugares || []; ls.forEach(function (l) { T = T.concat(l.p); }); if (!T.length) return '';
+  T = T.concat(lg.map(function (l) { return [l.lat, l.lon]; }));
+  var x0 = 1e9, x1 = -1e9, y0 = 1e9, y1 = -1e9, c = Math.cos(T[0][0] * Math.PI / 180); T.forEach(function (p) { var x = p[1] * c; x0 = Math.min(x0, x); x1 = Math.max(x1, x); y0 = Math.min(y0, p[0]); y1 = Math.max(y1, p[0]); });
+  var W = 900, e = Math.min((W - 160) / Math.max(x1 - x0, 1e-4), 640 / Math.max(y1 - y0, 1e-4)), H = Math.max(240, (y1 - y0) * e + 80), ox = (W - (x1 - x0) * e) / 2, X = function (o) { return (ox + (o * c - x0) * e).toFixed(1); }, Y = function (a) { return (H / 2 + ((y1 + y0) / 2 - a) * e).toFixed(1); };
+  var esc1 = [0.5,1,2,5,10,20,50].filter(function (k) { return k / 111.32 * e < 260; }).pop() || 0.5;
+  return '<svg viewBox="0 0 ' + W + ' ' + H + '" style="width:100%;height:auto;background:#f6f8f4;border-radius:8px" role="img" aria-label="Rotas gravadas">' + ls.map(function (l) { return '<polyline fill="none" stroke="#1a6b3a" stroke-opacity=".6" stroke-width="3" stroke-linejoin="round" points="' + l.p.map(function (p) { return X(p[1]) + ',' + Y(p[0]); }).join(' ') + '"/>'; }).join('') + lg.map(function (l) { return '<circle cx="' + X(l.lon) + '" cy="' + Y(l.lat) + '" r="6" fill="#f5c500" stroke="#1a1f1a" stroke-width="1.5"/><text x="' + X(l.lon) + '" y="' + (Y(l.lat) - 11) + '" text-anchor="middle" font-size="16" font-weight="600" paint-order="stroke" stroke="#f6f8f4" stroke-width="4">' + esc(l.n) + '</text>'; }).join('') + '<path d="M20 ' + (H - 14) + 'h' + (esc1 / 111.32 * e) + '" stroke="#1a1f1a" stroke-width="3"/><text x="20" y="' + (H - 22) + '" font-size="15">' + String(esc1).replace('.', ',') + ' km</text></svg>';
+}
+function baixar(nome, txt, tipo) { var a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([txt], { type:tipo })); a.download = nome; a.click(); setTimeout(function () { URL.revokeObjectURL(a.href); }, 5000); }
+A.gravar = function (v) { if (GPS) return aviso('Já existe um trajeto sendo gravado.', true); gComecar(v, ''); desenhar(); };
+A.marcar = function () {
+  var p = GPS && GPS.agora; if (!p) return aviso('Ainda sem sinal do GPS.', true);
+  janela('Marcar lugar', '<form data-f="marcar"><label class="c">Onde você está?<input name="n" list="lugs" required value="' + esc(perto(p)) + '" autocapitalize="words"><small>Vila, comunidade ou escola. Use sempre o mesmo nome.</small></label>' + listaLugares() + '<button class="bt p g">Marcar</button></form>');
+};
+F.marcar = function (f, o) { var p = GPS.agora; GPS.marcas.push({ n:o.n, lat:p[0], lon:p[1], t:p[2] }); gGuardar(); fechar(); desenhar(); aviso(o.n + ' marcado.'); };
+A.escuro = function () { var d = document.createElement('button'); d.id = 'escuro'; d.innerHTML = '<span id="gv2">' + gTexto() + '</span><br><small>Gravando. Toque para voltar.</small>'; d.onclick = function () { d.remove(); }; document.body.appendChild(d); };
+A.mapa = function () { $('mapa').innerHTML = '<p class="vazio">Buscando as rotas…</p>'; linhas().then(function (l) { if ($('mapa')) $('mapa').innerHTML = desenharMapa(l); }).catch(function (e) { if ($('mapa')) $('mapa').innerHTML = '<p class="vazio">' + esc(e.message) + '</p>'; }); };
+A.kml = function () {
+  linhas().then(function (ls) {
+    baixar('Rotas SEMED Viseu.kml', '<?xml version="1.0" encoding="UTF-8"?><kml xmlns="http://www.opengis.net/kml/2.2"><Document><name>Rotas SEMED Viseu</name><Style id="r"><LineStyle><color>ff3a6b1a</color><width>4</width></LineStyle></Style><Folder><name>Lugares</name>' + (S.dados.lugares || []).map(function (l) { return '<Placemark><name>' + esc(l.n) + '</name><Point><coordinates>' + l.lon + ',' + l.lat + '</coordinates></Point></Placemark>'; }).join('') + '</Folder><Folder><name>Trajetos</name>' + ls.map(function (l) { var t = S.dados.trajetos.find(function (x) { return x.id === l.id; }) || { lugares:[], m:0 }; return '<Placemark><name>' + esc(br(l.data) + ' ' + t.lugares.join(' - ') + ' (' + km1(t.m) + ' km)') + '</name><styleUrl>#r</styleUrl><LineString><tessellate>1</tessellate><coordinates>' + l.p.map(function (p) { return p[1] + ',' + p[0]; }).join(' ') + '</coordinates></LineString></Placemark>'; }).join('') + '</Folder></Document></kml>', 'application/vnd.google-earth.kml+xml');
+  }).catch(function (e) { aviso(e.message, true); });
+};
+A.gpx = function (v) { janela('Importar trajeto', '<form data-f="gpx" data-v="' + esc(v) + '"><p style="margin-bottom:12px">Use o arquivo GPX gravado em outro aplicativo de GPS durante esta viagem.</p><label class="c">Arquivo GPX<input type="file" name="arq" accept=".gpx,application/gpx+xml,text/xml,application/octet-stream" required></label><label class="c">De onde saiu?<input name="de" list="lugs"></label><label class="c">Onde terminou?<input name="ate" list="lugs"></label>' + listaLugares() + '<button class="bt p g">Importar</button></form>'); };
+F.gpx = function (f, o) {
+  f.arq.files[0].text().then(function (t) {
+    var x = new DOMParser().parseFromString(t, 'text/xml'), ler = function (n) { var h = n.getElementsByTagNameNS('*', 'time')[0]; return [+n.getAttribute('lat'), +n.getAttribute('lon'), h ? Date.parse(h.textContent) || 0 : 0]; }, tags = function (n) { return Array.from(x.getElementsByTagNameNS('*', n)); };
+    var tudo = tags('trkpt').map(ler).filter(function (p) { return p[0] && p[1] && Math.abs(p[0]) <= 90 && Math.abs(p[1]) <= 180; }), pts = [];
+    tudo.forEach(function (p) { if (!pts.length || dist(pts[pts.length - 1], p) >= 12) pts.push(p); });
+    if (pts.length < 2) throw new Error('Este arquivo não tem um trajeto gravado.');
+    var a = pts[0], z = pts[pts.length - 1], m = [{ n:o.de, lat:a[0], lon:a[1], i:0 }].concat(tags('wpt').map(function (w) { var p = ler(w), n = w.getElementsByTagNameNS('*', 'name')[0]; return { n:n ? n.textContent.trim().slice(0, 60) : '', lat:p[0], lon:p[1] }; }).filter(function (w) { return pts.some(function (p) { return dist(p, [w.lat, w.lon]) < 500; }); }), [{ n:o.ate, lat:z[0], lon:z[1], i:pts.length - 1 }]);
+    var e = acha(f.dataset.v), r = gLancar(e.id, e.date, pts, m, 'gpx'); if (!r) return; fechar(); desenhar(); sincronizar(); aviso('Trajeto de ' + km1(r.m) + ' km importado.');
+  }).catch(function (e) { aviso(e.message, true); });
+};
+document.addEventListener('visibilitychange', function () { if (!document.hidden) { if (GPS) gLigar(); gTela(); } });
+
+
+document.addEventListener('click', function (ev) {
+  if (ev.target === $('dlg') && !$('dlg').querySelector('form')) return fechar();
+  var b = ev.target.closest('[data-a]'); if (b) A[b.dataset.a](b.dataset.v);
+});
+document.addEventListener('submit', function (ev) { ev.preventDefault(); F[ev.target.dataset.f](ev.target, lerForm(ev.target)); });
+document.addEventListener('input', function (ev) {
+  var t = ev.target;
+  if (/^km(Start|End)$/.test(t.name)) { t.value = num(t.value) ? km(String(num(t.value)).slice(0, 7)) : ''; percurso(); }
+  if (/^(date|dateEnd|timeStart|timeEnd|status)$/.test(t.name)) verChoque();
+});
+document.addEventListener('change', function (ev) {
+  var t = ev.target;
+  if (t.dataset.m) { filtro[t.dataset.m] = t.value; t.blur(); desenhar(); }
+  if (t.dataset.r) { rel[t.dataset.r] = t.value; gerar(); }
+});
+addEventListener('online', function () { falha = ''; sincronizar(); });
+addEventListener('offline', function () { falha = 'Sem internet.'; barra(); });
+addEventListener('storage', function (e) { if (e.key === CHAVE) { carregar(); visao = null; desenhar(true); } });
+document.addEventListener('visibilitychange', function () { if (!document.hidden) sincronizar(); });
+setInterval(function () { if (!document.hidden) sincronizar(); }, 300000);
+addEventListener('beforeinstallprompt', function (e) { e.preventDefault(); instalador = e; desenhar(true); });
+
+carregar(); desenhar(); sincronizar(); gLigar();
+if ('serviceWorker' in navigator) {
+  var tinha = !!navigator.serviceWorker.controller, novo = function () { if (!$('nv')) $('abas').insertAdjacentHTML('beforebegin', '<div id="nv" class="av a" style="margin:8px;display:flex;align-items:center;justify-content:space-between;gap:10px">Há uma versão nova do aplicativo.<button class="bt" data-a="atualizar">Atualizar</button></div>'); };
+  navigator.serviceWorker.register('sw.js').then(function (r) {
+    if (r.waiting && tinha) novo();
+    r.addEventListener('updatefound', function () { var w = r.installing; w.addEventListener('statechange', function () { if (w.state === 'installed' && navigator.serviceWorker.controller) novo(); }); });
+    setInterval(function () { r.update().catch(function () {}); }, 3600000);
+  }).catch(function () {});
+  navigator.serviceWorker.addEventListener('controllerchange', function () { if (tinha) location.reload(); tinha = true; });
+}
+
+</script>
+</body>
+</html>
