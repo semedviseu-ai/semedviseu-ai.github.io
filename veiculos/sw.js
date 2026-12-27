@@ -1,6 +1,6 @@
 // Guarda o aplicativo no aparelho para abrir sem internet.
 // A cada publicação nova, a versão abaixo muda.
-var VERSAO = 'veiculos-1.0.1';
+var VERSAO = 'veiculos-1.1.0';
 var ARQUIVOS = ['./', 'index.html', 'config.js', 'manifest.webmanifest', 'logo.png', 'icone-192.png', 'icone-512.png', 'icone-180.png'];
 
 self.addEventListener('install', function (e) {
