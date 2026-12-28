@@ -1959,7 +1959,7 @@ function doLogin() {
   if (!u || !p) return erro('Preencha usuário e senha.');
   btn.disabled = true; btn.innerHTML = '<i class="fa-solid fa-circle-notch fa-spin"></i> Entrando...';
   central('entrar', [u, p]).then(function (r) {
-    if (!r.ok) throw new Error(r.error); acesso = { token: r.token, user: r.user };
+    if (!r.ok) throw new Error(r.error); acesso = { token: r.token, user: r.user, t: Date.now() };
     if (r.user.trocar) return pedirSenhaNova(p); gravar(PN, acesso); document.getElementById('l-pass').value = ''; abrirPainel(r.user);
   }).catch(function (e) { erro(e.message); }).then(function () { btn.disabled = false; btn.innerHTML = '<i class="fa-solid fa-right-to-bracket"></i> Entrar'; });
 }
@@ -1972,7 +1972,7 @@ function pedirSenhaNova(atual) {
 function salvarSenha() {
   var a = document.getElementById('sn-atual').value, n = document.getElementById('sn-1').value.trim(), b = document.getElementById('sn-btn');
   if (n.length < 8) return toast('A senha precisa ter pelo menos 8 caracteres.', 'err'); if (n !== document.getElementById('sn-2').value.trim()) return toast('As duas senhas não são iguais.', 'err');
-  b.disabled = true; central('trocarSenha', [a, n], acesso.token).then(function (r) { if (!r.ok) throw new Error(r.error); acesso = { token: r.token, user: r.user }; gravar(PN, acesso); closeModal('modal-senha'); toast('Senha trocada.', 'ok'); if (!S.user) abrirPainel(r.user); }).catch(function (e) { toast(e.message, 'err'); }).then(function () { b.disabled = false; });
+  b.disabled = true; central('trocarSenha', [a, n], acesso.token).then(function (r) { if (!r.ok) throw new Error(r.error); acesso = { token: r.token, user: r.user, t: Date.now() }; gravar(PN, acesso); closeModal('modal-senha'); toast('Senha trocada.', 'ok'); if (!S.user) abrirPainel(r.user); }).catch(function (e) { toast(e.message, 'err'); }).then(function () { b.disabled = false; });
 }
 
 // ─── CERTIFICADO E TELÃO ─────────────────────────────────
@@ -2014,7 +2014,8 @@ function imprimirRelatorio() {
   document.getElementById('papel').innerHTML = '<div class="pc"><img src="logo.png" alt=""><div><b>PREFEITURA MUNICIPAL DE VISEU<br>SECRETARIA MUNICIPAL DE EDUCAÇÃO - SEMED</b><br>' + tit + '</div></div><p>' + (so ? esc(f.nome) + ' · ' + periodo({ dataInicio: f.data, dataFim: f.fim }) + (f.local ? ' · ' + esc(f.local) : '') : REL.formacoes.length + ' formações' + (i || z ? ' · ' + (i ? 'de ' + br(i) + ' ' : '') + (z ? 'até ' + br(z) : '') : '')) + '</p>' + h; window.print();
 }
 document.getElementById('l-pass').addEventListener('keydown', function (e) { if (e.key === 'Enter') doLogin(); });
-if (acesso.token && acesso.user) abrirPainel(acesso.user);
+// O painel pede a senha de novo depois de 12 horas
+if (acesso.token && acesso.user) { if (Date.now() - (acesso.t || 0) < 12 * 3600000) abrirPainel(acesso.user); else sair('Por segurança, entre de novo.'); }
 </script>
 </body>
 </html>
