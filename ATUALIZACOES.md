@@ -2,6 +2,13 @@
 
 Toda conversa anota aqui ao terminar. Regras em `CLAUDE.md`.
 
+## 28/12/2026 17:40 · formacoes 1.4.0
+- Cabeçalho igual ao dos outros sistemas (logo no canto esquerdo, largura toda) no portal, na presença e no painel, inclusive na entrada.
+- Página de inscrição redesenhada, com botões para compartilhar; `capa.jpg` é a prévia do link no WhatsApp e no Facebook.
+- Botão **Divulgar** no painel (`divulga.js`): artes de cada evento para feed, story e site, com QR, texto pronto e código de botão para o site da Prefeitura.
+- A página `apps/` usa o `comum.css` das Formações e acompanha o cabeçalho novo.
+- **Não desfazer.** O Apps Script não mudou (continua 5.3).
+
 ## 28/12/2026 17:08 · portal dos diários 1.4.0 e página de aplicativos
 - O app "Diário de Classe" engolia as páginas de Formações, Veículo e Arquivo, porque o manifest da raiz valia para o site todo. Agora: `scope` "/diario", `start_url` "/diario.html", `id` "/" (não mudar o id: é o mesmo app já instalado).
 - O conteúdo do portal foi para `diario.html`; `index.html` só encaminha e mantém o `#entrar=CÓDIGO` dos links das escolas.

@@ -5,19 +5,36 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0d2e1a">
 <title>Formações - SEMED Viseu</title>
+<meta name="description" content="Faça sua inscrição, veja seu QR de presença e baixe seu certificado.">
+<meta property="og:type" content="website"><meta property="og:site_name" content="SEMED Viseu"><meta property="og:title" content="Formações da Rede Municipal de Viseu"><meta property="og:description" content="Inscrição, presença e certificado pelo celular. Toque para abrir."><meta property="og:url" content="https://semedviseu-ai.github.io/formacoes/"><meta property="og:image" content="https://semedviseu-ai.github.io/formacoes/capa.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:locale" content="pt_BR"><meta name="twitter:card" content="summary_large_image">
 <link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icone-192.png"><link rel="apple-touch-icon" href="icone-180.png">
 <link rel="stylesheet" href="fontes.css"><link rel="stylesheet" href="icones.css"><link rel="stylesheet" href="comum.css">
+<style>
+.hero{position:relative;overflow:hidden;border-radius:22px;background:linear-gradient(135deg,#0e6b3b,#073d21);color:#fff;padding:24px 22px 58px;margin-bottom:-26px}.hero::before{content:"";position:absolute;right:-70px;top:-70px;width:250px;height:250px;border-radius:50%;background:#ffffff12}
+.hero svg{position:absolute;left:0;right:0;bottom:-1px;width:100%;height:46px}.hero>*{position:relative}.hero svg{position:absolute}
+.hero .sel{display:inline-block;background:#ffcb05;color:#0b3d22;border-radius:30px;padding:6px 14px;font-weight:700;font-size:12.5px;letter-spacing:.7px}.hero .sel.f{background:#ffffff2e;color:#fff}
+.hero h1{color:#fff;font-size:clamp(25px,6.4vw,40px);line-height:1.12;margin:14px 0 16px;overflow-wrap:anywhere;font-weight:800}
+.hero ul{list-style:none;display:flex;flex-wrap:wrap;gap:9px 20px;margin-bottom:16px}.hero li{display:flex;gap:9px;align-items:center;font-weight:500}.hero li i{color:#ffcb05;width:18px;text-align:center}
+.hero-art{width:100%;display:block;border-radius:22px;margin-bottom:12px}
+.fi{position:relative;border-radius:20px;padding:22px 20px;box-shadow:0 14px 40px rgba(11,60,32,.13);border:0}.fi h2{margin:0 0 4px;font-size:21px}.fi .d{margin-bottom:16px}.fi label.c input,.fi label.c select{border-radius:13px;min-height:54px;border-color:#b9c8bc;background:#fbfdfb}.fi .bt.g{min-height:58px;border-radius:15px;font-size:17px}
+#enc{margin-bottom:11px}.sh{display:flex;gap:9px;flex-wrap:wrap}.sh .bt{flex:1 1 150px}.zap{background:#1f8f4e!important;border-color:#1f8f4e!important;color:#fff!important}
+.ev{display:flex;gap:15px;align-items:flex-start;border-radius:18px}.ev .dt{flex:none;width:66px;text-align:center;background:#0b5a31;color:#fff;border-radius:14px;padding:9px 4px 8px;border-bottom:5px solid #ffcb05}.ev .dt b{display:block;font:800 26px/1 Sora}.ev .dt span{font-size:12.5px;font-weight:700;text-transform:uppercase;letter-spacing:.6px}.ev>div:last-child{flex:1;min-width:0}
+</style>
 </head>
 <body>
-<header class="topo"><div><span class="lg"><img src="logo.png" alt="SEMED Viseu"></span><b>Formações</b><button id="volta" data-a="inicio" hidden><i class="fa-solid fa-house"></i> Início</button></div></header>
+<header class="topo"><div><span class="lg"><img src="logo.png" alt="SEMED Viseu"></span><b>Sistema de Formações<small>Inscrição, presença e certificados</small></b><button id="volta" data-a="inicio" hidden><i class="fa-solid fa-house"></i> Início</button></div></header>
 <main id="tela"></main>
-<script src="config.js"></script><script src="qrcode.js"></script><script src="comum.js"></script>
+<script src="config.js"></script><script src="qrcode.js"></script><script src="comum.js"></script><script src="divulga.js"></script>
 <script>
 var CH = 'formacoes_eu', eu = ler(CH) || {}, ins = null, passe = null, jor = null, minhaEscola = '', guardado = null;
 function tela(h, inicio) { $('tela').innerHTML = h; $('volta').hidden = !!inicio; scrollTo(0, 0); }
 function espera(t) { tela('<p class="vazio">' + fa('circle-notch fa-spin') + '<br>' + (t || 'Carregando…') + '</p>'); }
 function falhou(e, de) { tela('<div class="cx centro"><p class="av e">' + esc(e.message || e) + '</p><button class="bt p" data-a="' + de + '">Tentar de novo</button></div>'); }
 var RODAPE = '<p class="rod">Secretaria Municipal de Educação de Viseu - Pará</p>';
+var ONDA = '<svg viewBox="0 0 1200 90" preserveAspectRatio="none" aria-hidden="true"><path d="M0 40C300 -10 700 80 1200 22V90H0Z" fill="#b5d67c"/><path d="M0 54C300 4 700 92 1200 36V90H0Z" fill="#ffcb05"/><path d="M0 68C300 18 700 104 1200 50V90H0Z" fill="#f3f6f3"/></svg>', AT = null;
+function hero(f, arte, vagas, estado, qt) { AT = f; var a = DIV.propria(arte), li = function (i, t) { return t ? '<li>' + fa(i) + '<span>' + esc(t) + '</span></li>' : ''; }; return (a ? '<img class="hero-art" src="' + esc(a) + '" alt="" onerror="this.remove()">' : '') + '<section class="hero"><span class="sel' + (estado ? ' f' : '') + '">' + (estado || 'INSCRIÇÕES ABERTAS') + '</span><h1>' + esc(DIV.nome(f)) + '</h1><ul>' + (qt ? li('calendar-days', qt + (qt > 1 ? ' encontros, divididos por polo' : ' encontro')) : li('calendar-days', DIV.dataTxt(f)) + li('location-dot', f.local) + li('award', (DIV.horas(f) ? DIV.horas(f) + ', com' : 'Com') + ' certificado')) + (vagas !== null && vagas !== undefined && !estado ? li('users', vagas + (vagas === 1 ? ' vaga restante' : ' vagas restantes')) : '') + (!estado && !qt && DIV.prazo(f) ? li('hourglass-half', 'Inscrições até ' + DIV.curta(DIV.prazo(f))) : '') + '</ul>' + ONDA + '</section>'; }
+function selo(f) { var m = String(f.dataInicio).slice(0, 10).split('-'); return '<div class="dt"><b>' + (+m[2] || '') + '</b><span>' + (['jan','fev','mar','abr','mai','jun','jul','ago','set','out','nov','dez'][m[1] - 1] || '') + '</span></div>'; }
+function partilha(t) { return '<div class="cx" style="border-radius:18px"><h3 style="margin-bottom:10px">' + t + '</h3><div class="sh"><button class="bt zap" data-a="zap">' + fa('comment-dots') + ' WhatsApp</button><button class="bt" data-a="copiarLink">' + fa('link') + ' Copiar link</button>' + (navigator.share ? '<button class="bt" data-a="compartilhar">' + fa('share-nodes') + ' Mais opções</button>' : '') + '</div></div>'; }
 function evento(f) { return '<h3>' + esc(f.nome) + '</h3><p class="d">' + fa('calendar-days') + ' ' + periodo(f) + (f.local ? ' · ' + esc(f.local) : '') + ' · ' + esc(f.chTotal) + ' h</p>'; }
 var A = {
   inicio: function () {
@@ -27,23 +44,26 @@ var A = {
       btInstalar() + RODAPE + '<p class="rod" style="padding-top:0"><button class="bt" style="min-height:44px;font-weight:500;font-size:14.5px" data-a="equipe">' + fa('lock') + ' Área da equipe da SEMED</button></p>', true);
   },
   equipe: function () { tela('<h1 style="margin-bottom:6px">Área da equipe</h1><p class="d" style="margin-bottom:16px">' + fa('lock') + ' Só para quem tem usuário e senha da SEMED.</p><a class="cx op" href="equipe.html">' + fa('clipboard-check') + '<span><b style="color:var(--txt)">Marcar presença</b>No local do evento, com ou sem internet.</span></a><a class="cx op" href="painel.html">' + fa('gauge-high') + '<span><b style="color:var(--txt)">Painel de gestão</b>Formações, inscrições, certificados e relatórios.</span></a>'); },
+  zap: function () { open(DIV.whats(DIV.texto(AT)), '_blank', 'noopener'); },
+  copiarLink: function () { var l = DIV.link(AT); navigator.clipboard.writeText(l).then(function () { aviso('Link copiado.'); }, function () { prompt('Copie o link:', l); }); },
+  compartilhar: function () { navigator.share({ title:DIV.nome(AT), text:DIV.texto(AT).replace(/\*/g, '') }).catch(function () {}); },
   mudarEncontro: function () { F.inscrever(guardado[0], guardado[1], true); },
   jornada: function (id) { abrirJornada(id || new URLSearchParams(location.search).get('jornada')); },
   todosEncontros: function () { mostrarEncontros(true); },
   irEncontro: function (id) { A.inscrever(id); },
-  abertas: function () { espera(); central('abertas').then(function (r) { if (!r.ok) throw new Error(r.error); var g = {}; tela('<h1 style="margin-bottom:14px">Inscrições abertas</h1>' + (r.formacoes.map(function (f) { if (f.grupo) { if (g[f.grupo]) return ''; g[f.grupo] = 1; var n = r.formacoes.filter(function (x) { return x.grupo === f.grupo; }).length; return '<div class="cx"><h3>' + esc(f.grupo) + '</h3><p class="d">' + n + (n > 1 ? ' encontros com inscrição aberta' : ' encontro com inscrição aberta') + ', divididos por polo</p><button class="bt p g" style="margin-top:12px" data-a="jornada" data-v="' + esc(f.id) + '">Achar o meu encontro</button></div>'; } return '<div class="cx">' + evento(f) + (f.inscFim ? '<p class="d">Inscrições até ' + br(f.inscFim) + '</p>' : '') + '<button class="bt p g" style="margin-top:12px" data-a="inscrever" data-v="' + esc(f.id) + '">Fazer inscrição</button></div>'; }).join('') || '<p class="cx vazio">Nenhuma formação com inscrição aberta agora.</p>')); }).catch(function (e) { falhou(e, 'abertas'); }); },
+  abertas: function () { espera(); central('abertas').then(function (r) { if (!r.ok) throw new Error(r.error); var g = {}; tela('<h1 style="margin-bottom:14px">Inscrições abertas</h1>' + (r.formacoes.map(function (f) { if (f.grupo) { if (g[f.grupo]) return ''; g[f.grupo] = 1; var n = r.formacoes.filter(function (x) { return x.grupo === f.grupo; }).length; return '<div class="cx"><h3>' + esc(f.grupo) + '</h3><p class="d">' + n + (n > 1 ? ' encontros com inscrição aberta' : ' encontro com inscrição aberta') + ', divididos por polo</p><button class="bt p g" style="margin-top:12px" data-a="jornada" data-v="' + esc(f.id) + '">Achar o meu encontro</button></div>'; } return '<div class="cx ev">' + selo(f) + '<div>' + evento(f) + (DIV.prazo(f) ? '<p class="d">Inscrições até ' + DIV.curta(DIV.prazo(f)) + '</p>' : '') + '<button class="bt p g" style="margin-top:12px" data-a="inscrever" data-v="' + esc(f.id) + '">Fazer inscrição</button></div></div>'; }).join('') || '<p class="cx vazio">Nenhuma formação com inscrição aberta agora.</p>')); }).catch(function (e) { falhou(e, 'abertas'); }); },
   inscrever: function (id) {
     id = id || (ins && ins.formacao.id) || new URLSearchParams(location.search).get('inscricao'); espera();
     central('dadosInscricao', [id]).then(function (r) {
       if (!r.ok) throw new Error(r.error); ins = r; history.replaceState(null, '', '?inscricao=' + encodeURIComponent(id));
-      var topo = (r.arteUrl ? '<img class="arte" src="' + esc(r.arteUrl) + '" alt="" onerror="this.remove()">' : '') + '<div class="cx">' + evento(r.formacao) + (r.vagas !== null ? '<p style="margin-top:6px"><span class="tag s">' + r.vagas + (r.vagas === 1 ? ' vaga restante' : ' vagas restantes') + '</span></p>' : '') + '</div>';
-      if (!r.aberta || r.lotada) return tela(topo + '<p class="av">' + (r.lotada ? 'As vagas desta formação acabaram.' : 'As inscrições desta formação não estão abertas.') + '</p>');
-      tela(topo + '<form class="cx" data-f="inscrever">' + r.campos.map(function (c) {
+      r.formacao.arteUrl = r.arteUrl; var topo = hero(r.formacao, r.arteUrl, r.vagas, r.lotada ? 'VAGAS ESGOTADAS' : r.aberta ? '' : 'INSCRIÇÕES ENCERRADAS');
+      if (!r.aberta || r.lotada) return tela(topo + '<div class="cx fi"><p class="av" style="margin:0">' + (r.lotada ? 'As vagas desta formação acabaram.' : 'As inscrições desta formação não estão abertas.') + '</p></div>');
+      tela(topo + '<form class="cx fi" data-f="inscrever"><h2>Faça sua inscrição</h2><p class="d">Leva menos de 1 minuto.</p>' + r.campos.map(function (c) {
         var q = c.obrigatorio ? ' required' : '', n = ' name="' + esc(c.key) + '"', v = c.key === 'cpf' ? fmtCpf(eu.cpf) : c.key === 'email' ? eu.email || '' : c.key === 'secretaria' || c.key === 'escola' ? minhaEscola : '', h = '';
         if (c.tipo === 'select' && c.opcoes && c.opcoes.length) h = c.opcoes.length > 25 ? '<input' + n + q + ' list="l-' + esc(c.key) + '" autocomplete="off" value="' + (c.opcoes.indexOf(v) >= 0 ? esc(v) : '') + '" placeholder="Digite parte do nome e escolha"><datalist id="l-' + esc(c.key) + '">' + c.opcoes.map(function (o) { return '<option value="' + esc(o) + '">'; }).join('') + '</datalist>' : '<select' + n + q + '><option value="">Escolha</option>' + c.opcoes.map(function (o) { return '<option' + (v && o === v ? ' selected' : '') + '>' + esc(o) + '</option>'; }).join('') + '</select>';
         else h = '<input' + n + q + ' value="' + esc(v) + '" ' + (c.key === 'nome' ? 'data-maiusc="1" autocomplete="name" autocapitalize="characters"' : c.tipo === 'cpf' ? 'inputmode="numeric" placeholder="000.000.000-00"' : c.tipo === 'email' ? 'type="email" autocomplete="email" autocapitalize="none"' : c.tipo === 'tel' ? 'type="tel" autocomplete="tel"' : '') + '>';
         return '<label class="c">' + esc(c.label) + (c.obrigatorio ? '' : ' (opcional)') + h + (c.key === 'nome' ? '<small>Completo e sem abreviar: é o nome que sai no certificado.</small>' : c.key === 'email' ? '<small>Guarde este e-mail: ele abre seu QR de presença e seu certificado.</small>' : '') + '</label>';
-      }).join('') + '<button class="bt p g">Confirmar inscrição</button><p class="d" style="margin-top:12px">Seus dados são usados pela SEMED apenas para a inscrição, a presença e o certificado desta formação.</p></form>');
+      }).join('') + '<button class="bt p g">Confirmar inscrição</button><p class="d" style="margin-top:12px">Seus dados são usados pela SEMED apenas para a inscrição, a presença e o certificado desta formação.</p></form>' + partilha('Chame os colegas'));
     }).catch(function (e) { falhou(e, 'inscrever'); });
   },
   meus: function () { if (eu.d) return mostrarMeus(); telaMeus(); },
@@ -58,14 +78,14 @@ var A = {
 function abrirJornada(id) {
   espera(); central('jornada', [id]).then(function (r) {
     if (!r.ok) throw new Error(r.error); jor = r; history.replaceState(null, '', '?jornada=' + encodeURIComponent(id));
-    tela((r.arteUrl ? '<img class="arte" src="' + esc(r.arteUrl) + '" alt="" onerror="this.remove()">' : '') + '<h1 style="margin-bottom:14px">' + esc(r.grupo) + '</h1><div class="cx"><label class="c" style="margin:0">Qual é a sua escola?<input id="esc" list="le" autocomplete="off" placeholder="Digite parte do nome e escolha" value="' + esc(minhaEscola) + '"></label><datalist id="le">' + r.escolas.map(function (e) { return '<option value="' + esc(e.nome) + '">'; }).join('') + '</datalist></div><div id="enc"></div>');
+    tela(hero({ id:id, nome:r.grupo, grupo:r.grupo, arteUrl:r.arteUrl }, r.arteUrl, null, r.encontros.some(function (x) { return x.aberta && !x.lotada; }) ? '' : 'INSCRIÇÕES ENCERRADAS', r.encontros.length) + '<div class="cx fi"><label class="c" style="margin:0">Qual é a sua escola?<input id="esc" list="le" autocomplete="off" placeholder="Digite parte do nome e escolha" value="' + esc(minhaEscola) + '"></label><datalist id="le">' + r.escolas.map(function (e) { return '<option value="' + esc(e.nome) + '">'; }).join('') + '</datalist></div><div id="enc"></div>' + partilha('Chame os colegas'));
     mostrarEncontros();
   }).catch(function (e) { falhou(e, 'jornada'); });
 }
 function mostrarEncontros(todos) {
   var e = jor.escolas.find(function (x) { return x.nome === $('esc').value.trim(); }), hoje = agora().slice(0, 10); minhaEscola = e ? e.nome : ''; if (!e && !todos) { $('enc').innerHTML = '<button class="bt g" data-a="todosEncontros">Não sou de escola, ou não achei a minha</button>'; return; }
   var meus = e && e.polo ? jor.encontros.filter(function (x) { return x.polos.indexOf(e.polo) >= 0; }) : [], resto = jor.encontros.filter(function (x) { return meus.indexOf(x) < 0; });
-  function card(x) { return '<div class="cx">' + evento(x) + (x.polos.length ? '<p class="d" style="margin-top:4px">Polos: ' + x.polos.map(esc).join(', ') + '</p>' : '') + (x.aberta && !x.lotada ? '<button class="bt p g" style="margin-top:12px" data-a="irEncontro" data-v="' + esc(x.id) + '">Fazer inscrição</button>' : '<p class="av" style="margin:10px 0 0">' + ((x.dataFim || x.dataInicio) < hoje ? 'Este encontro já aconteceu.' : x.lotada ? 'As vagas acabaram.' : 'As inscrições deste encontro estão fechadas.') + '</p>') + '</div>'; }
+  function card(x) { return '<div class="cx ev">' + selo(x) + '<div>' + evento(x) + (x.polos.length ? '<p class="d" style="margin-top:4px">Polos: ' + x.polos.map(esc).join(', ') + '</p>' : '') + (x.aberta && !x.lotada ? '<button class="bt p g" style="margin-top:12px" data-a="irEncontro" data-v="' + esc(x.id) + '">Fazer inscrição</button>' : '<p class="av" style="margin:10px 0 0">' + ((x.dataFim || x.dataInicio) < hoje ? 'Este encontro já aconteceu.' : x.lotada ? 'As vagas acabaram.' : 'As inscrições deste encontro estão fechadas.') + '</p>') + '</div></div>'; }
   $('enc').innerHTML = meus.length && !todos ? '<h2>Encontro do polo ' + esc(e.polo) + '</h2>' + meus.map(card).join('') + (resto.length ? '<button class="bt g" data-a="todosEncontros">Preciso ir em outro encontro</button>' : '') : (e && !meus.length ? '<p class="av a">Esta escola ainda não está ligada a um encontro. Escolha abaixo.</p>' : '') + '<h2>Todos os encontros</h2>' + jor.encontros.map(card).join('');
 }
 function telaMeus(m) { tela('<h1 style="margin-bottom:14px">Minhas formações</h1><form class="cx" data-f="meus">' + (m || '') + '<label class="c">CPF<input name="cpf" inputmode="numeric" required placeholder="000.000.000-00" value="' + esc(fmtCpf(eu.cpf)) + '"></label><label class="c">E-mail usado na inscrição<input name="email" type="email" required autocapitalize="none" autocomplete="email" value="' + esc(eu.email) + '"></label><button class="bt p g">Entrar</button></form><p class="d centro">Não lembra o e-mail? Procure a equipe da SEMED.</p>'); }
@@ -122,7 +142,7 @@ var F = {
       if (!r.ok) throw new Error(r.error); var cpf = o.cpf.replace(/\D/g, '');
       eu = { cpf:cpf, email:o.email || '' };
       if (passe && passe.fid === ins.formacao.id && !r.pendente) { aviso('Inscrição feita. Confirmando a presença…'); return confirmar(cpf, false); }   // veio do QR do telão
-      tela('<div class="cx centro"><p class="grande">' + fa('circle-check') + '</p><h1>Inscrição feita</h1><p style="margin:8px 0">' + esc(ins.formacao.nome) + '<br>' + periodo(ins.formacao) + '</p><p class="d">Código: ' + esc(r.id) + '</p>' + (o.email ? '<button class="bt p g" style="margin-top:14px" data-a="atualizar">' + fa('qrcode') + ' Ver meu QR de presença</button>' : '') + '</div>');
+      tela('<div class="cx centro"><p class="grande">' + fa('circle-check') + '</p><h1>Inscrição feita</h1><p style="margin:8px 0">' + esc(ins.formacao.nome) + '<br>' + periodo(ins.formacao) + '</p><p class="d">Código: ' + esc(r.id) + '</p>' + (o.email ? '<button class="bt p g" style="margin-top:14px" data-a="atualizar">' + fa('qrcode') + ' Ver meu QR de presença</button>' : '') + '</div>' + (AT ? partilha('Chame os colegas') : ''));
     }).catch(function (e) { ocupar(f, false); aviso(e.message, true); });
   },
   meus: function (f, o) { if (!cpfOk(o.cpf)) return aviso('CPF inválido. Confira os números.', true); eu = {}; buscar(o.cpf.replace(/\D/g, ''), o.email.toLowerCase()); },
