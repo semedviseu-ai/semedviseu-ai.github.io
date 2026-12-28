@@ -34,3 +34,7 @@ Aplicativo do Controle de Veículo: https://semedviseu-ai.github.io/veiculos/
 ## Pasta formacoes
 Sistema de Formações: https://semedviseu-ai.github.io/formacoes/ (portal do servidor), `equipe.html` (presença) e `painel.html` (gestão).
 É independente dos diários. O endereço da central fica em `formacoes/config.js`. Ao publicar versão nova, mude `VERSAO` em `formacoes/sw.js`.
+
+## Pasta arquivo
+Sistema do Setor de Arquivo: https://semedviseu-ai.github.io/arquivo/ (busca, caixas, pedidos e digitalização).
+É independente dos diários. O endereço da central fica em `arquivo/config.js`. Ao publicar versão nova, mude `VERSAO` em `arquivo/sw.js`.
