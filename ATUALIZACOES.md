@@ -2,6 +2,12 @@
 
 Toda conversa anota aqui ao terminar. Regras em `CLAUDE.md`.
 
+## 28/12/2026 19:59 · portal dos diários 1.4.1 e proteção contra clique repetido nos diários
+- Nos seis diários e no Diagnóstico do Ciclo (cada um no seu repositório): o botão fica travado até a central responder, pedido igual em andamento não vai de novo, clique duplo rápido vale por um e o pedido sem resposta é solto em 3 minutos. O bloco fica logo antes de `App.iniciar()` no `index.html`.
+- Versões: EI 1.12.4, Ciclo 1.12.1, 4º/5º 1.8.1, 6º–9º 1.5.1, EJA 1ª/2ª 1.2.1, EJA 3ª/4ª 1.1.1, Diagnóstico do Ciclo 1.4.1.
+- Em `diario.html`, a tecla Enter não repete a busca do código enquanto uma está em andamento.
+- **Não desfazer.** O Apps Script não mudou.
+
 ## 28/12/2026 17:48 · estoque 1.0.0 (novo)
 - Novo aplicativo Controle de Estoque em `estoque/`: entrada pelo XML da nota fiscal, vários depósitos, entregas com recibo, pedidos das escolas, patrimônio com etiqueta, contagem e relatórios. Funciona sem internet.
 - Central: Apps Script 2.0, que grava nas abas `EST_` da planilha do estoque. As abas antigas ficam como estavam (só tinham teste).

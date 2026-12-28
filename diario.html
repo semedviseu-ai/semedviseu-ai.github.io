@@ -72,7 +72,7 @@ li small{color:var(--mut)}
   <p class="rodape">Escolas e técnicos: <a href="monitoramento/">Monitoramento Escolar</a><br><span id="ver"></span></p>
 </main>
 <script>
-const VERSAO = '1.4.0';
+const VERSAO = '1.4.1';
 const URL_CENTRAL = 'https://script.google.com/macros/s/AKfycbwWKGQA3d97Cjx8nGysDag8VgatVOI5wv9RW7K3mxKoeiEboEWoJEZEMzocmrs3el6V/exec';
 const ETAPAS = [
   { prefixo:'EI', url:'diario-ei/', chave:'diarioEI.v1', acao:'abrirTurmaDiario', nome:'Educação Infantil' },
@@ -99,6 +99,7 @@ async function existe(e, codigo){
   }catch(x){ if(!navigator.onLine) throw x; return false; }
 }
 async function entrar(){
+  if($('#ok').disabled) return;   // já está procurando: não repete o pedido
   const m = $('#msg'); m.className='msg'; const r = ler($('#cod').value);
   if(!r){ m.className='msg erro'; m.textContent='Digite as 6 letras e números do código.'; return; }
   if(r.e){ ir(r.e, r.codigo); return; }
