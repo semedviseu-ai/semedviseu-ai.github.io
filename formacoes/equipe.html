@@ -14,13 +14,13 @@
 .gente .tag{flex:none;margin-top:4px}.gente .tag i{font-size:13px;color:inherit}
 .tur{display:flex;gap:7px;overflow-x:auto;padding-bottom:6px;margin-bottom:8px}.tur button{white-space:nowrap;border:2px solid var(--borda);background:#fff;border-radius:10px;min-height:46px;padding:0 14px;font-weight:700}.tur .on{border-color:var(--verde);background:var(--claro);color:#0f5a2a}
 .conta{font:700 30px Sora;color:var(--esc)}.conta small{font:400 15px 'DM Sans';color:var(--fraco)}
-@media(max-width:480px){.topo img{display:none}}.topo button{white-space:nowrap}
+.topo button{white-space:nowrap}
 #busca{width:100%;min-height:52px;border:1px solid #93a496;border-radius:12px;padding:10px 14px;margin:10px 0;font-size:17px}
 .tr{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 #telao{position:fixed;inset:0;background:#fff;z-index:50;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:2vh 4vw}#telao h1{font-size:clamp(20px,3.4vw,46px)}#telao p{font-size:clamp(16px,2.2vw,30px);margin-top:.6vh}#telao .q{width:min(62vh,82vw);margin:1vh 0}#telao .q svg{width:100%;height:auto;display:block}#telao button{position:absolute;top:12px;right:12px}
 #cam video{width:100%;border-radius:12px;background:#000;max-height:55vh;object-fit:cover}
 </style>
-<header class="topo"><div><img src="logo.png" alt="SEMED Viseu"><b>Presença</b><button id="sinc" data-a="sinc" hidden></button><a href="./" aria-label="Início"><i class="fa-solid fa-house"></i></a></div></header>
+<header class="topo"><div><span class="lg"><img src="logo.png" alt="SEMED Viseu"></span><b>Presença</b><button id="sinc" data-a="sinc" hidden></button><a href="./" aria-label="Início"><i class="fa-solid fa-house"></i></a></div></header>
 <main id="tela"></main>
 <dialog id="dlg"></dialog>
 <script src="config.js"></script><script src="qrcode.js"></script><script src="jsqr.js"></script><script src="comum.js"></script>
