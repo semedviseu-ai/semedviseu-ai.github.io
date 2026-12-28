@@ -42,3 +42,7 @@ Sistema do Setor de Arquivo: https://semedviseu-ai.github.io/arquivo/ (busca, ca
 
 ## Pasta apps
 Página para instalar todos os aplicativos da SEMED: https://semedviseu-ai.github.io/apps/
+
+## Pasta estoque
+Controle de Estoque: https://semedviseu-ai.github.io/estoque/ (notas fiscais, entregas, pedidos e patrimônio).
+É independente dos diários. O endereço da central fica em `estoque/config.js`. Ao publicar versão nova, mude `VERSAO` em `estoque/sw.js`.

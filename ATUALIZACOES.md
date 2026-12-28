@@ -2,6 +2,12 @@
 
 Toda conversa anota aqui ao terminar. Regras em `CLAUDE.md`.
 
+## 28/12/2026 17:48 · estoque 1.0.0 (novo)
+- Novo aplicativo Controle de Estoque em `estoque/`: entrada pelo XML da nota fiscal, vários depósitos, entregas com recibo, pedidos das escolas, patrimônio com etiqueta, contagem e relatórios. Funciona sem internet.
+- Central: Apps Script 2.0, que grava nas abas `EST_` da planilha do estoque. As abas antigas ficam como estavam (só tinham teste).
+- **Falta ligar:** `URL_CENTRAL` em `estoque/config.js` está vazio até o Robson implantar o código. Ao preencher, subir `VERSAO` em `estoque/sw.js`.
+- O saldo é a soma dos movimentos. **Não desfazer:** nunca gravar saldo direto nem apagar linha de `EST_Movimentos`; corrigir com estorno ou contagem.
+
 ## 28/12/2026 17:40 · formacoes 1.4.0
 - Cabeçalho igual ao dos outros sistemas (logo no canto esquerdo, largura toda) no portal, na presença e no painel, inclusive na entrada.
 - Página de inscrição redesenhada, com botões para compartilhar; `capa.jpg` é a prévia do link no WhatsApp e no Facebook.
