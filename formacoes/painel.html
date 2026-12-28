@@ -355,6 +355,7 @@ table { border-collapse: collapse; }
 .qr-modal-img-wrap img { width: 100%; height: 100%; object-fit: contain; }
 
 /* ── RESPONSIVE ── */
+#modal-confirm{z-index:1200}
 .sala-ln{display:flex;flex-wrap:wrap;gap:6px;align-items:center;padding:8px;border:1px dashed var(--border);border-radius:8px;margin-top:6px}
 .sala-ln input{flex:1 1 170px;min-height:36px;border:1px solid var(--border);border-radius:6px;padding:6px 10px;font-size:13px}
 .cargo-preset-btn.on{background:var(--green-lt);border-color:var(--green);color:var(--green)}
@@ -777,12 +778,7 @@ table { border-collapse: collapse; }
         <div class="fg"><label style="display:flex;align-items:center;gap:8px;cursor:pointer;text-transform:none;font-size:13px;font-weight:600;letter-spacing:0"><input type="checkbox" id="mf-exibir-vagas" style="width:18px;height:18px;accent-color:var(--blue2)"> Exibir contador de vagas</label><div class="hint">Mostra vagas restantes no formulário.</div></div>
         <div class="fg"><label style="display:flex;align-items:center;gap:8px;cursor:pointer;text-transform:none;font-size:13px;font-weight:600;letter-spacing:0"><input type="checkbox" id="mf-aprovar-manual" style="width:18px;height:18px;accent-color:var(--blue2)"> Exigir aprovação manual</label><div class="hint">Desmarcado = inscrição aprovada automaticamente.</div></div>
       </div>
-      <div class="fg">
-        <label>Arte / Banner do Evento (URL da imagem)</label>
-        <input type="url" id="mf-arte-url" placeholder="https://lh3.googleusercontent.com/d/..." oninput="previewArte()">
-        <div class="hint">Cole a URL de uma imagem do Google Drive. Tamanho recomendado: 600 × 220 px.</div>
-        <div class="arte-preview-wrap"><img id="mf-arte-preview" class="arte-preview-img" alt="Preview" onerror="this.classList.remove('visible')"></div>
-      </div>
+      <div class="fg"><label>Arte da inscrição e dos e-mails (opcional)</label><input type="hidden" id="mf-arte-url"><div class="banner-up" data-alvo="mf-arte-url"></div><div class="hint">Imagem deitada, de preferência 1200 × 400. Sem arte, entra o brasão com a logo do governo.</div></div>
       <div class="fg">
         <label>Cargos / Funções disponíveis no formulário</label>
         <div class="cargo-tags-wrap" id="cargo-tags-wrap" onclick="focusCargoInput()">
@@ -931,6 +927,7 @@ table { border-collapse: collapse; }
     <div class="fg"><label for="fp-nome">Nome do encontro *</label><input type="text" id="fp-nome" placeholder="ex: Encontro da Educação Especial: PEI na prática"></div>
     <div class="form-grid"><div class="fg"><label for="fp-pasta">Pasta responsável *</label><input type="text" id="fp-pasta" list="lista-pastas"></div><div class="fg"><label for="fp-local">Local</label><input type="text" id="fp-local"></div></div>
     <div class="form-grid"><div class="fg"><label for="fp-data">Data *</label><input type="date" id="fp-data"></div><div class="fg"><label for="fp-ch">Carga horária (horas) *</label><input type="number" id="fp-ch" min="1" max="24" value="4"></div></div>
+    <div class="fg"><label>Arte da inscrição e dos e-mails (opcional)</label><input type="hidden" id="fp-arte"><div class="banner-up" data-alvo="fp-arte"></div><div class="hint">Imagem deitada, de preferência 1200 × 400. Sem arte, entra o brasão com a logo do governo.</div></div>
     <div class="fg"><label for="fp-modelo">Arte do certificado</label><select id="fp-modelo"></select><div class="hint">Escolha um encontro anterior da pasta para repetir a mesma arte.</div></div>
   </div>
   <div class="modal-foot"><button class="btn btn-secondary" onclick="closeModal('modal-pontual')">Cancelar</button><button class="btn btn-primary" id="fp-btn" onclick="salvarPontual()"><i class="fa-solid fa-floppy-disk"></i> Salvar</button></div>
@@ -942,6 +939,7 @@ table { border-collapse: collapse; }
     <p class="alert alert-info">Preencha uma vez e o sistema cria todos os encontros, com um link só de inscrição e a mesma arte de certificado.</p>
     <div class="form-grid"><div class="fg"><label for="jo-nome">Nome que sai no certificado *</label><input type="text" id="jo-nome" placeholder="ex: Jornada Pedagógica 2027"></div><div class="fg"><label for="jo-pasta">Pasta ou setor responsável</label><input type="text" id="jo-pasta" list="lista-pastas"></div></div>
     <div class="form-grid"><div class="fg"><label for="jo-ch">Horas de cada turno *</label><input type="number" id="jo-ch" min="1" max="12" value="4"><div class="hint">Cada dia tem manhã e tarde.</div></div><div class="fg"><label for="jo-salas">Salas por pasta, uma por linha</label><textarea id="jo-salas" rows="6"></textarea><div class="hint">A primeira manhã é o grupão. Nos outros turnos, cada pasta tem o próprio QR. Deixe vazio para não dividir.</div></div></div>
+    <div class="fg"><label>Arte da inscrição e dos e-mails (opcional)</label><input type="hidden" id="jo-arte"><div class="banner-up" data-alvo="jo-arte"></div><div class="hint">Imagem deitada, de preferência 1200 × 400. Sem arte, entra o brasão com a logo do governo.</div></div>
     <p style="font-weight:700;margin:6px 0 8px">Encontros</p><div id="jo-enc"></div>
     <button type="button" class="btn btn-secondary btn-sm" onclick="maisEncontro()"><i class="fa-solid fa-plus"></i> Adicionar encontro</button>
     <p id="jo-falta" class="hint" role="status" style="margin-top:12px"></p>
@@ -954,7 +952,7 @@ table { border-collapse: collapse; }
   <div class="modal-body">
     <label class="arte-drop"><i class="fa-solid fa-image" style="font-size:26px;color:var(--green)"></i><br><b>1. Escolher a arte (PNG ou JPG)</b><br><span style="color:var(--muted)">A4 deitado, 29,7 × 21 cm. Deixe livre o lugar do nome, do texto, da data e do QR.</span><input type="file" id="ar-arq" accept="image/png,image/jpeg" style="position:absolute;opacity:0;width:1px;height:1px" onchange="mandarArte(this)"></label>
     <p id="ar-msg" class="alert" role="status" style="display:none;margin:12px 0 0"></p>
-    <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:14px"><button class="btn btn-primary" id="ar-previa" onclick="verPrevia()"><i class="fa-solid fa-eye"></i> 2. Ver prévia</button><a class="btn btn-secondary" id="ar-link" target="_blank" rel="noopener" style="pointer-events:none;opacity:.5"><i class="fa-solid fa-arrow-up-right-from-square"></i> 3. Ajustar textos no Google Apresentações</a></div>
+    <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:14px"><button class="btn btn-primary" id="ar-previa" onclick="verPrevia()"><i class="fa-solid fa-eye"></i> 2. Ver prévia</button><a class="btn btn-secondary" id="ar-link" target="_blank" rel="noopener" style="pointer-events:none;opacity:.5"><i class="fa-solid fa-arrow-up-right-from-square"></i> 3. Ajustar textos no Google Apresentações</a><button class="btn btn-secondary" onclick="artePadrao()"><i class="fa-solid fa-rotate-left"></i> Usar a arte padrão</button></div>
     <p class="hint" style="margin-top:8px">O passo 3 só é preciso se o texto ficar fora do lugar. Abra com a conta semedviseu e não mude o que está entre chaves.</p>
     <div id="arte-ver"></div>
     <div id="ar-refazer" class="alert alert-warn" style="display:none;margin-top:14px;flex-wrap:wrap"><span style="flex:1 1 240px"></span><button class="btn btn-secondary btn-sm" onclick="refazerCerts(ARTE)">Refazer com a arte nova</button></div>
@@ -1308,10 +1306,7 @@ function openModalFormacao(f) {
   document.getElementById('mf-insc-inicio').value = isEdit ? String(f.dataInscricaoInicio || '').substring(0, 10) : '';
   document.getElementById('mf-insc-fim').value    = isEdit ? String(f.dataInscricaoFim    || '').substring(0, 10) : '';
   var arteUrl = isEdit ? (f.arteUrl || '') : '';
-  document.getElementById('mf-arte-url').value = arteUrl;
-  var prevImg = document.getElementById('mf-arte-preview');
-  if (arteUrl) { prevImg.src = arteUrl; prevImg.classList.add('visible'); }
-  else { prevImg.classList.remove('visible'); }
+  document.getElementById('mf-arte-url').value = arteUrl; pintaBanner('mf-arte-url');
   var cargos = [];
   if (isEdit && f.listaCargos) { try { cargos = JSON.parse(f.listaCargos); } catch(e) {} }
   initCargoEditor(cargos);
@@ -1350,7 +1345,7 @@ function ajustarCampos(fid, rotulo, opcoes) {
   }).getCamposFormulario(fid);
 }
 function salvarFormacao() {
-  if (_busy) return;
+  if (_busy) return; if (_enviandoBanner) return toast('Espere a arte terminar de enviar.', 'err');
   _busy = true;
   var id      = document.getElementById('mf-id').value;
   var nome    = document.getElementById('mf-nome').value.trim();
@@ -1513,7 +1508,23 @@ function focusSecInput() { document.getElementById('sec-tag-input').focus(); }
 function secKeydown(e) { if (e.key === 'Enter' || e.key === ',') { e.preventDefault(); addSecTag(e.target.value); } else if (e.key === 'Backspace' && e.target.value === '' && _secList.length > 0) removeSecTag(_secList.length - 1); }
 
 // ─── ARTE PREVIEW ────────────────────────────────────────
-function previewArte() { var url = document.getElementById('mf-arte-url').value.trim(); var img = document.getElementById('mf-arte-preview'); if (url) { img.src = url; img.classList.add('visible'); } else { img.classList.remove('visible'); } }
+function pintaBanner(id) {
+  var u = document.getElementById(id).value, c = document.querySelector('[data-alvo="' + id + '"]');
+  c.innerHTML = '<img src="' + esc(u || 'arte-inscricao.png') + '" alt="" style="display:block;width:100%;max-width:420px;border:1px solid var(--border);border-radius:10px;margin-bottom:8px"><label class="btn btn-secondary btn-sm" style="display:inline-flex;width:auto;cursor:pointer;text-transform:none;letter-spacing:0"><i class="fa-solid fa-image"></i> ' + (u ? 'Trocar a arte' : 'Usar outra arte') + '<input type="file" accept="image/png,image/jpeg" style="position:absolute;opacity:0;width:1px;height:1px" onchange="mandarBanner(this,\'' + id + '\')"></label>' + (u ? ' <button type="button" class="btn btn-secondary btn-sm" onclick="document.getElementById(\'' + id + '\').value=\'\';pintaBanner(\'' + id + '\')">Voltar para o padrão</button>' : '');
+}
+function mandarBanner(inp, id) {
+  var a = inp.files[0]; if (!a) return; var u = URL.createObjectURL(a), im = new Image(), b = inp.parentNode;
+  im.onerror = function() { URL.revokeObjectURL(u); toast('Este arquivo não abriu como imagem. Use PNG ou JPG.', 'err'); };
+  im.onload = function() {
+    URL.revokeObjectURL(u); var w = im.naturalWidth, h = im.naturalHeight; if (w < h * 1.5) return toast('Use uma imagem deitada, de preferência 1200 × 400.', 'err');
+    var c = document.createElement('canvas'), z = Math.min(1, 1200 / w), x; c.width = Math.round(w * z); c.height = Math.round(h * z); x = c.getContext('2d'); x.fillStyle = '#fff'; x.fillRect(0, 0, c.width, c.height); x.imageSmoothingQuality = 'high'; x.drawImage(im, 0, 0, c.width, c.height);
+    b.lastChild.disabled = true; b.firstElementChild.className = 'fa-solid fa-circle-notch fa-spin'; b.childNodes[1].textContent = ' Enviando…'; _enviandoBanner++;
+    var fim = function() { _enviandoBanner--; pintaBanner(id); };
+    google.script.run.withSuccessHandler(function(r) { if (r.ok) document.getElementById(id).value = r.url; else toast(r.error, 'err'); fim(); }).withFailureHandler(function(e) { toast(e, 'err'); fim(); }).enviarBanner(c.toDataURL('image/jpeg', 0.9).split(',')[1]);
+  };
+  im.src = u;
+}
+var _enviandoBanner = 0;
 
 // ─── INSCRIÇÕES ──────────────────────────────────────────
 function carregarInscricoes() {
@@ -2078,6 +2089,11 @@ function mandarArte(inp) {
   };
   im.src = u;
 }
+function artePadrao() {
+  var fid = ARTE; confirm2('Usar a arte padrão', 'A arte atual deste certificado será trocada pela arte da SEMED, com o brasão e a logo do governo.', function () {
+    msgArte('Trocando a arte… pode levar meio minuto.'); google.script.run.withSuccessHandler(function (r) { if (!r.ok) return msgArte(r.error, 'red'); msgArte('Arte padrão colocada. Veja a prévia para conferir.', 'ok'); modeloVeio(fid, r); el('arte-ver').innerHTML = ''; }).withFailureHandler(function (e) { msgArte(e, 'red'); }).enviarArte(fid, 'padrao');
+  });
+}
 function verPrevia() {
   var b = el('ar-previa'), fid = ARTE, t = b.innerHTML; b.disabled = true; b.innerHTML = '<i class="fa-solid fa-circle-notch fa-spin"></i> Montando a prévia…';
   central('previaCertificado', [fid], acesso.token).then(function (r) {
@@ -2103,7 +2119,7 @@ function duplicarFormacao(id) {
   ['mf-data-inicio', 'mf-data-fim', 'mf-insc-inicio', 'mf-insc-fim'].forEach(function (x) { el(x).value = ''; });
   _turnosList.forEach(function (t, i) { t.id = 'T' + Date.now() + i; t.nome = t.nome.replace(/^\S+ \d\d\/\d\d — /, ''); (t.salas || []).forEach(function (s) { s.id = novaSala().id; }); }); renderTurnosLista(); el('mf-nome').focus(); toast('Mude o nome, as datas e confira os turnos.', 'inf');
 }
-function abrirJornada() { el('jo-nome').value = el('jo-pasta').value = ''; el('jo-ch').value = 4; el('jo-salas').value = PASTAS.join('\n'); _enc = []; for (var i = 0; i < 5; i++) _enc.push({ ini: '', fim: '', local: '', polos: [] }); pintaEnc(); openModal('modal-jornada'); }
+function abrirJornada() { el('jo-arte').value = ''; pintaBanner('jo-arte'); el('jo-nome').value = el('jo-pasta').value = ''; el('jo-ch').value = 4; el('jo-salas').value = PASTAS.join('\n'); _enc = []; for (var i = 0; i < 5; i++) _enc.push({ ini: '', fim: '', local: '', polos: [] }); pintaEnc(); openModal('modal-jornada'); }
 function maisEncontro() { _enc.push({ ini: '', fim: '', local: '', polos: [] }); pintaEnc(); }
 function pintaEnc() {
   el('jo-enc').innerHTML = _enc.map(function (e, i) { return '<fieldset style="border:1px solid var(--border);border-radius:10px;padding:10px 12px;margin-bottom:10px;min-width:0"><legend style="font-weight:700;font-size:13px;padding:0 6px">' + (i + 1) + 'º encontro</legend><div class="form-grid-3"><div class="fg"><label>Primeiro dia</label><input type="date" id="je-i' + i + '" value="' + e.ini + '" onchange="diaEnc(' + i + ',this.value)"></div><div class="fg"><label>Último dia</label><input type="date" id="je-f' + i + '" value="' + e.fim + '" onchange="_enc[' + i + '].fim=this.value"></div><div class="fg"><label>Local</label><input type="text" value="' + esc(e.local) + '" oninput="_enc[' + i + '].local=this.value"></div></div><p style="font-size:12px;color:var(--muted);margin-bottom:6px">Polos deste encontro (pode marcar vários)</p><div style="display:flex;gap:8px;align-items:flex-end"><div id="je-p' + i + '" style="display:flex;flex-wrap:wrap;gap:6px;flex:1"></div>' + (_enc.length > 1 ? '<button type="button" class="btn btn-danger btn-sm" aria-label="Remover o ' + (i + 1) + 'º encontro" onclick="_enc.splice(' + i + ',1);pintaEnc()"><i class="fa-solid fa-trash"></i></button>' : '') + '</div></fieldset>'; }).join('');
@@ -2113,6 +2129,7 @@ function somaDia(d, n) { var x = new Date(d + 'T12:00:00Z'); x.setUTCDate(x.getU
 function diaEnc(i, v) { _enc[i].ini = v; if (v && (!_enc[i].fim || _enc[i].fim < v)) { _enc[i].fim = somaDia(v, 1); el('je-f' + i).value = _enc[i].fim; } }
 function faltaPolo() { var f = POLOS.filter(function (p) { return !_enc.some(function (e) { return e.polos.indexOf(p) >= 0; }); }), r = POLOS.filter(function (p) { return _enc.filter(function (e) { return e.polos.indexOf(p) >= 0; }).length > 1; }); el('jo-falta').textContent = (f.length ? 'Polos ainda sem encontro: ' + f.join(', ') + '.' : 'Todos os polos têm encontro.') + (r.length ? ' Em mais de um encontro: ' + r.join(', ') + '.' : ''); }
 function salvarJornada() {
+  if (_enviandoBanner) return toast('Espere a arte terminar de enviar.', 'err');
   var n = el('jo-nome').value.trim(), ch = Number(el('jo-ch').value), nomes = el('jo-salas').value.split('\n').map(function (x) { return x.trim(); }).filter(Boolean), l = _enc.filter(function (e) { return e.ini; });
   if (!n || !(ch > 0)) return toast('Informe o nome da jornada e as horas de cada turno.', 'err'); if (!l.length) return toast('Informe a data de pelo menos um encontro.', 'err');
   if (l.some(function (e) { return !e.fim || e.fim < e.ini || somaDia(e.ini, 9) < e.fim; })) return toast('Confira as datas: cada encontro pode ter até 10 dias.', 'err');
@@ -2123,18 +2140,20 @@ function salvarJornada() {
     if (i >= l.length) return fim(); b.innerHTML = '<i class="fa-solid fa-circle-notch fa-spin"></i> Criando ' + (i + 1) + ' de ' + l.length + '…';
     var e = l[i], ts = [], k = 0; for (var d = e.ini; d <= e.fim; d = somaDia(d, 1)) ['Manhã', 'Tarde'].forEach(function (p) { var x = { id: 'T' + Date.now().toString(36) + i + 'x' + k, nome: d.slice(8) + '/' + d.slice(5, 7) + ' — ' + p, ch: ch }; if (k++ && nomes.length) x.salas = nomes.map(function (s) { return novaSala(s); }); ts.push(x); });
     google.script.run.withSuccessHandler(function (r) { if (!r.ok) return fim(r.error); feitos++; prim = prim || r.id; ajustarCampos(r.id, 'Escola ou setor', []); passo(i + 1); }).withFailureHandler(fim)
-      .addFormacao({ nome: n + ' — ' + (i + 1) + 'º encontro', grupo: n, polos: e.polos, pasta: el('jo-pasta').value.trim(), dataInicio: e.ini, dataFim: e.fim, local: e.local.trim(), vagas: 0, inscricoesAbertas: true, exibirVagas: false, aprovarManual: false, arteUrl: '', listaCargos: CARGOS_PRESET.slice(), dataInscricaoFim: e.fim, turnos: ts });
+      .addFormacao({ nome: n + ' — ' + (i + 1) + 'º encontro', grupo: n, polos: e.polos, pasta: el('jo-pasta').value.trim(), dataInicio: e.ini, dataFim: e.fim, local: e.local.trim(), vagas: 0, inscricoesAbertas: true, exibirVagas: false, aprovarManual: false, arteUrl: el('jo-arte').value, listaCargos: CARGOS_PRESET.slice(), dataInscricaoFim: e.fim, turnos: ts });
   })(0);
 }
 function abrirPontual() {
+  el('fp-arte').value = ''; pintaBanner('fp-arte');
   ['nome', 'pasta', 'local'].forEach(function (x) { el('fp-' + x).value = ''; }); el('fp-data').value = agora().slice(0, 10); el('fp-ch').value = 4;
   el('fp-modelo').innerHTML = '<option value="">Arte padrão da SEMED</option>' + S.formacoes.filter(function (f) { return f.templateDocId; }).reverse().map(function (f) { return '<option value="' + esc(f.id) + '">Igual a: ' + esc(f.nome) + ' (' + fmtDate(f.dataInicio) + ')</option>'; }).join(''); openModal('modal-pontual');
 }
 function salvarPontual() {
+  if (_enviandoBanner) return toast('Espere a arte terminar de enviar.', 'err');
   var n = el('fp-nome').value.trim(), p = el('fp-pasta').value.trim(), d = el('fp-data').value, ch = Number(el('fp-ch').value);
   if (!n || !p || !d || !(ch > 0)) return toast('Preencha nome, pasta, data e carga horária.', 'err'); lockBtn('fp-btn');
   google.script.run.withSuccessHandler(function (r) { unlockBtn('fp-btn'); if (!r.ok) return toast(r.error, 'err'); ajustarCampos(r.id, 'Escola ou setor', []); closeModal('modal-pontual'); loadInitData(); loadDashboard(); formacaoPronta(r.id, n); }).withFailureHandler(function (e) { unlockBtn('fp-btn'); toast(e, 'err'); })
-    .addFormacao({ nome: n, pasta: p, dataInicio: d, dataFim: d, local: el('fp-local').value.trim(), vagas: 0, inscricoesAbertas: true, exibirVagas: false, aprovarManual: false, arteUrl: '', listaCargos: CARGOS_PRESET.slice(), dataInscricaoFim: d, modeloDe: el('fp-modelo').value, turnos: [{ id: 'T' + Date.now(), nome: 'Encontro', ch: ch }] });
+    .addFormacao({ nome: n, pasta: p, dataInicio: d, dataFim: d, local: el('fp-local').value.trim(), vagas: 0, inscricoesAbertas: true, exibirVagas: false, aprovarManual: false, arteUrl: el('fp-arte').value, listaCargos: CARGOS_PRESET.slice(), dataInscricaoFim: d, modeloDe: el('fp-modelo').value, turnos: [{ id: 'T' + Date.now(), nome: 'Encontro', ch: ch }] });
 }
 function emitirLote() {
   var fid = S.formacaoAtiva || document.getElementById('cert-formacao-sel').value;

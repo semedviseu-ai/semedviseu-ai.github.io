@@ -16,7 +16,7 @@ var tAv; function aviso(t, erro) { var a = $('aviso'); if (!a) { a = document.cr
 function central(fn, args, token) {
   var c = new AbortController(), t = setTimeout(function () { c.abort(); }, 90000);
   return fetch(URL_CENTRAL, { method:'POST', body:JSON.stringify({ fn:fn, args:args || [], token:token }), headers:{ 'Content-Type':'text/plain;charset=utf-8' }, signal:c.signal }).then(function (r) { return r.text(); }, function () { throw new Error(navigator.onLine ? 'Não foi possível falar com a central agora. Tente de novo.' : 'Sem internet.'); })
-    .then(function (x) { try { var j = JSON.parse(x); if (j && j.error === 'Pedido desconhecido.') j.error = 'Esta função precisa da central 5.2. Atualize o Code.gs e o Api.gs no Apps Script.'; return j; } catch (e) { throw new Error('A central ainda não está pronta. Avise a SEMED.'); } }).finally(function () { clearTimeout(t); });
+    .then(function (x) { try { var j = JSON.parse(x); if (j && j.error === 'Pedido desconhecido.') j.error = 'Esta função precisa da central 5.3. Atualize o Code.gs e o Api.gs no Apps Script.'; return j; } catch (e) { throw new Error('A central ainda não está pronta. Avise a SEMED.'); } }).finally(function () { clearTimeout(t); });
 }
 function form(f) { var o = {}; new FormData(f).forEach(function (v, k) { o[k] = String(v).trim(); }); return o; }
 function ocupar(f, sim) { var b = f.querySelector('button:not([type=button])'); if (b) { if (sim) { b.dataset.t = b.innerHTML; b.innerHTML = fa('circle-notch fa-spin') + ' Aguarde…'; } else if (b.dataset.t) b.innerHTML = b.dataset.t; b.disabled = sim; } }
