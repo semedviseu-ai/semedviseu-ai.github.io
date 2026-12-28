@@ -13,7 +13,7 @@
 <main id="tela"></main>
 <script src="config.js"></script><script src="qrcode.js"></script><script src="comum.js"></script>
 <script>
-var CH = 'formacoes_eu', eu = ler(CH) || {}, ins = null, passe = null;
+var CH = 'formacoes_eu', eu = ler(CH) || {}, ins = null, passe = null, jor = null, minhaEscola = '', guardado = null;
 function tela(h, inicio) { $('tela').innerHTML = h; $('volta').hidden = !!inicio; scrollTo(0, 0); }
 function espera(t) { tela('<p class="vazio">' + fa('circle-notch fa-spin') + '<br>' + (t || 'Carregando…') + '</p>'); }
 function falhou(e, de) { tela('<div class="cx centro"><p class="av e">' + esc(e.message || e) + '</p><button class="bt p" data-a="' + de + '">Tentar de novo</button></div>'); }
@@ -27,7 +27,11 @@ var A = {
       btInstalar() + RODAPE + '<p class="rod" style="padding-top:0"><button class="bt" style="min-height:44px;font-weight:500;font-size:14.5px" data-a="equipe">' + fa('lock') + ' Área da equipe da SEMED</button></p>', true);
   },
   equipe: function () { tela('<h1 style="margin-bottom:6px">Área da equipe</h1><p class="d" style="margin-bottom:16px">' + fa('lock') + ' Só para quem tem usuário e senha da SEMED.</p><a class="cx op" href="equipe.html">' + fa('clipboard-check') + '<span><b style="color:var(--txt)">Marcar presença</b>No local do evento, com ou sem internet.</span></a><a class="cx op" href="painel.html">' + fa('gauge-high') + '<span><b style="color:var(--txt)">Painel de gestão</b>Formações, inscrições, certificados e relatórios.</span></a>'); },
-  abertas: function () { espera(); central('abertas').then(function (r) { if (!r.ok) throw new Error(r.error); tela('<h1 style="margin-bottom:14px">Inscrições abertas</h1>' + (r.formacoes.map(function (f) { return '<div class="cx">' + evento(f) + (f.inscFim ? '<p class="d">Inscrições até ' + br(f.inscFim) + '</p>' : '') + '<button class="bt p g" style="margin-top:12px" data-a="inscrever" data-v="' + esc(f.id) + '">Fazer inscrição</button></div>'; }).join('') || '<p class="cx vazio">Nenhuma formação com inscrição aberta agora.</p>')); }).catch(function (e) { falhou(e, 'abertas'); }); },
+  mudarEncontro: function () { F.inscrever(guardado[0], guardado[1], true); },
+  jornada: function (id) { abrirJornada(id || new URLSearchParams(location.search).get('jornada')); },
+  todosEncontros: function () { mostrarEncontros(true); },
+  irEncontro: function (id) { A.inscrever(id); },
+  abertas: function () { espera(); central('abertas').then(function (r) { if (!r.ok) throw new Error(r.error); var g = {}; tela('<h1 style="margin-bottom:14px">Inscrições abertas</h1>' + (r.formacoes.map(function (f) { if (f.grupo) { if (g[f.grupo]) return ''; g[f.grupo] = 1; var n = r.formacoes.filter(function (x) { return x.grupo === f.grupo; }).length; return '<div class="cx"><h3>' + esc(f.grupo) + '</h3><p class="d">' + n + (n > 1 ? ' encontros com inscrição aberta' : ' encontro com inscrição aberta') + ', divididos por polo</p><button class="bt p g" style="margin-top:12px" data-a="jornada" data-v="' + esc(f.id) + '">Achar o meu encontro</button></div>'; } return '<div class="cx">' + evento(f) + (f.inscFim ? '<p class="d">Inscrições até ' + br(f.inscFim) + '</p>' : '') + '<button class="bt p g" style="margin-top:12px" data-a="inscrever" data-v="' + esc(f.id) + '">Fazer inscrição</button></div>'; }).join('') || '<p class="cx vazio">Nenhuma formação com inscrição aberta agora.</p>')); }).catch(function (e) { falhou(e, 'abertas'); }); },
   inscrever: function (id) {
     id = id || (ins && ins.formacao.id) || new URLSearchParams(location.search).get('inscricao'); espera();
     central('dadosInscricao', [id]).then(function (r) {
@@ -35,8 +39,8 @@ var A = {
       var topo = (r.arteUrl ? '<img class="arte" src="' + esc(r.arteUrl) + '" alt="" onerror="this.remove()">' : '') + '<div class="cx">' + evento(r.formacao) + (r.vagas !== null ? '<p style="margin-top:6px"><span class="tag s">' + r.vagas + (r.vagas === 1 ? ' vaga restante' : ' vagas restantes') + '</span></p>' : '') + '</div>';
       if (!r.aberta || r.lotada) return tela(topo + '<p class="av">' + (r.lotada ? 'As vagas desta formação acabaram.' : 'As inscrições desta formação não estão abertas.') + '</p>');
       tela(topo + '<form class="cx" data-f="inscrever">' + r.campos.map(function (c) {
-        var q = c.obrigatorio ? ' required' : '', n = ' name="' + esc(c.key) + '"', v = c.key === 'cpf' ? fmtCpf(eu.cpf) : c.key === 'email' ? eu.email || '' : '', h = '';
-        if (c.tipo === 'select' && c.opcoes && c.opcoes.length) h = c.opcoes.length > 25 ? '<input' + n + q + ' list="l-' + esc(c.key) + '" autocomplete="off" placeholder="Digite parte do nome e escolha"><datalist id="l-' + esc(c.key) + '">' + c.opcoes.map(function (o) { return '<option value="' + esc(o) + '">'; }).join('') + '</datalist>' : '<select' + n + q + '><option value="">Escolha</option>' + c.opcoes.map(function (o) { return '<option>' + esc(o) + '</option>'; }).join('') + '</select>';
+        var q = c.obrigatorio ? ' required' : '', n = ' name="' + esc(c.key) + '"', v = c.key === 'cpf' ? fmtCpf(eu.cpf) : c.key === 'email' ? eu.email || '' : c.key === 'secretaria' || c.key === 'escola' ? minhaEscola : '', h = '';
+        if (c.tipo === 'select' && c.opcoes && c.opcoes.length) h = c.opcoes.length > 25 ? '<input' + n + q + ' list="l-' + esc(c.key) + '" autocomplete="off" value="' + (c.opcoes.indexOf(v) >= 0 ? esc(v) : '') + '" placeholder="Digite parte do nome e escolha"><datalist id="l-' + esc(c.key) + '">' + c.opcoes.map(function (o) { return '<option value="' + esc(o) + '">'; }).join('') + '</datalist>' : '<select' + n + q + '><option value="">Escolha</option>' + c.opcoes.map(function (o) { return '<option' + (v && o === v ? ' selected' : '') + '>' + esc(o) + '</option>'; }).join('') + '</select>';
         else h = '<input' + n + q + ' value="' + esc(v) + '" ' + (c.key === 'nome' ? 'data-maiusc="1" autocomplete="name" autocapitalize="characters"' : c.tipo === 'cpf' ? 'inputmode="numeric" placeholder="000.000.000-00"' : c.tipo === 'email' ? 'type="email" autocomplete="email" autocapitalize="none"' : c.tipo === 'tel' ? 'type="tel" autocomplete="tel"' : '') + '>';
         return '<label class="c">' + esc(c.label) + (c.obrigatorio ? '' : ' (opcional)') + h + (c.key === 'nome' ? '<small>Completo e sem abreviar: é o nome que sai no certificado.</small>' : c.key === 'email' ? '<small>Guarde este e-mail: ele abre seu QR de presença e seu certificado.</small>' : '') + '</label>';
       }).join('') + '<button class="bt p g">Confirmar inscrição</button><p class="d" style="margin-top:12px">Seus dados são usados pela SEMED apenas para a inscrição, a presença e o certificado desta formação.</p></form>');
@@ -47,10 +51,23 @@ var A = {
   trocar: function () { eu = {}; gravar(CH, null); telaMeus(); },
   baixar: function (id, b) { var t = b.innerHTML; b.disabled = true; b.innerHTML = fa('circle-notch fa-spin') + ' Preparando o certificado…'; pedirPdf('meuCertificado', [id, eu.cpf, eu.email]).then(function () { aviso('Certificado baixado.'); }).catch(function (e) { aviso(e.message, true); }).then(function () { b.disabled = false; b.innerHTML = t; }); },
   validar: function () { telaValidar(''); },
-  fico: function (v, b) { b.disabled = true; confirmar(passe.cpf, true).then(function () { b.disabled = false; }); },
   lerDeNovo: function () { tela('<div class="cx centro"><p class="grande">' + fa('qrcode') + '</p><h2>Leia de novo o QR do telão</h2><p>Abra a câmera do celular e aponte para o QR que está na tela do evento. Ele muda a cada 30 segundos.</p></div>'); },
   instalar: function () { if (instalador) instalador.prompt(); }
 };
+// Jornada em vários encontros: a escola leva ao encontro do polo dela, sem impedir a escolha de outro
+function abrirJornada(id) {
+  espera(); central('jornada', [id]).then(function (r) {
+    if (!r.ok) throw new Error(r.error); jor = r; history.replaceState(null, '', '?jornada=' + encodeURIComponent(id));
+    tela((r.arteUrl ? '<img class="arte" src="' + esc(r.arteUrl) + '" alt="" onerror="this.remove()">' : '') + '<h1 style="margin-bottom:14px">' + esc(r.grupo) + '</h1><div class="cx"><label class="c" style="margin:0">Qual é a sua escola?<input id="esc" list="le" autocomplete="off" placeholder="Digite parte do nome e escolha" value="' + esc(minhaEscola) + '"></label><datalist id="le">' + r.escolas.map(function (e) { return '<option value="' + esc(e.nome) + '">'; }).join('') + '</datalist></div><div id="enc"></div>');
+    mostrarEncontros();
+  }).catch(function (e) { falhou(e, 'jornada'); });
+}
+function mostrarEncontros(todos) {
+  var e = jor.escolas.find(function (x) { return x.nome === $('esc').value.trim(); }), hoje = agora().slice(0, 10); minhaEscola = e ? e.nome : ''; if (!e && !todos) { $('enc').innerHTML = '<button class="bt g" data-a="todosEncontros">Não sou de escola, ou não achei a minha</button>'; return; }
+  var meus = e && e.polo ? jor.encontros.filter(function (x) { return x.polos.indexOf(e.polo) >= 0; }) : [], resto = jor.encontros.filter(function (x) { return meus.indexOf(x) < 0; });
+  function card(x) { return '<div class="cx">' + evento(x) + (x.polos.length ? '<p class="d" style="margin-top:4px">Polos: ' + x.polos.map(esc).join(', ') + '</p>' : '') + (x.aberta && !x.lotada ? '<button class="bt p g" style="margin-top:12px" data-a="irEncontro" data-v="' + esc(x.id) + '">Fazer inscrição</button>' : '<p class="av" style="margin:10px 0 0">' + ((x.dataFim || x.dataInicio) < hoje ? 'Este encontro já aconteceu.' : x.lotada ? 'As vagas acabaram.' : 'As inscrições deste encontro estão fechadas.') + '</p>') + '</div>'; }
+  $('enc').innerHTML = meus.length && !todos ? '<h2>Encontro do polo ' + esc(e.polo) + '</h2>' + meus.map(card).join('') + (resto.length ? '<button class="bt g" data-a="todosEncontros">Preciso ir em outro encontro</button>' : '') : (e && !meus.length ? '<p class="av a">Esta escola ainda não está ligada a um encontro. Escolha abaixo.</p>' : '') + '<h2>Todos os encontros</h2>' + jor.encontros.map(card).join('');
+}
 function telaMeus(m) { tela('<h1 style="margin-bottom:14px">Minhas formações</h1><form class="cx" data-f="meus">' + (m || '') + '<label class="c">CPF<input name="cpf" inputmode="numeric" required placeholder="000.000.000-00" value="' + esc(fmtCpf(eu.cpf)) + '"></label><label class="c">E-mail usado na inscrição<input name="email" type="email" required autocapitalize="none" autocomplete="email" value="' + esc(eu.email) + '"></label><button class="bt p g">Entrar</button></form><p class="d centro">Não lembra o e-mail? Procure a equipe da SEMED.</p>'); }
 function buscar(cpf, email) {
   if (!eu.d) espera();
@@ -84,9 +101,10 @@ function checkin(c) {
 }
 function confirmar(cpf, mesmo, f) {
   return central('confirmarCheckin', [passe.passe, cpf, aparelho(), mesmo]).then(function (r) {
-    if (r.ok) return tela('<div class="cx centro"><p class="grande">' + fa('circle-check') + '</p><h1>' + (r.ja ? 'Sua presença já estava confirmada' : 'Presença confirmada') + '</h1><p style="margin-top:8px"><b>' + esc(r.nome) + '</b><br>' + esc(passe.nome) + '<br>' + esc(passe.turno.split(' · ')[0]) + (r.sala ? '<br>Sala: ' + esc(r.sala) : '') + '</p></div>');
+    var sua = r.suaSala || passe.sua; passe.sua = '';
+    if (r.ok) return tela('<div class="cx centro"><p class="grande">' + fa('circle-check') + '</p><h1>' + (r.mudou ? 'Você mudou de sala' : r.ja ? 'Sua presença já estava confirmada' : 'Presença confirmada') + '</h1><p style="margin-top:8px"><b>' + esc(r.nome) + '</b><br>' + esc(passe.nome) + '<br>' + esc(passe.turno.split(' · ')[0]) + (r.sala ? '<br>Sala: ' + esc(r.sala) : '') + (r.antes ? '<br><span class="d">Antes: ' + esc(r.antes) + '</span>' : '') + '</p></div>' + (sua && r.sala && sua !== r.sala ? '<p class="av a"><b>Só um aviso:</b> pelo seu cargo, a sala sugerida é ' + esc(sua) + '. Se quiser ir para lá, leia o QR daquela sala. Se vai ficar aqui, está tudo certo.</p>' : ''));
     if (r.vencido) { A.lerDeNovo(); return aviso(r.error, true); }
-    if (r.outraSala) { passe.cpf = cpf; return tela('<div class="cx"><h2 style="margin-top:0">Confira a sua sala</h2><p>Pelo seu cargo (' + esc(r.cargo) + '), a sua sala neste turno é <b>' + esc(r.outraSala) + '</b>.</p><p style="margin-top:8px">O QR que você leu é de <b>' + esc(passe.turno) + '</b>.</p><button class="bt p g" style="margin-top:16px" data-a="lerDeNovo">Vou para a minha sala</button><button class="bt g" style="margin-top:8px" data-a="fico">Vou ficar nesta sala</button></div>'); }
+    if (r.outraSala) { passe.sua = r.outraSala; return confirmar(cpf, true, f); }   // central 5.1
     if (f) ocupar(f, false); if (!r.naoEncontrado || !f) return aviso(r.error, true);
     var v = f.querySelector('.av'); if (v) v.remove();
     if (!eu.d) eu.cpf = String(cpf).replace(/\D/g, '');
@@ -94,12 +112,13 @@ function confirmar(cpf, mesmo, f) {
   }).catch(function (e) { if (f) ocupar(f, false); aviso(e.message, true); });
 }
 var F = {
-  inscrever: function (f, o) {
+  inscrever: function (f, o, trocar) {
     if (!cpfOk(o.cpf)) return aviso('CPF inválido. Confira os números.', true);
     if (o.nome && o.nome.split(/\s+/).length < 2) return aviso('Informe o nome completo.', true);
     var ruim = ins.campos.find(function (c) { return c.opcoes && c.opcoes.length > 25 && o[c.key] && c.opcoes.indexOf(o[c.key]) < 0; }); if (ruim) return aviso('Escolha uma opção da lista em “' + ruim.label + '”.', true);
     ocupar(f, true);
-    central('inscrever', [ins.formacao.id, o]).then(function (r) {
+    central('inscrever', [ins.formacao.id, o, trocar === true]).then(function (r) {
+      if (r.outro) { ocupar(f, false); guardado = [f, o]; var v = f.querySelector('.av'); if (v) v.remove(); f.insertAdjacentHTML('beforeend', '<div class="av" style="margin:14px 0 0"><b>Você já tem inscrição em outro encontro:</b><br>' + esc(r.outro.nome) + ', ' + periodo(r.outro) + (r.outro.local ? ', ' + esc(r.outro.local) : '') + '<button type="button" class="bt p g" style="margin-top:10px" data-a="mudarEncontro">Mudar para este encontro</button><button type="button" class="bt g" style="margin-top:8px" data-a="inicio">Ficar no que já estou</button></div>'); return; }
       if (!r.ok) throw new Error(r.error); var cpf = o.cpf.replace(/\D/g, '');
       eu = { cpf:cpf, email:o.email || '' };
       if (passe && passe.fid === ins.formacao.id && !r.pendente) { aviso('Inscrição feita. Confirmando a presença…'); return confirmar(cpf, false); }   // veio do QR do telão
@@ -111,8 +130,9 @@ var F = {
   checkin: function (f, o) { if (!cpfOk(o.cpf)) return aviso('CPF inválido. Confira os números.', true); ocupar(f, true); confirmar(o.cpf, false, f); }
 };
 document.addEventListener('click', function (e) { var b = e.target.closest('[data-a]'); if (b) A[b.dataset.a](b.dataset.v, b); });
+document.addEventListener('input', function (e) { if (e.target.id === 'esc') mostrarEncontros(); });
 document.addEventListener('submit', function (e) { e.preventDefault(); F[e.target.dataset.f](e.target, form(e.target)); });
-(function () { var q = new URLSearchParams(location.search); if (q.get('c')) checkin(q.get('c')); else if (q.get('validar')) conferir(q.get('validar')); else if (q.get('inscricao')) A.inscrever(q.get('inscricao')); else if (q.get('area') === 'meus') A.meus(); else A.inicio(); })();
+(function () { var q = new URLSearchParams(location.search); if (q.get('c')) checkin(q.get('c')); else if (q.get('validar')) conferir(q.get('validar')); else if (q.get('inscricao')) A.inscrever(q.get('inscricao')); else if (q.get('jornada')) A.jornada(q.get('jornada')); else if (q.get('area') === 'meus') A.meus(); else A.inicio(); })();
 </script>
 </body>
 </html>

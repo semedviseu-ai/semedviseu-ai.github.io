@@ -501,8 +501,9 @@ table { border-collapse: collapse; }
         <div class="card">
           <div class="card-head">
             <span class="card-head-title">Formações cadastradas</span>
-            <button class="btn btn-primary admin-only" style="display:none" onclick="openModalFormacao(null)"><i class="fa-solid fa-plus"></i> Nova Formação</button>
+            <span style="display:flex;flex-wrap:wrap;gap:8px"><button class="btn btn-primary admin-only" style="display:none" onclick="openModalFormacao(null)"><i class="fa-solid fa-plus"></i> Nova Formação</button>
             <button class="btn btn-secondary admin-only" style="display:none" onclick="abrirPontual()"><i class="fa-solid fa-bolt"></i> Formação pontual</button>
+            <button class="btn btn-secondary admin-only" style="display:none" onclick="abrirJornada()"><i class="fa-solid fa-layer-group"></i> Jornada em encontros</button></span>
           </div>
           <div class="card-body">
             <div class="toolbar">
@@ -668,7 +669,7 @@ table { border-collapse: collapse; }
         <div class="page-title"><i class="fa-solid fa-chart-column"></i> Relatórios</div>
         <div class="card" style="margin-bottom:16px"><div class="card-body">
           <div class="form-grid">
-            <div class="fg"><label>Relatório</label><select id="rel-tipo" onchange="mostrarRelatorio()"><option value="escola">Frequência por escola</option><option value="polo">Frequência por polo</option><option value="cargo">Frequência por cargo</option><option value="servidor">Carga horária por servidor</option><option value="sala">Presença por turno e sala</option><option value="pasta">Formações por pasta</option><option value="assinatura">Lista de assinatura</option></select></div>
+            <div class="fg"><label>Relatório</label><select id="rel-tipo" onchange="mostrarRelatorio()"><option value="escola">Frequência por escola</option><option value="polo">Frequência por polo</option><option value="cargo">Frequência por cargo</option><option value="servidor">Carga horária por servidor</option><option value="encontro">Frequência por encontro</option><option value="sala">Presença por turno e sala</option><option value="pasta">Formações por pasta</option><option value="assinatura">Lista de assinatura</option></select></div>
             <div class="fg"><label>Formação</label><select id="rel-formacao-sel" onchange="carregarRelatorio()"><option value="">Todas as formações</option></select></div>
             <div class="fg"><label>De</label><input type="date" id="rel-ini" onchange="carregarRelatorio()"></div>
             <div class="fg"><label>Até</label><input type="date" id="rel-fim" onchange="carregarRelatorio()"></div>
@@ -761,6 +762,8 @@ table { border-collapse: collapse; }
         <div class="fg"><label>Local</label><input type="text" id="mf-local" placeholder="ex: Auditório da SEMED"></div>
         <div class="fg"><label>Pasta ou setor responsável</label><input type="text" id="mf-pasta" list="lista-pastas" placeholder="ex: Educação Especial"></div>
       </div>
+      <div class="fg"><label>Faz parte de uma jornada? (opcional)</label><input type="text" id="mf-grupo" list="lista-grupos" placeholder="ex: Jornada Pedagógica 2027"><datalist id="lista-grupos"></datalist><div class="hint">Encontros com o mesmo nome de jornada usam a mesma arte, e esse nome sai no certificado.</div></div>
+      <div class="fg"><label>Polos deste encontro (opcional)</label><div id="mf-polos" style="display:flex;flex-wrap:wrap;gap:6px"></div></div>
       <div class="form-grid">
         <div class="fg"><label>Vagas (0 = sem limite)</label><input type="number" id="mf-vagas" value="0" min="0"><div class="hint">Deixe 0 para não limitar inscrições.</div></div>
         <div class="fg"><label>Status</label><select id="mf-status"><option value="Ativa">Ativa</option><option value="Encerrada">Encerrada</option></select></div>
@@ -931,6 +934,19 @@ table { border-collapse: collapse; }
     <div class="fg"><label for="fp-modelo">Arte do certificado</label><select id="fp-modelo"></select><div class="hint">Escolha um encontro anterior da pasta para repetir a mesma arte.</div></div>
   </div>
   <div class="modal-foot"><button class="btn btn-secondary" onclick="closeModal('modal-pontual')">Cancelar</button><button class="btn btn-primary" id="fp-btn" onclick="salvarPontual()"><i class="fa-solid fa-floppy-disk"></i> Salvar</button></div>
+</div></div>
+<!-- ══ JORNADA ══ -->
+<div class="modal-ov" id="modal-jornada"><div class="modal modal-lg">
+  <div class="modal-head"><div class="modal-head-icon"><i class="fa-solid fa-layer-group"></i></div><div class="modal-head-title">Jornada em encontros</div><button class="modal-close" aria-label="Fechar" onclick="closeModal('modal-jornada')"><i class="fa-solid fa-xmark"></i></button></div>
+  <div class="modal-body">
+    <p class="alert alert-info">Preencha uma vez e o sistema cria todos os encontros, com um link só de inscrição e a mesma arte de certificado.</p>
+    <div class="form-grid"><div class="fg"><label for="jo-nome">Nome que sai no certificado *</label><input type="text" id="jo-nome" placeholder="ex: Jornada Pedagógica 2027"></div><div class="fg"><label for="jo-pasta">Pasta ou setor responsável</label><input type="text" id="jo-pasta" list="lista-pastas"></div></div>
+    <div class="form-grid"><div class="fg"><label for="jo-ch">Horas de cada turno *</label><input type="number" id="jo-ch" min="1" max="12" value="4"><div class="hint">Cada dia tem manhã e tarde.</div></div><div class="fg"><label for="jo-salas">Salas por pasta, uma por linha</label><textarea id="jo-salas" rows="6"></textarea><div class="hint">A primeira manhã é o grupão. Nos outros turnos, cada pasta tem o próprio QR. Deixe vazio para não dividir.</div></div></div>
+    <p style="font-weight:700;margin:6px 0 8px">Encontros</p><div id="jo-enc"></div>
+    <button type="button" class="btn btn-secondary btn-sm" onclick="maisEncontro()"><i class="fa-solid fa-plus"></i> Adicionar encontro</button>
+    <p id="jo-falta" class="hint" role="status" style="margin-top:12px"></p>
+  </div>
+  <div class="modal-foot"><button class="btn btn-secondary" onclick="closeModal('modal-jornada')">Cancelar</button><button class="btn btn-primary" id="jo-btn" onclick="salvarJornada()"><i class="fa-solid fa-floppy-disk"></i> Criar encontros</button></div>
 </div></div>
 <!-- ══ ARTE DO CERTIFICADO ══ -->
 <div class="modal-ov" id="modal-arte"><div class="modal modal-lg">
@@ -1111,6 +1127,7 @@ function populateFormacaoSels() {
     var baseOpt = id === 'email-formacao-sel' || id === 'rel-formacao-sel'
       ? '<option value="">Todas as formações</option>'
       : '<option value="">Escolha uma formação...</option>';
+    if (id === 'rel-formacao-sel') baseOpt += grupos().map(function(g) { return '<option value="g:' + esc(g) + '"' + (cur === 'g:' + g ? ' selected' : '') + '>' + esc(g) + ' (todos os encontros)</option>'; }).join('');
     sel.innerHTML = baseOpt + S.formacoes.filter(function(f) {
       return f && f.id && f.nome && f.nome.trim();
     }).map(function(f) {
@@ -1244,7 +1261,7 @@ function renderFormacoes() {
         periodoBadge = ' <span class="badge badge-blue" style="font-size:10px">' + diffDias + ' dias</span>';
       }
       return '<tr>' +
-        '<td style="font-weight:500">' + esc(f.nome) + (f.pasta ? '<br><small style="font-weight:400;color:var(--muted)">' + esc(f.pasta) + '</small>' : '') + '</td>' +
+        '<td style="font-weight:500">' + esc(f.nome) + (f.pasta || polosDe(f).length ? '<br><small style="font-weight:400;color:var(--muted)">' + esc([f.pasta, polosDe(f).join(', ')].filter(Boolean).join(' · ')) + '</small>' : '') + '</td>' +
         '<td>' + periodo + periodoBadge + '</td>' +
         '<td style="font-size:12px;color:var(--muted)">' + esc(f.local || '—') + '</td>' +
         '<td><span class="badge badge-blue">' + f.chTotal + 'h</span></td>' +
@@ -1252,10 +1269,10 @@ function renderFormacoes() {
         '<td>' + (vagas > 0 ? '<span class="badge badge-gray">' + vagas + ' vagas</span>' : '<span class="badge badge-gray">Ilimitado</span>') +
           (inscAberta ? ' <span class="badge badge-green"><i class="fa-solid fa-globe"></i> Aberto</span>' : '') + '</td>' +
         '<td><span class="badge badge-' + (f.status === 'Ativa' ? 'green' : 'gray') + '">' + esc(f.status) + '</span></td>' +
-        '<td style="white-space:nowrap">' +
+        '<td style="min-width:180px"><div style="display:flex;flex-wrap:wrap;gap:4px">' +
           '<button class="btn btn-secondary btn-sm" onclick="abrirFormacao(\'' + f.id + '\')"><i class="fa-solid fa-arrow-right"></i> Abrir</button>' +
           (isAdmin ? ' <button class="btn btn-secondary btn-sm" onclick=\'openModalFormacao(' + JSON.stringify(f).replace(/'/g,"&#39;") + ')\' title="Editar" aria-label="Editar"><i class="fa-solid fa-pen"></i></button> <button class="btn btn-secondary btn-sm" onclick="abrirArte(\'' + f.id + '\')"><i class="fa-solid fa-certificate"></i> Certificado</button> <button class="btn btn-secondary btn-sm" title="Duplicar" aria-label="Duplicar" onclick="duplicarFormacao(\'' + f.id + '\')"><i class="fa-solid fa-copy"></i></button>' : '') +
-        '</td></tr>';
+        '</div></td></tr>';
     }).join('');
   } catch(err) {
     tb.innerHTML = '<tr><td colspan="8" class="tbl-empty"><i class="fa-solid fa-triangle-exclamation"></i> Erro ao renderizar formações.</td></tr>';
@@ -1280,6 +1297,9 @@ function openModalFormacao(f) {
   document.getElementById('mf-local').value        = isEdit ? f.local || '' : '';
   document.getElementById('mf-pasta').value        = isEdit ? f.pasta || '' : '';
   document.getElementById('mf-modelo').value       = '';
+  document.getElementById('mf-grupo').value        = isEdit ? f.grupo || '' : '';
+  document.getElementById('lista-grupos').innerHTML = grupos().map(function(g) { return '<option value="' + esc(g) + '">'; }).join('');
+  _polosMf = isEdit ? polosDe(f) : []; pintaPolos('mf-polos', _polosMf);
   document.getElementById('mf-status').value       = isEdit ? f.status : 'Ativa';
   document.getElementById('mf-vagas').value        = isEdit ? (f.vagas || 0) : 0;
   document.getElementById('mf-inscricoes-abertas').checked = isEdit ? (f.inscricoesAbertas === 'true') : false;
@@ -1353,6 +1373,8 @@ function salvarFormacao() {
     dataInscricaoFim:    document.getElementById('mf-insc-fim').value    || '',
     pasta:            document.getElementById('mf-pasta').value.trim(),
     modeloDe:         document.getElementById('mf-modelo').value,
+    grupo:            document.getElementById('mf-grupo').value.trim(),
+    polos:            _polosMf,
     turnos:           turnosValidos,
     criadoPor:        S.user ? S.user.nome : 'Admin',
     atualizadoPor:    S.user ? S.user.nome : 'Admin',
@@ -1433,6 +1455,12 @@ function renderTurnosLista() {
   }).join('');
 }
 
+// ─── POLOS E JORNADAS ────────────────────────────────────
+var POLOS = ['SEDE','AÇAITEUA','CRISTAL','CURUPAITI','FERNANDES BELO','JAPIM','KM 74','LAGUINHO','LIMONDEUA','MARATAÚNA','VILA CARDOSO'], _polosMf = [], _enc = [];
+function polosDe(f) { try { return JSON.parse(f.polos || '[]'); } catch (e) { return []; } }
+function grupos() { var m = {}; S.formacoes.forEach(function(f) { if (f.grupo) m[f.grupo] = 1; }); return Object.keys(m).sort(); }
+function pintaPolos(id, l, muda) { var c = document.getElementById(id); c.innerHTML = ''; POLOS.forEach(function(p) { var b = document.createElement('button'), on = l.indexOf(p) >= 0; b.type = 'button'; b.className = 'cargo-preset-btn' + (on ? ' on' : ''); b.setAttribute('aria-pressed', on); b.textContent = (on ? '✓ ' : '') + p; b.onclick = function() { if (on) l.splice(l.indexOf(p), 1); else l.push(p); pintaPolos(id, l, muda); if (muda) muda(); }; c.appendChild(b); }); }
+
 // ─── SALAS DO TURNO ──────────────────────────────────────
 var SALAS_PERFIL = [['Gestores', ['DIRETOR(A)','VICE DIRETOR(A)']], ['Coordenadores', ['COORDENADOR(A)']], ['Secretários escolares', ['SECRETÁRIO(A) ESCOLAR']]];
 var PASTAS = ['Educação Infantil', 'Ciclo de Alfabetização (1º ao 3º ano)', '4º e 5º ano', '6º ao 9º ano', 'EJA', 'Educação Especial'];
@@ -1440,7 +1468,7 @@ function novaSala(nome, cargos) { return { id: 'S' + Date.now().toString(36) + M
 function abreSalas(i) { _turnosList[i].aberto = !_turnosList[i].aberto; renderTurnosLista(); }
 function htmlSalas(t, i) {
   var ant = _turnosList.slice(0, i).reverse().find(function(x) { return (x.salas || []).length; });
-  return '<div style="margin-top:10px"><p style="font-size:12px;color:var(--muted);margin-bottom:6px">' + ((t.salas || []).length ? 'Marque os cargos de cada sala. Sem cargo marcado, a sala recebe qualquer pessoa.' : 'Sem salas, todos ficam juntos neste turno (grupão).') + '</p>' +
+  return '<div style="margin-top:10px"><p style="font-size:12px;color:var(--muted);margin-bottom:6px">' + ((t.salas || []).length ? 'O cargo é só uma sugestão de sala: a pessoa é avisada, mas pode ficar em qualquer uma.' : 'Sem salas, todos ficam juntos neste turno (grupão).') + '</p>' +
     (t.salas || []).map(function(s, k) {
       return '<div class="sala-ln"><input type="text" value="' + esc(s.nome) + '" placeholder="Nome da sala ou da pasta" aria-label="Nome da sala" oninput="_turnosList[' + i + '].salas[' + k + '].nome=this.value"><button type="button" class="btn btn-secondary btn-sm" aria-label="Remover sala" onclick="_turnosList[' + i + '].salas.splice(' + k + ',1);renderTurnosLista()"><i class="fa-solid fa-xmark"></i></button>' +
         '<div style="flex-basis:100%;display:flex;flex-wrap:wrap;gap:5px">' + _cargosList.map(function(c, z) { var on = s.cargos.indexOf(c) >= 0; return '<button type="button" class="cargo-preset-btn' + (on ? ' on' : '') + '" aria-pressed="' + on + '" onclick="cargoSala(' + i + ',' + k + ',' + z + ')">' + (on ? '✓ ' : '') + esc(c) + '</button>'; }).join('') + '</div></div>';
@@ -2071,8 +2099,32 @@ function cancelarCert(certId, b) {
 }
 function duplicarFormacao(id) {
   var f = Object.assign({}, achar(id)); openModalFormacao(f); el('mf-title').textContent = 'Nova Formação (cópia)'; el('mf-id').value = ''; el('mf-modelo').value = id; el('mf-del-btn').style.display = 'none'; el('mf-status').value = 'Ativa';
+  _polosMf = []; pintaPolos('mf-polos', _polosMf);
   ['mf-data-inicio', 'mf-data-fim', 'mf-insc-inicio', 'mf-insc-fim'].forEach(function (x) { el(x).value = ''; });
   _turnosList.forEach(function (t, i) { t.id = 'T' + Date.now() + i; t.nome = t.nome.replace(/^\S+ \d\d\/\d\d — /, ''); (t.salas || []).forEach(function (s) { s.id = novaSala().id; }); }); renderTurnosLista(); el('mf-nome').focus(); toast('Mude o nome, as datas e confira os turnos.', 'inf');
+}
+function abrirJornada() { el('jo-nome').value = el('jo-pasta').value = ''; el('jo-ch').value = 4; el('jo-salas').value = PASTAS.join('\n'); _enc = []; for (var i = 0; i < 5; i++) _enc.push({ ini: '', fim: '', local: '', polos: [] }); pintaEnc(); openModal('modal-jornada'); }
+function maisEncontro() { _enc.push({ ini: '', fim: '', local: '', polos: [] }); pintaEnc(); }
+function pintaEnc() {
+  el('jo-enc').innerHTML = _enc.map(function (e, i) { return '<fieldset style="border:1px solid var(--border);border-radius:10px;padding:10px 12px;margin-bottom:10px;min-width:0"><legend style="font-weight:700;font-size:13px;padding:0 6px">' + (i + 1) + 'º encontro</legend><div class="form-grid-3"><div class="fg"><label>Primeiro dia</label><input type="date" id="je-i' + i + '" value="' + e.ini + '" onchange="diaEnc(' + i + ',this.value)"></div><div class="fg"><label>Último dia</label><input type="date" id="je-f' + i + '" value="' + e.fim + '" onchange="_enc[' + i + '].fim=this.value"></div><div class="fg"><label>Local</label><input type="text" value="' + esc(e.local) + '" oninput="_enc[' + i + '].local=this.value"></div></div><p style="font-size:12px;color:var(--muted);margin-bottom:6px">Polos deste encontro (pode marcar vários)</p><div style="display:flex;gap:8px;align-items:flex-end"><div id="je-p' + i + '" style="display:flex;flex-wrap:wrap;gap:6px;flex:1"></div>' + (_enc.length > 1 ? '<button type="button" class="btn btn-danger btn-sm" aria-label="Remover o ' + (i + 1) + 'º encontro" onclick="_enc.splice(' + i + ',1);pintaEnc()"><i class="fa-solid fa-trash"></i></button>' : '') + '</div></fieldset>'; }).join('');
+  _enc.forEach(function (e, i) { pintaPolos('je-p' + i, e.polos, faltaPolo); }); faltaPolo();
+}
+function somaDia(d, n) { var x = new Date(d + 'T12:00:00Z'); x.setUTCDate(x.getUTCDate() + n); return x.toISOString().slice(0, 10); }
+function diaEnc(i, v) { _enc[i].ini = v; if (v && (!_enc[i].fim || _enc[i].fim < v)) { _enc[i].fim = somaDia(v, 1); el('je-f' + i).value = _enc[i].fim; } }
+function faltaPolo() { var f = POLOS.filter(function (p) { return !_enc.some(function (e) { return e.polos.indexOf(p) >= 0; }); }), r = POLOS.filter(function (p) { return _enc.filter(function (e) { return e.polos.indexOf(p) >= 0; }).length > 1; }); el('jo-falta').textContent = (f.length ? 'Polos ainda sem encontro: ' + f.join(', ') + '.' : 'Todos os polos têm encontro.') + (r.length ? ' Em mais de um encontro: ' + r.join(', ') + '.' : ''); }
+function salvarJornada() {
+  var n = el('jo-nome').value.trim(), ch = Number(el('jo-ch').value), nomes = el('jo-salas').value.split('\n').map(function (x) { return x.trim(); }).filter(Boolean), l = _enc.filter(function (e) { return e.ini; });
+  if (!n || !(ch > 0)) return toast('Informe o nome da jornada e as horas de cada turno.', 'err'); if (!l.length) return toast('Informe a data de pelo menos um encontro.', 'err');
+  if (l.some(function (e) { return !e.fim || e.fim < e.ini || somaDia(e.ini, 9) < e.fim; })) return toast('Confira as datas: cada encontro pode ter até 10 dias.', 'err');
+  if (grupos().indexOf(n) >= 0) return toast('Já existe uma jornada com esse nome.', 'err');
+  l.sort(function (a, b) { return a.ini < b.ini ? -1 : 1; }); var b = el('jo-btn'), t = b.innerHTML, feitos = 0, prim = ''; b.disabled = true;
+  function fim(e) { b.disabled = false; b.innerHTML = t; loadInitData(); loadDashboard(); if (e) { closeModal('modal-jornada'); return toast(feitos + ' encontro(s) criados. Parou por: ' + (e.message || e) + '. Crie o resto duplicando um deles.', 'err'); } closeModal('modal-jornada'); formacaoPronta(prim, n + ' (' + feitos + ' encontros)'); }
+  (function passo(i) {
+    if (i >= l.length) return fim(); b.innerHTML = '<i class="fa-solid fa-circle-notch fa-spin"></i> Criando ' + (i + 1) + ' de ' + l.length + '…';
+    var e = l[i], ts = [], k = 0; for (var d = e.ini; d <= e.fim; d = somaDia(d, 1)) ['Manhã', 'Tarde'].forEach(function (p) { var x = { id: 'T' + Date.now().toString(36) + i + 'x' + k, nome: d.slice(8) + '/' + d.slice(5, 7) + ' — ' + p, ch: ch }; if (k++ && nomes.length) x.salas = nomes.map(function (s) { return novaSala(s); }); ts.push(x); });
+    google.script.run.withSuccessHandler(function (r) { if (!r.ok) return fim(r.error); feitos++; prim = prim || r.id; ajustarCampos(r.id, 'Escola ou setor', []); passo(i + 1); }).withFailureHandler(fim)
+      .addFormacao({ nome: n + ' — ' + (i + 1) + 'º encontro', grupo: n, polos: e.polos, pasta: el('jo-pasta').value.trim(), dataInicio: e.ini, dataFim: e.fim, local: e.local.trim(), vagas: 0, inscricoesAbertas: true, exibirVagas: false, aprovarManual: false, arteUrl: '', listaCargos: CARGOS_PRESET.slice(), dataInscricaoFim: e.fim, turnos: ts });
+  })(0);
 }
 function abrirPontual() {
   ['nome', 'pasta', 'local'].forEach(function (x) { el('fp-' + x).value = ''; }); el('fp-data').value = agora().slice(0, 10); el('fp-ch').value = 4;
@@ -2102,6 +2154,7 @@ function dadosRelatorio() {
   var t = document.getElementById('rel-tipo').value, g = REL.gente, F = {}; REL.formacoes.forEach(function (f) { F[f.id] = f; });
   if (t === 'servidor') { var m = {}; g.forEach(function (p) { var x = m[p.k] = m[p.k] || { n: p.nome, c: p.cpf, ca: p.cargo, e: p.escola, f: 0, h: 0 }; if (p.ch) { x.f++; x.h += p.ch; } }); return { cab: ['Servidor','CPF','Cargo','Escola ou setor','Formações com presença','Carga horária'], l: Object.values(m).sort(function (a, b) { return a.n.localeCompare(b.n); }).map(function (x) { return [x.n, x.c, x.ca, x.e, x.f, x.h + ' h']; }) }; }
   if (t === 'sala') { var ls = []; REL.formacoes.forEach(function (f) { f.turnos.forEach(function (x) { var c = {}; g.forEach(function (p) { var i = p.f === f.id ? p.turnos.indexOf(x.id) : -1; if (i >= 0) { var s = (p.salas || [])[i] || ''; c[s] = (c[s] || 0) + 1; } }); var ss = (x.salas || []).map(function (s) { return [s.id, s.nome]; }); if (!ss.length) ss = [['', 'Todos juntos']]; else if (c['']) ss.push(['', 'Sem sala informada']); ss.forEach(function (s) { ls.push([f.nome, x.nome, s[1], c[s[0]] || 0]); }); }); }); return { cab: ['Formação','Turno','Sala','Presentes'], l: ls }; }
+  if (t === 'encontro') return { cab: ['Encontro','Período','Local','Inscritos','Compareceram','Frequência'], l: REL.formacoes.slice().sort(function (a, b) { return a.data < b.data ? -1 : 1; }).map(function (f) { var q = g.filter(function (p) { return p.f === f.id; }), c = q.filter(function (p) { return p.ch; }).length; return [f.nome, periodo({ dataInicio: f.data, dataFim: f.fim }), f.local, q.length, c, q.length ? Math.round(c / q.length * 100) + '%' : '-']; }) };
   if (t === 'pasta') { var pa = {}; REL.formacoes.forEach(function (f) { var n = f.pasta || 'Não informada', x = pa[n] = pa[n] || [0, 0, 0]; x[0]++; g.forEach(function (p) { if (p.f === f.id && p.ch) { x[1]++; x[2] += p.ch; } }); }); return { cab: ['Pasta','Formações','Participações','Horas somadas'], l: Object.keys(pa).sort().map(function (n) { return [n].concat(pa[n]); }) }; }
   var k = { escola: 'escola', polo: 'polo', cargo: 'cargo' }[t], a = {}; g.forEach(function (p) { var n = p[k] || 'Não informado', x = a[n] = a[n] || [0, 0]; x[0]++; if (p.ch) x[1]++; });
   return { cab: [{ escola: 'Escola ou setor', polo: 'Polo', cargo: 'Cargo' }[t], 'Inscritos', 'Compareceram', 'Frequência'], l: Object.keys(a).sort(function (x, y) { return x.localeCompare(y); }).map(function (n) { return [n, a[n][0], a[n][1], Math.round(a[n][1] / a[n][0] * 100) + '%']; }) };
@@ -2115,7 +2168,7 @@ function mostrarRelatorio() {
 function imprimirRelatorio() {
   if (!REL) return toast('Gere o relatório primeiro.', 'err'); var t = document.getElementById('rel-tipo').value, f = REL.formacoes[0], h, tit;
   if (t === 'assinatura') {
-    if (!document.getElementById('rel-formacao-sel').value || !f) return toast('Escolha uma formação.', 'err'); tit = 'LISTA DE PRESENÇA';
+    if (!document.getElementById('rel-formacao-sel').value || /^g:/.test(document.getElementById('rel-formacao-sel').value) || !f) return toast('Escolha um encontro só para a lista de assinatura.', 'err'); tit = 'LISTA DE PRESENÇA';
     h = '<table><thead><tr><th style="width:26px">Nº</th><th>Nome</th><th>Cargo</th><th>Escola ou setor</th>' + f.turnos.map(function (x) { return '<th style="width:' + Math.max(12, Math.floor(44 / f.turnos.length)) + '%">' + esc(x.nome) + '</th>'; }).join('') + '</tr></thead><tbody>' + REL.gente.slice().sort(function (a, b) { return a.nome.localeCompare(b.nome); }).map(function (p, i) { return '<tr style="height:30px"><td>' + (i + 1) + '</td><td>' + esc(p.nome) + '</td><td>' + esc(p.cargo) + '</td><td>' + esc(p.escola) + '</td>' + f.turnos.map(function () { return '<td></td>'; }).join('') + '</tr>'; }).join('') + '</tbody></table>';
   } else { var d = dadosRelatorio(); tit = document.getElementById('rel-tipo').selectedOptions[0].textContent.toUpperCase(); h = '<table><thead><tr>' + d.cab.map(function (x) { return '<th>' + x + '</th>'; }).join('') + '</tr></thead><tbody>' + d.l.map(function (r) { return '<tr>' + r.map(function (x) { return '<td>' + esc(x) + '</td>'; }).join('') + '</tr>'; }).join('') + '</tbody></table>'; }
   var so = REL.formacoes.length === 1, i = document.getElementById('rel-ini').value, z = document.getElementById('rel-fim').value;
