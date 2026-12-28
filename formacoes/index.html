@@ -47,6 +47,7 @@ var A = {
   trocar: function () { eu = {}; gravar(CH, null); telaMeus(); },
   baixar: function (id, b) { var t = b.innerHTML; b.disabled = true; b.innerHTML = fa('circle-notch fa-spin') + ' Preparando o certificado…'; pedirPdf('meuCertificado', [id, eu.cpf, eu.email]).then(function () { aviso('Certificado baixado.'); }).catch(function (e) { aviso(e.message, true); }).then(function () { b.disabled = false; b.innerHTML = t; }); },
   validar: function () { telaValidar(''); },
+  fico: function (v, b) { b.disabled = true; confirmar(passe.cpf, true).then(function () { b.disabled = false; }); },
   lerDeNovo: function () { tela('<div class="cx centro"><p class="grande">' + fa('qrcode') + '</p><h2>Leia de novo o QR do telão</h2><p>Abra a câmera do celular e aponte para o QR que está na tela do evento. Ele muda a cada 30 segundos.</p></div>'); },
   instalar: function () { if (instalador) instalador.prompt(); }
 };
@@ -62,12 +63,14 @@ function mostrarMeus() {
     l.map(function (x) {
       var fim = (x.f.dataFim || x.f.dataInicio) < hoje;
       return '<div class="cx">' + evento(x.f) + (x.cert ? '<p class="av v" style="margin:12px 0">Certificado de ' + esc(x.cert.ch) + ' horas liberado.</p><button class="bt p g" data-a="baixar" data-v="' + esc(x.cert.id) + '">' + fa('download') + ' Baixar certificado</button><p class="d" style="margin-top:6px">Na primeira vez, pode levar até um minuto.</p>' : '') + (!fim && !x.cert ? '<div class="qr">' + desenhaQr(x.qr) + '</div><p class="centro d">Mostre este QR à equipe na entrada. Ele abre mesmo sem internet.</p>' : '') +
-        '<p style="margin-top:12px" class="lin">' + x.turnos.map(function (t) { return '<span class="tag' + (t.sim ? ' s' : '') + '">' + (t.sim ? fa('check') : '') + esc(t.nome) + (t.sim ? '' : ': sem presença') + '</span>'; }).join('') + '</p></div>';
+        '<p style="margin-top:12px" class="lin">' + x.turnos.map(function (t) { return '<span class="tag' + (t.sim ? ' s' : '') + '">' + (t.sim ? fa('check') : '') + '<span>' + esc(t.nome) + (t.sim ? (t.sala ? ' (' + esc(t.sala) + ')' : '') : fim || x.cert ? ': sem presença' : t.sala ? ': sua sala é ' + esc(t.sala) : ': a confirmar') + '</span></span>'; }).join('') + '</p></div>';
     }).join('') + (l.length + d.pendentes.length ? '' : '<p class="cx vazio">Nenhuma formação encontrada.</p>') + '<button class="bt g" data-a="trocar">Entrar com outro CPF</button>');
 }
 function telaValidar(id, r) {
   tela('<h1 style="margin-bottom:14px">Conferir certificado</h1><form class="cx" data-f="validar"><label class="c">Código do certificado<input name="id" required autocapitalize="characters" autocomplete="off" value="' + esc(id) + '"></label><button class="bt p g">Conferir</button></form>' +
-    (r ? r.valido ? '<div class="cx" style="border:2px solid var(--verde)"><p class="centro grande">' + fa('circle-check') + '</p><h2 class="centro" style="margin-top:0">Certificado verdadeiro</h2><p><b>' + esc(r.nome) + '</b></p><p class="d">CPF ' + esc(r.cpf) + '</p><p style="margin-top:8px">' + esc(r.formacao) + '</p><p class="d">' + periodo(r) + (r.local ? ' · ' + esc(r.local) : '') + '</p><p class="d">Carga horária: ' + esc(r.ch) + ' horas · Emitido em ' + br(r.emitidoEm) + '</p></div>' : '<p class="av e">Nenhum certificado da SEMED Viseu tem este código. Confira se digitou certo.</p>' : ''));
+    (r ? r.valido ? '<div class="cx" style="border:2px solid var(--verde)"><p class="centro grande">' + fa('circle-check') + '</p><h2 class="centro" style="margin-top:0">Certificado verdadeiro</h2><p><b>' + esc(r.nome) + '</b></p><p class="d">CPF ' + esc(r.cpf) + '</p><p style="margin-top:8px">' + esc(r.formacao) + '</p><p class="d">' + periodo(r) + (r.local ? ' · ' + esc(r.local) : '') + '</p>' + (r.pasta ? '<p class="d">Realização: SEMED Viseu, ' + esc(r.pasta) + '</p>' : '') + '<p class="d">Carga horária: ' + esc(r.ch) + ' horas · Emitido em ' + br(r.emitidoEm) + '</p>' +
+      ((r.turnos || []).length ? '<h3 style="margin:16px 0 6px">Presença registrada no evento</h3>' + r.turnos.map(function (t) { return '<p style="border-top:1px solid var(--borda);padding:9px 0"><b>' + esc(t.nome) + '</b>' + (t.sala ? ' · ' + esc(t.sala) : '') + ' · ' + esc(t.ch) + ' h' + (t.em ? '<br><span class="d">' + (t.qr ? 'Confirmada pelo participante com o QR do evento' : 'Marcada pela equipe da SEMED') + ' em ' + br(t.em) + (t.em.length > 15 ? ', às ' + t.em.slice(11, 16) : '') + '</span>' : '') + '</p>'; }).join('') : '') +
+      '<p class="av a" style="margin:12px 0 0">Compare o nome, o evento e a carga horária com o certificado que você recebeu. Se algo estiver diferente, não aceite o documento e procure a SEMED.</p></div>' : '<p class="av e">' + (r.cancelado ? 'Este certificado foi cancelado pela SEMED Viseu e não vale mais.' : 'Nenhum certificado da SEMED Viseu tem este código. Confira se digitou certo.') + '</p>' : ''));
 }
 function conferir(id) { espera(); return central('validarCertificado', [id]).then(function (r) { telaValidar(id, r); }).catch(function (e) { telaValidar(id); aviso(e.message, true); }); }
 function aparelho() { var a = ler('formacoes_ap'); if (!a) { a = Math.random().toString(36).slice(2) + Date.now().toString(36); gravar('formacoes_ap', a); } return a; }
@@ -79,6 +82,17 @@ function checkin(c) {
     tela('<div class="cx"><h3>' + esc(r.nome) + '</h3><p class="d">' + esc(r.turno) + (r.local ? ' · ' + esc(r.local) : '') + '</p></div><form class="cx" data-f="checkin"><label class="c">Seu CPF<input name="cpf" inputmode="numeric" required placeholder="000.000.000-00" value="' + esc(fmtCpf(eu.cpf)) + '"></label><button class="bt p g">Confirmar presença</button></form>');
   }).catch(function (e) { tela('<div class="cx centro"><p class="av e">' + esc(e.message) + '</p><p>Sem internet? Procure a equipe: ela marca sua presença pelo nome ou pelo seu QR.</p></div>'); });
 }
+function confirmar(cpf, mesmo, f) {
+  return central('confirmarCheckin', [passe.passe, cpf, aparelho(), mesmo]).then(function (r) {
+    if (r.ok) return tela('<div class="cx centro"><p class="grande">' + fa('circle-check') + '</p><h1>' + (r.ja ? 'Sua presença já estava confirmada' : 'Presença confirmada') + '</h1><p style="margin-top:8px"><b>' + esc(r.nome) + '</b><br>' + esc(passe.nome) + '<br>' + esc(passe.turno.split(' · ')[0]) + (r.sala ? '<br>Sala: ' + esc(r.sala) : '') + '</p></div>');
+    if (r.vencido) { A.lerDeNovo(); return aviso(r.error, true); }
+    if (r.outraSala) { passe.cpf = cpf; return tela('<div class="cx"><h2 style="margin-top:0">Confira a sua sala</h2><p>Pelo seu cargo (' + esc(r.cargo) + '), a sua sala neste turno é <b>' + esc(r.outraSala) + '</b>.</p><p style="margin-top:8px">O QR que você leu é de <b>' + esc(passe.turno) + '</b>.</p><button class="bt p g" style="margin-top:16px" data-a="lerDeNovo">Vou para a minha sala</button><button class="bt g" style="margin-top:8px" data-a="fico">Vou ficar nesta sala</button></div>'); }
+    if (f) ocupar(f, false); if (!r.naoEncontrado || !f) return aviso(r.error, true);
+    var v = f.querySelector('.av'); if (v) v.remove();
+    if (!eu.d) eu.cpf = String(cpf).replace(/\D/g, '');
+    f.insertAdjacentHTML('afterbegin', '<div class="av">' + esc(r.error) + ' ' + (passe.inscricao ? '<button type="button" class="bt g" style="margin-top:10px" data-a="inscrever" data-v="' + esc(passe.fid) + '">Fazer inscrição agora</button>' : 'Procure a equipe para incluir seu nome.') + '</div>');
+  }).catch(function (e) { if (f) ocupar(f, false); aviso(e.message, true); });
+}
 var F = {
   inscrever: function (f, o) {
     if (!cpfOk(o.cpf)) return aviso('CPF inválido. Confira os números.', true);
@@ -88,20 +102,13 @@ var F = {
     central('inscrever', [ins.formacao.id, o]).then(function (r) {
       if (!r.ok) throw new Error(r.error); var cpf = o.cpf.replace(/\D/g, '');
       eu = { cpf:cpf, email:o.email || '' };
+      if (passe && passe.fid === ins.formacao.id && !r.pendente) { aviso('Inscrição feita. Confirmando a presença…'); return confirmar(cpf, false); }   // veio do QR do telão
       tela('<div class="cx centro"><p class="grande">' + fa('circle-check') + '</p><h1>Inscrição feita</h1><p style="margin:8px 0">' + esc(ins.formacao.nome) + '<br>' + periodo(ins.formacao) + '</p><p class="d">Código: ' + esc(r.id) + '</p>' + (o.email ? '<button class="bt p g" style="margin-top:14px" data-a="atualizar">' + fa('qrcode') + ' Ver meu QR de presença</button>' : '') + '</div>');
     }).catch(function (e) { ocupar(f, false); aviso(e.message, true); });
   },
   meus: function (f, o) { if (!cpfOk(o.cpf)) return aviso('CPF inválido. Confira os números.', true); eu = {}; buscar(o.cpf.replace(/\D/g, ''), o.email.toLowerCase()); },
   validar: function (f, o) { conferir(o.id.toUpperCase()); },
-  checkin: function (f, o) {
-    if (!cpfOk(o.cpf)) return aviso('CPF inválido. Confira os números.', true); ocupar(f, true);
-    central('confirmarCheckin', [passe.passe, o.cpf, aparelho()]).then(function (r) {
-      if (r.ok) return tela('<div class="cx centro"><p class="grande">' + fa('circle-check') + '</p><h1>' + (r.ja ? 'Sua presença já estava confirmada' : 'Presença confirmada') + '</h1><p style="margin-top:8px"><b>' + esc(r.nome) + '</b><br>' + esc(passe.nome) + '<br>' + esc(passe.turno) + '</p></div>');
-      if (r.vencido) { A.lerDeNovo(); return aviso(r.error, true); }
-      ocupar(f, false); if (!r.naoEncontrado) return aviso(r.error, true);
-      f.insertAdjacentHTML('afterbegin', '<div class="av">' + esc(r.error) + ' ' + (passe.inscricao ? '<button type="button" class="bt g" style="margin-top:10px" data-a="inscrever" data-v="' + esc(passe.fid) + '">Fazer inscrição agora</button>' : 'Procure a equipe para incluir seu nome.') + '</div>');
-    }).catch(function (e) { ocupar(f, false); aviso(e.message, true); });
-  }
+  checkin: function (f, o) { if (!cpfOk(o.cpf)) return aviso('CPF inválido. Confira os números.', true); ocupar(f, true); confirmar(o.cpf, false, f); }
 };
 document.addEventListener('click', function (e) { var b = e.target.closest('[data-a]'); if (b) A[b.dataset.a](b.dataset.v, b); });
 document.addEventListener('submit', function (e) { e.preventDefault(); F[e.target.dataset.f](e.target, form(e.target)); });

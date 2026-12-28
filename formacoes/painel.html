@@ -355,6 +355,11 @@ table { border-collapse: collapse; }
 .qr-modal-img-wrap img { width: 100%; height: 100%; object-fit: contain; }
 
 /* ── RESPONSIVE ── */
+.sala-ln{display:flex;flex-wrap:wrap;gap:6px;align-items:center;padding:8px;border:1px dashed var(--border);border-radius:8px;margin-top:6px}
+.sala-ln input{flex:1 1 170px;min-height:36px;border:1px solid var(--border);border-radius:6px;padding:6px 10px;font-size:13px}
+.cargo-preset-btn.on{background:var(--green-lt);border-color:var(--green);color:var(--green)}
+.arte-drop{display:block;border:2px dashed var(--border);border-radius:12px;padding:22px 14px;text-align:center;cursor:pointer;font-size:14px;line-height:1.5}.arte-drop:hover,.arte-drop:focus-within{border-color:var(--green)}
+#arte-ver iframe{width:100%;aspect-ratio:297/225;border:1px solid var(--border);border-radius:8px;margin-top:14px}
 @media (max-width: 900px) {
   #sidebar { transform: translateX(-100%); }
   #sidebar.open { transform: none; }
@@ -497,6 +502,7 @@ table { border-collapse: collapse; }
           <div class="card-head">
             <span class="card-head-title">Formações cadastradas</span>
             <button class="btn btn-primary admin-only" style="display:none" onclick="openModalFormacao(null)"><i class="fa-solid fa-plus"></i> Nova Formação</button>
+            <button class="btn btn-secondary admin-only" style="display:none" onclick="abrirPontual()"><i class="fa-solid fa-bolt"></i> Formação pontual</button>
           </div>
           <div class="card-body">
             <div class="toolbar">
@@ -662,7 +668,7 @@ table { border-collapse: collapse; }
         <div class="page-title"><i class="fa-solid fa-chart-column"></i> Relatórios</div>
         <div class="card" style="margin-bottom:16px"><div class="card-body">
           <div class="form-grid">
-            <div class="fg"><label>Relatório</label><select id="rel-tipo" onchange="mostrarRelatorio()"><option value="escola">Frequência por escola</option><option value="polo">Frequência por polo</option><option value="cargo">Frequência por cargo</option><option value="servidor">Carga horária por servidor</option><option value="assinatura">Lista de assinatura</option></select></div>
+            <div class="fg"><label>Relatório</label><select id="rel-tipo" onchange="mostrarRelatorio()"><option value="escola">Frequência por escola</option><option value="polo">Frequência por polo</option><option value="cargo">Frequência por cargo</option><option value="servidor">Carga horária por servidor</option><option value="sala">Presença por turno e sala</option><option value="pasta">Formações por pasta</option><option value="assinatura">Lista de assinatura</option></select></div>
             <div class="fg"><label>Formação</label><select id="rel-formacao-sel" onchange="carregarRelatorio()"><option value="">Todas as formações</option></select></div>
             <div class="fg"><label>De</label><input type="date" id="rel-ini" onchange="carregarRelatorio()"></div>
             <div class="fg"><label>Até</label><input type="date" id="rel-fim" onchange="carregarRelatorio()"></div>
@@ -750,7 +756,11 @@ table { border-collapse: collapse; }
         <div class="fg"><label>Data de Início *</label><input type="date" id="mf-data-inicio" onchange="renderTurnosLista()"></div>
         <div class="fg"><label>Data de Fim</label><input type="date" id="mf-data-fim" onchange="renderTurnosLista()"><div class="hint">Deixe igual ao início para eventos de um dia.</div></div>
       </div>
-      <div class="fg"><label>Local</label><input type="text" id="mf-local" placeholder="ex: Auditório da SEMED"></div>
+      <input type="hidden" id="mf-modelo">
+      <div class="form-grid">
+        <div class="fg"><label>Local</label><input type="text" id="mf-local" placeholder="ex: Auditório da SEMED"></div>
+        <div class="fg"><label>Pasta ou setor responsável</label><input type="text" id="mf-pasta" list="lista-pastas" placeholder="ex: Educação Especial"></div>
+      </div>
       <div class="form-grid">
         <div class="fg"><label>Vagas (0 = sem limite)</label><input type="number" id="mf-vagas" value="0" min="0"><div class="hint">Deixe 0 para não limitar inscrições.</div></div>
         <div class="fg"><label>Status</label><select id="mf-status"><option value="Ativa">Ativa</option><option value="Encerrada">Encerrada</option></select></div>
@@ -795,7 +805,7 @@ table { border-collapse: collapse; }
         <p style="font-size:11px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.5px;margin-bottom:10px">Turnos / Sessões do Evento</p>
         <div id="turnos-lista" style="display:flex;flex-direction:column;gap:8px;margin-bottom:10px"></div>
         <button type="button" class="btn btn-secondary btn-sm" onclick="addTurnoRow()"><i class="fa-solid fa-plus"></i> Adicionar Turno</button>
-        <div style="margin-top:10px;font-size:12px;color:var(--muted)"><i class="fa-solid fa-info-circle"></i> Ex: "Dia 1 - Manhã", "Dia 2 - Tarde". CH Total = soma de todos os turnos.</div>
+        <div style="margin-top:10px;font-size:12px;color:var(--muted)"><i class="fa-solid fa-info-circle"></i> Ex: "Dia 1 - Manhã", "Dia 2 - Tarde". CH Total = soma de todos os turnos. Em <b>Salas</b>, divida o turno por perfil ou por pasta: cada sala tem o próprio QR, e a carga horária conta uma vez só.</div>
       </div>
     </div>
     <div class="modal-foot">
@@ -903,24 +913,37 @@ table { border-collapse: collapse; }
   </div>
 </div>
 
-<!-- ══ MODAL TEMPLATE CRIADO ══ -->
-<div class="modal-ov" id="modal-template-criado">
-  <div class="modal" style="max-width:440px">
-    <div class="modal-head" style="border-bottom:none">
-      <div class="modal-head-icon" style="background:var(--green-lt);color:var(--green)"><i class="fa-solid fa-file-circle-check"></i></div>
-      <div class="modal-head-title">Template do Certificado Criado</div>
-      <button class="modal-close" onclick="closeModal('modal-template-criado')"><i class="fa-solid fa-xmark"></i></button>
-    </div>
-    <div class="modal-body" style="padding-top:0">
-      <p style="color:var(--text2);line-height:1.6;font-size:14px">Um documento foi criado automaticamente na pasta <strong>Templates</strong> do Drive com os marcadores já inseridos.</p>
-      <p style="color:var(--muted);font-size:13px;margin-top:10px">Abra o documento para personalizar o layout visual — cores, fontes, brasão e assinaturas.</p>
-    </div>
-    <div class="modal-foot">
-      <button class="btn btn-secondary" onclick="closeModal('modal-template-criado')">Fazer depois</button>
-      <a class="btn btn-primary" id="btn-abrir-template" href="#" target="_blank" onclick="closeModal('modal-template-criado')"><i class="fa-solid fa-arrow-up-right-from-square"></i> Abrir template agora</a>
-    </div>
+<datalist id="lista-pastas"></datalist>
+<!-- ══ FORMAÇÃO CRIADA ══ -->
+<div class="modal-ov" id="modal-pronta"><div class="modal" style="max-width:460px">
+  <div class="modal-head" style="border-bottom:none"><div class="modal-head-icon" style="background:var(--green-lt);color:var(--green)"><i class="fa-solid fa-circle-check"></i></div><div class="modal-head-title">Formação criada</div><button class="modal-close" aria-label="Fechar" onclick="closeModal('modal-pronta')"><i class="fa-solid fa-xmark"></i></button></div>
+  <div class="modal-body" style="padding-top:0"><p style="font-size:14px;line-height:1.6"><b id="pr-nome"></b><br>O próximo passo é colocar a arte do certificado. Você também pode fazer isso depois, no botão <b>Certificado</b> da lista.</p></div>
+  <div class="modal-foot"><button class="btn btn-secondary" onclick="closeModal('modal-pronta')">Fazer depois</button><button class="btn btn-primary" id="pr-arte"><i class="fa-solid fa-certificate"></i> Arte do certificado</button></div>
+</div></div>
+<!-- ══ FORMAÇÃO PONTUAL ══ -->
+<div class="modal-ov" id="modal-pontual"><div class="modal">
+  <div class="modal-head"><div class="modal-head-icon"><i class="fa-solid fa-bolt"></i></div><div class="modal-head-title">Formação pontual</div><button class="modal-close" aria-label="Fechar" onclick="closeModal('modal-pontual')"><i class="fa-solid fa-xmark"></i></button></div>
+  <div class="modal-body">
+    <p class="alert alert-info">Para encontros de um turno só. Quem não tem inscrição se inscreve lendo o QR do telão, e a presença já fica marcada.</p>
+    <div class="fg"><label for="fp-nome">Nome do encontro *</label><input type="text" id="fp-nome" placeholder="ex: Encontro da Educação Especial: PEI na prática"></div>
+    <div class="form-grid"><div class="fg"><label for="fp-pasta">Pasta responsável *</label><input type="text" id="fp-pasta" list="lista-pastas"></div><div class="fg"><label for="fp-local">Local</label><input type="text" id="fp-local"></div></div>
+    <div class="form-grid"><div class="fg"><label for="fp-data">Data *</label><input type="date" id="fp-data"></div><div class="fg"><label for="fp-ch">Carga horária (horas) *</label><input type="number" id="fp-ch" min="1" max="24" value="4"></div></div>
+    <div class="fg"><label for="fp-modelo">Arte do certificado</label><select id="fp-modelo"></select><div class="hint">Escolha um encontro anterior da pasta para repetir a mesma arte.</div></div>
   </div>
-</div>
+  <div class="modal-foot"><button class="btn btn-secondary" onclick="closeModal('modal-pontual')">Cancelar</button><button class="btn btn-primary" id="fp-btn" onclick="salvarPontual()"><i class="fa-solid fa-floppy-disk"></i> Salvar</button></div>
+</div></div>
+<!-- ══ ARTE DO CERTIFICADO ══ -->
+<div class="modal-ov" id="modal-arte"><div class="modal modal-lg">
+  <div class="modal-head"><div class="modal-head-icon"><i class="fa-solid fa-certificate"></i></div><div class="modal-head-title">Certificado: <span id="ar-nome"></span></div><button class="modal-close" aria-label="Fechar" onclick="closeModal('modal-arte')"><i class="fa-solid fa-xmark"></i></button></div>
+  <div class="modal-body">
+    <label class="arte-drop"><i class="fa-solid fa-image" style="font-size:26px;color:var(--green)"></i><br><b>1. Escolher a arte (PNG ou JPG)</b><br><span style="color:var(--muted)">A4 deitado, 29,7 × 21 cm. Deixe livre o lugar do nome, do texto, da data e do QR.</span><input type="file" id="ar-arq" accept="image/png,image/jpeg" style="position:absolute;opacity:0;width:1px;height:1px" onchange="mandarArte(this)"></label>
+    <p id="ar-msg" class="alert" role="status" style="display:none;margin:12px 0 0"></p>
+    <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:14px"><button class="btn btn-primary" id="ar-previa" onclick="verPrevia()"><i class="fa-solid fa-eye"></i> 2. Ver prévia</button><a class="btn btn-secondary" id="ar-link" target="_blank" rel="noopener" style="pointer-events:none;opacity:.5"><i class="fa-solid fa-arrow-up-right-from-square"></i> 3. Ajustar textos no Google Apresentações</a></div>
+    <p class="hint" style="margin-top:8px">O passo 3 só é preciso se o texto ficar fora do lugar. Abra com a conta semedviseu e não mude o que está entre chaves.</p>
+    <div id="arte-ver"></div>
+    <div id="ar-refazer" class="alert alert-warn" style="display:none;margin-top:14px;flex-wrap:wrap"><span style="flex:1 1 240px"></span><button class="btn btn-secondary btn-sm" onclick="refazerCerts(ARTE)">Refazer com a arte nova</button></div>
+  </div>
+</div></div>
 
 <!-- ══ MODAL SENHA ══ -->
 <div class="modal-ov" id="modal-senha"><div class="modal" style="max-width:420px">
@@ -1221,7 +1244,7 @@ function renderFormacoes() {
         periodoBadge = ' <span class="badge badge-blue" style="font-size:10px">' + diffDias + ' dias</span>';
       }
       return '<tr>' +
-        '<td style="font-weight:500">' + esc(f.nome) + '</td>' +
+        '<td style="font-weight:500">' + esc(f.nome) + (f.pasta ? '<br><small style="font-weight:400;color:var(--muted)">' + esc(f.pasta) + '</small>' : '') + '</td>' +
         '<td>' + periodo + periodoBadge + '</td>' +
         '<td style="font-size:12px;color:var(--muted)">' + esc(f.local || '—') + '</td>' +
         '<td><span class="badge badge-blue">' + f.chTotal + 'h</span></td>' +
@@ -1231,7 +1254,7 @@ function renderFormacoes() {
         '<td><span class="badge badge-' + (f.status === 'Ativa' ? 'green' : 'gray') + '">' + esc(f.status) + '</span></td>' +
         '<td style="white-space:nowrap">' +
           '<button class="btn btn-secondary btn-sm" onclick="abrirFormacao(\'' + f.id + '\')"><i class="fa-solid fa-arrow-right"></i> Abrir</button>' +
-          (isAdmin ? ' <button class="btn btn-secondary btn-sm" onclick=\'openModalFormacao(' + JSON.stringify(f).replace(/'/g,"&#39;") + ')\'><i class="fa-solid fa-pen"></i></button>' : '') +
+          (isAdmin ? ' <button class="btn btn-secondary btn-sm" onclick=\'openModalFormacao(' + JSON.stringify(f).replace(/'/g,"&#39;") + ')\' title="Editar" aria-label="Editar"><i class="fa-solid fa-pen"></i></button> <button class="btn btn-secondary btn-sm" onclick="abrirArte(\'' + f.id + '\')"><i class="fa-solid fa-certificate"></i> Certificado</button> <button class="btn btn-secondary btn-sm" title="Duplicar" aria-label="Duplicar" onclick="duplicarFormacao(\'' + f.id + '\')"><i class="fa-solid fa-copy"></i></button>' : '') +
         '</td></tr>';
     }).join('');
   } catch(err) {
@@ -1255,6 +1278,8 @@ function openModalFormacao(f) {
   document.getElementById('mf-data-inicio').value  = isEdit ? String(f.dataInicio || '').substring(0, 10) : '';
   document.getElementById('mf-data-fim').value     = isEdit ? String(f.dataFim || f.dataInicio || '').substring(0, 10) : '';
   document.getElementById('mf-local').value        = isEdit ? f.local || '' : '';
+  document.getElementById('mf-pasta').value        = isEdit ? f.pasta || '' : '';
+  document.getElementById('mf-modelo').value       = '';
   document.getElementById('mf-status').value       = isEdit ? f.status : 'Ativa';
   document.getElementById('mf-vagas').value        = isEdit ? (f.vagas || 0) : 0;
   document.getElementById('mf-inscricoes-abertas').checked = isEdit ? (f.inscricoesAbertas === 'true') : false;
@@ -1289,13 +1314,21 @@ function openModalFormacao(f) {
   onSecLabelChange();
   var turnos = [];
   if (isEdit && f.turnos) { try { turnos = JSON.parse(f.turnos); } catch(e) {} }
-  turnos = turnos.map(function(t, i) { return { id: t.id || ('T' + i), nome: t.nome, ch: Number(t.ch) || 4 }; });
+  turnos = turnos.map(function(t, i) { return { id: t.id || ('T' + i), nome: t.nome, ch: Number(t.ch) || 4, salas: t.salas || [] }; });
   initTurnosEditor(turnos);
   document.getElementById('mf-del-btn').style.display = (isEdit && S.user && S.user.perfil === 'admin') ? '' : 'none';
   resetBtn('mf-save-btn');
   openModal('modal-formacao');
 }
 
+function ajustarCampos(fid, rotulo, opcoes) {
+  google.script.run.withSuccessHandler(function(resC) {
+    if (!resC || !resC.ok || !resC.campos) return; var esc_ = rotulo.toLowerCase().includes('escola');
+    google.script.run.saveCamposFormulario(fid, resC.campos.map(function(c) {
+      return c.key !== 'secretaria' ? c : Object.assign({}, c, { label: rotulo || 'Secretaria / Órgão', opcoes: esc_ ? [] : opcoes, fonte: esc_ ? 'ESCOLAS' : '', tipo: esc_ || opcoes.length ? 'select' : 'text' });
+    }));
+  }).getCamposFormulario(fid);
+}
 function salvarFormacao() {
   if (_busy) return;
   _busy = true;
@@ -1303,7 +1336,7 @@ function salvarFormacao() {
   var nome    = document.getElementById('mf-nome').value.trim();
   var dataIni = document.getElementById('mf-data-inicio').value;
   if (!nome || !dataIni) { _busy = false; toast('Preencha nome e data de início.', 'err'); return; }
-  var turnosValidos = _turnosList.filter(function(t) { return t.nome.trim(); });
+  var turnosValidos = _turnosList.filter(function(t) { return t.nome.trim(); }).map(function(t) { var x = { id: t.id, nome: t.nome.trim(), ch: t.ch }, s = (t.salas || []).filter(function(y) { return y.nome.trim(); }); if (s.length) x.salas = s; return x; });
   if (!turnosValidos.length) { _busy = false; toast('Adicione ao menos um turno.', 'err'); return; }
   var payload = {
     id: id, nome: nome, dataInicio: dataIni,
@@ -1318,6 +1351,8 @@ function salvarFormacao() {
     listaCargos:      _cargosList.slice(),
     dataInscricaoInicio: document.getElementById('mf-insc-inicio').value || '',
     dataInscricaoFim:    document.getElementById('mf-insc-fim').value    || '',
+    pasta:            document.getElementById('mf-pasta').value.trim(),
+    modeloDe:         document.getElementById('mf-modelo').value,
     turnos:           turnosValidos,
     criadoPor:        S.user ? S.user.nome : 'Admin',
     atualizadoPor:    S.user ? S.user.nome : 'Admin',
@@ -1327,38 +1362,9 @@ function salvarFormacao() {
     _busy = false; unlockBtn('mf-save-btn');
     if (!r.ok) { toast(r.error, 'err'); return; }
     var fid = r.id || id;
-    if (fid) {
-      google.script.run
-        .withSuccessHandler(function(resC) {
-          if (resC && resC.ok && resC.campos) {
-            var secLabel  = (document.getElementById('mf-sec-label').value || '').trim();
-            var isEscola  = secLabel.toLowerCase().includes('escola');
-            var camposAtu = resC.campos.map(function(c) {
-              if (c.key === 'secretaria') {
-                return Object.assign({}, c, {
-                  label: secLabel || 'Secretaria / Órgão',
-                  opcoes: isEscola ? [] : _secList.slice(),
-                  fonte:  isEscola ? 'ESCOLAS' : '',
-                  tipo:   (isEscola || _secList.length > 0) ? 'select' : 'text',
-                });
-              }
-              return c;
-            });
-            google.script.run.saveCamposFormulario(fid, camposAtu);
-          }
-        })
-        .getCamposFormulario(fid);
-    }
-    if (!id && r.templateDocId) {
-      var urlTpl = 'https://docs.google.com/presentation/d/' + r.templateDocId + '/edit';
-      toast('Formação criada com sucesso!', 'ok');
-      setTimeout(function() {
-        document.getElementById('btn-abrir-template').href = urlTpl;
-        openModal('modal-template-criado');
-      }, 400);
-    } else {
-      toast(id ? 'Formação salva!' : 'Formação criada!', 'ok');
-    }
+    if (fid) ajustarCampos(fid, (document.getElementById('mf-sec-label').value || '').trim(), _secList.slice());
+    if (!id) setTimeout(function() { formacaoPronta(fid, nome); }, 300);
+    else toast('Formação salva!', 'ok');
     closeModal('modal-formacao');
     loadInitData(); loadDashboard();
   };
@@ -1408,7 +1414,7 @@ function renderTurnosLista() {
     [{ label:'Manhã + Tarde (por dia)', turnos: ['Manhã','Tarde'] },
      { label:'Manhã + Tarde + Noite (por dia)', turnos: ['Manhã','Tarde','Noite'] },
      { label:'Somente Manhã (por dia)', turnos: ['Manhã'] }].forEach(function(op) {
-      gerarHtml += '<button type="button" class="cargo-preset-btn" onclick="gerarTurnosAuto(' + JSON.stringify(op.turnos) + ')">' + op.label + '</button>';
+      gerarHtml += '<button type="button" class="cargo-preset-btn" onclick="gerarTurnosAuto(' + esc(JSON.stringify(op.turnos)) + ')">' + op.label + '</button>';
     });
     gerarHtml += '</div>';
   }
@@ -1416,16 +1422,45 @@ function renderTurnosLista() {
   cont.innerHTML = gerarHtml + _turnosList.map(function(t, i) {
     var diasOpts = dias.map(function(d) { return '<option value="' + d.label + '"' + (t.nome && t.nome.includes(d.label) ? ' selected' : '') + '>' + d.label + '</option>'; }).join('');
     var diaSelector = dias.length > 1 ? '<select style="width:130px;border:1px solid var(--border);border-radius:6px;padding:6px 8px;font-size:12px;min-height:36px;flex-shrink:0" onchange="atualizarNomeTurno(' + i + ',this.value,document.getElementById(\'nome-turno-' + i + '\').value)"><option value="">Dia...</option>' + diasOpts + '</select>' : '';
-    return '<div style="display:flex;align-items:center;gap:8px;background:#fff;border:1px solid var(--border);border-radius:var(--rs);padding:8px 10px">' +
+    var ns = (t.salas || []).length;
+    return '<div style="background:#fff;border:1px solid var(--border);border-radius:var(--rs);padding:8px 10px"><div style="display:flex;align-items:center;flex-wrap:wrap;gap:8px">' +
       diaSelector +
-      '<input type="text" id="nome-turno-' + i + '" value="' + esc(t.nome) + '" placeholder="Nome do turno" oninput="_turnosList[' + i + '].nome=this.value" style="flex:1;border:1px solid var(--border);border-radius:6px;padding:6px 10px;font-size:13px;min-height:36px">' +
+      '<input type="text" id="nome-turno-' + i + '" value="' + esc(t.nome) + '" placeholder="Nome do turno" oninput="_turnosList[' + i + '].nome=this.value" style="flex:1 1 150px;min-width:0;border:1px solid var(--border);border-radius:6px;padding:6px 10px;font-size:13px;min-height:36px">' +
       '<input type="number" value="' + (t.ch || 4) + '" min="1" max="24" oninput="_turnosList[' + i + '].ch=Number(this.value)||0" style="width:70px;border:1px solid var(--border);border-radius:6px;padding:6px 8px;font-size:13px;min-height:36px">' +
       '<span style="font-size:11px;color:var(--muted);white-space:nowrap">h</span>' +
-      '<button type="button" class="btn btn-danger btn-sm" onclick="removeTurnoRow(' + i + ')"><i class="fa-solid fa-trash"></i></button></div>';
+      '<button type="button" class="btn btn-secondary btn-sm" onclick="abreSalas(' + i + ')" aria-expanded="' + !!t.aberto + '"><i class="fa-solid fa-door-open"></i> Salas' + (ns ? ' (' + ns + ')' : '') + '</button>' +
+      '<button type="button" class="btn btn-danger btn-sm" title="Remover turno" aria-label="Remover turno" onclick="removeTurnoRow(' + i + ')"><i class="fa-solid fa-trash"></i></button></div>' + (t.aberto ? htmlSalas(t, i) : '') + '</div>';
   }).join('');
 }
 
-function addTurnoRow() { var dias = _getDiasEvento(); var d = dias.length > 0 ? dias[0].label : ''; _turnosList.push({ id: 'T' + Date.now(), nome: d ? d + ' — ' : '', ch: 4 }); renderTurnosLista(); var inputs = document.querySelectorAll('#turnos-lista input[type=text]'); if (inputs.length) inputs[inputs.length - 1].focus(); }
+// ─── SALAS DO TURNO ──────────────────────────────────────
+var SALAS_PERFIL = [['Gestores', ['DIRETOR(A)','VICE DIRETOR(A)']], ['Coordenadores', ['COORDENADOR(A)']], ['Secretários escolares', ['SECRETÁRIO(A) ESCOLAR']]];
+var PASTAS = ['Educação Infantil', 'Ciclo de Alfabetização (1º ao 3º ano)', '4º e 5º ano', '6º ao 9º ano', 'EJA', 'Educação Especial'];
+function novaSala(nome, cargos) { return { id: 'S' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6), nome: nome || '', cargos: cargos || [] }; }
+function abreSalas(i) { _turnosList[i].aberto = !_turnosList[i].aberto; renderTurnosLista(); }
+function htmlSalas(t, i) {
+  var ant = _turnosList.slice(0, i).reverse().find(function(x) { return (x.salas || []).length; });
+  return '<div style="margin-top:10px"><p style="font-size:12px;color:var(--muted);margin-bottom:6px">' + ((t.salas || []).length ? 'Marque os cargos de cada sala. Sem cargo marcado, a sala recebe qualquer pessoa.' : 'Sem salas, todos ficam juntos neste turno (grupão).') + '</p>' +
+    (t.salas || []).map(function(s, k) {
+      return '<div class="sala-ln"><input type="text" value="' + esc(s.nome) + '" placeholder="Nome da sala ou da pasta" aria-label="Nome da sala" oninput="_turnosList[' + i + '].salas[' + k + '].nome=this.value"><button type="button" class="btn btn-secondary btn-sm" aria-label="Remover sala" onclick="_turnosList[' + i + '].salas.splice(' + k + ',1);renderTurnosLista()"><i class="fa-solid fa-xmark"></i></button>' +
+        '<div style="flex-basis:100%;display:flex;flex-wrap:wrap;gap:5px">' + _cargosList.map(function(c, z) { var on = s.cargos.indexOf(c) >= 0; return '<button type="button" class="cargo-preset-btn' + (on ? ' on' : '') + '" aria-pressed="' + on + '" onclick="cargoSala(' + i + ',' + k + ',' + z + ')">' + (on ? '✓ ' : '') + esc(c) + '</button>'; }).join('') + '</div></div>';
+    }).join('') +
+    '<div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:8px"><button type="button" class="cargo-preset-btn" onclick="porSalas(' + i + ',\'nova\')">+ Sala</button><button type="button" class="cargo-preset-btn" onclick="porSalas(' + i + ',\'perfil\')">+ Por perfil (gestores, coordenadores, secretários)</button><button type="button" class="cargo-preset-btn" onclick="porSalas(' + i + ',\'pasta\')">+ Por pasta</button>' + (ant ? '<button type="button" class="cargo-preset-btn" onclick="porSalas(' + i + ',\'igual\')">Copiar do turno anterior</button>' : '') + '</div></div>';
+}
+function cargoSala(i, k, z) {
+  var c = _cargosList[z], l = _turnosList[i].salas, tem = l[k].cargos.indexOf(c) >= 0;
+  l.forEach(function(s) { s.cargos = s.cargos.filter(function(x) { return x !== c; }); }); if (!tem) l[k].cargos.push(c); renderTurnosLista();   // cada cargo fica em uma sala só
+}
+function porSalas(i, tipo) {
+  var t = _turnosList[i], l = t.salas = t.salas || [];
+  if (tipo === 'nova') l.push(novaSala());
+  if (tipo === 'pasta') PASTAS.forEach(function(p) { l.push(novaSala(p)); });
+  if (tipo === 'perfil') SALAS_PERFIL.forEach(function(p) { p[1].forEach(addCargoTag); l.push(novaSala(p[0], p[1].slice())); });
+  if (tipo === 'igual') { var a = _turnosList.slice(0, i).reverse().find(function(x) { return (x.salas || []).length; }); t.salas = a.salas.map(function(s) { return novaSala(s.nome, s.cargos.slice()); }); }
+  renderTurnosLista();
+}
+
+function addTurnoRow() { var dias = _getDiasEvento(); var d = dias.length > 0 ? dias[0].label : ''; _turnosList.push({ id: 'T' + Date.now(), nome: d ? d + ' — ' : '', ch: 4 }); renderTurnosLista(); var inputs = document.querySelectorAll('#turnos-lista input[type=text]'); var u = document.getElementById('nome-turno-' + (_turnosList.length - 1)); if (u) u.focus(); }
 function removeTurnoRow(i) { _turnosList.splice(i, 1); renderTurnosLista(); }
 function gerarTurnosAuto(nomesTurnos) { var dias = _getDiasEvento(); if (!dias.length) { alert('Preencha as datas do evento primeiro.'); return; } _turnosList = []; dias.forEach(function(d) { nomesTurnos.forEach(function(nome) { _turnosList.push({ id: 'T' + Date.now() + Math.random().toString(36).slice(2), nome: d.label + ' — ' + nome, ch: 4 }); }); }); renderTurnosLista(); }
 function atualizarNomeTurno(i, diaLabel, nomeAtual) { var parteNome = nomeAtual.includes(' — ') ? nomeAtual.split(' — ').slice(1).join(' — ') : nomeAtual; _turnosList[i].nome = diaLabel ? diaLabel + ' — ' + parteNome : parteNome; document.getElementById('nome-turno-' + i).value = _turnosList[i].nome; }
@@ -1434,8 +1469,8 @@ function atualizarNomeTurno(i, diaLabel, nomeAtual) { var parteNome = nomeAtual.
 function initCargoEditor(lista) { _cargosList = lista && lista.length ? lista.slice() : []; renderCargoTags(); renderCargoPresets(); }
 function renderCargoTags() { var wrap = document.getElementById('cargo-tags-wrap'); var input = document.getElementById('cargo-tag-input'); wrap.querySelectorAll('.cargo-tag').forEach(function(t) { t.remove(); }); _cargosList.forEach(function(cargo, i) { var tag = document.createElement('span'); tag.className = 'cargo-tag'; tag.innerHTML = esc(cargo) + '<button type="button" onclick="removeCargoTag(' + i + ')" title="Remover">×</button>'; wrap.insertBefore(tag, input); }); }
 function renderCargoPresets() { var container = document.getElementById('cargo-presets'); container.innerHTML = ''; CARGOS_PRESET.forEach(function(cargo) { if (_cargosList.indexOf(cargo) >= 0) return; var btn = document.createElement('button'); btn.type = 'button'; btn.className = 'cargo-preset-btn'; btn.textContent = '+ ' + cargo; btn.onclick = function() { addCargoTag(cargo); }; container.appendChild(btn); }); }
-function addCargoTag(val) { val = String(val || '').trim().toUpperCase(); if (!val || _cargosList.indexOf(val) >= 0) return; _cargosList.push(val); renderCargoTags(); renderCargoPresets(); document.getElementById('cargo-tag-input').value = ''; }
-function removeCargoTag(i) { _cargosList.splice(i, 1); renderCargoTags(); renderCargoPresets(); }
+function addCargoTag(val) { val = String(val || '').trim().toUpperCase(); if (!val || _cargosList.indexOf(val) >= 0) return; _cargosList.push(val); renderCargoTags(); renderCargoPresets(); renderTurnosLista(); document.getElementById('cargo-tag-input').value = ''; }
+function removeCargoTag(i) { var c = _cargosList.splice(i, 1)[0]; _turnosList.forEach(function(t) { (t.salas || []).forEach(function(s) { s.cargos = s.cargos.filter(function(x) { return x !== c; }); }); }); renderCargoTags(); renderCargoPresets(); renderTurnosLista(); }
 function focusCargoInput() { document.getElementById('cargo-tag-input').focus(); }
 function cargoKeydown(e) { if (e.key === 'Enter' || e.key === ',') { e.preventDefault(); addCargoTag(e.target.value); } else if (e.key === 'Backspace' && e.target.value === '' && _cargosList.length > 0) removeCargoTag(_cargosList.length - 1); }
 function cargoTagInputResize(inp) { inp.style.width = Math.max(120, inp.value.length * 9) + 'px'; }
@@ -1603,19 +1638,20 @@ function renderPresencaTable(fid, turnosArr, f) {
   var botoesTodos = turnosArr.map(function(t) {
      return '<button class="btn btn-success btn-sm" onclick="marcarTodos(\'' + t.id + '\',true)"><i class="fa-solid fa-check"></i> ' + esc(t.nome) + '</button>' +
             '<button class="btn btn-secondary btn-sm" onclick="marcarTodos(\'' + t.id + '\',false)"><i class="fa-solid fa-xmark"></i> Limpar</button>' +
-            '<button class="btn btn-cyan btn-sm" onclick="abrirQrTurno(\'' + t.id + '\',' + JSON.stringify(t.nome).replace(/"/g, '&quot;') + ')"><i class="fa-solid fa-display"></i> Telão ' + esc(t.nome) + '</button>';
+            ((t.salas || []).length ? t.salas.map(function(s) { return [t.id + '~' + s.id, s.nome]; }) : [[t.id, t.nome]]).map(function(q) { return '<button class="btn btn-cyan btn-sm" onclick="abrirQrTurno(\'' + q[0] + '\')"><i class="fa-solid fa-display"></i> Telão ' + esc(q[1]) + '</button>'; }).join('');
    }).join('');
   var theadTurnos = turnosArr.map(function(t) { return '<th style="text-align:center">' + esc(t.nome) + '<br><small style="font-weight:400;text-transform:none">' + (t.ch || 0) + 'h</small></th>'; }).join('');
   var html = '<div class="card"><div class="card-head" style="flex-wrap:wrap;gap:10px"><span class="card-head-title"><i class="fa-solid fa-clipboard-check" style="color:var(--blue2)"></i> Lista de Presença — ' + esc(f ? f.nome : '') + '</span><div style="display:flex;gap:8px;flex-wrap:wrap">' + botoesTodos + '</div></div><div class="card-body" style="padding:0"><div class="tbl-wrap"><table class="tbl"><thead><tr><th>#</th><th>Participante</th><th>Escola / Secretaria</th>' + theadTurnos + '<th style="text-align:center">CH</th></tr></thead><tbody>';
   parts.forEach(function(p, i) {
     var chP = 0;
-    var tdsTurnos = turnosArr.map(function(t) { var pr = pres.find(function(x) { return x.participanteId === p.id && x.turno === t.id; }); var chk = pr && pr.presente === 'SIM'; if (chk) chP += Number(t.ch) || 0; return '<td><div class="toggle-cell"><input type="checkbox" id="chk_' + t.id + '_' + p.id + '" ' + (chk ? 'checked' : '') + ' onchange="marcarPresenca(\'' + p.id + '\',\'' + t.id + '\',this.checked)"><span class="toggle-label ' + (chk ? 'presente' : 'ausente') + '" id="lbl_' + t.id + '_' + p.id + '">' + (chk ? 'Presente' : 'Ausente') + '</span></div></td>'; }).join('');
+    var tdsTurnos = turnosArr.map(function(t) { var pr = pres.find(function(x) { return x.participanteId === p.id && x.turno === t.id; }); var chk = pr && pr.presente === 'SIM'; if (chk) chP += Number(t.ch) || 0; return '<td><div class="toggle-cell"><input type="checkbox" id="chk_' + t.id + '_' + p.id + '" ' + (chk ? 'checked' : '') + ' onchange="marcarPresenca(\'' + p.id + '\',\'' + t.id + '\',this.checked)"><span class="toggle-label ' + (chk ? 'presente' : 'ausente') + '" id="lbl_' + t.id + '_' + p.id + '">' + (chk ? 'Presente' : 'Ausente') + '</span></div>' + (chk && pr.sala ? '<small style="display:block;text-align:center;color:var(--muted)">' + esc(nomeSala(t, pr.sala)) + '</small>' : '') + '</td>'; }).join('');
     html += '<tr><td>' + (i+1) + '</td><td style="font-weight:500">' + esc(p.nome) + '</td><td style="font-size:12px;color:var(--muted)">' + esc(p.secretaria || '—') + '</td>' + tdsTurnos + '<td style="text-align:center"><strong id="ch-' + p.id + '">' + (chP > 0 ? chP + 'h' : '—') + '</strong></td></tr>';
   });
   html += '</tbody></table></div></div><div style="padding:14px 20px;background:var(--gray-lt);border-top:1px solid var(--border);font-size:12px;color:var(--muted);border-radius:0 0 12px 12px"><i class="fa-solid fa-info-circle"></i> As presenças são salvas automaticamente ao marcar/desmarcar.</div></div>';
   cont.innerHTML = html;
 }
 
+function nomeSala(t, id) { var s = (t.salas || []).find(function(x) { return x.id === id; }); return s ? s.nome : ''; }
 function marcarPresenca(participanteId, turnoId, presente) {
   var fid = S.formacaoAtiva || document.getElementById('pres-formacao-sel').value;
   var lbl = document.getElementById('lbl_' + turnoId + '_' + participanteId);
@@ -1689,6 +1725,9 @@ function renderCertificados(fid, resumo) {
 
   html += '<div id="fila-emails-panel"></div>';
 
+  var dup = resumo.filter(function(r) { return r.certStatus !== 'Emitido' && r.presencasPorTurno.some(function(t) { return t.conferir; }); });
+  if (dup.length) html += '<div class="alert alert-warn" style="display:block"><b><i class="fa-solid fa-triangle-exclamation"></i> Confira antes de emitir:</b> ' + dup.length + ' pessoa(s) confirmaram a presença no mesmo celular que já tinha confirmado outra. Pode ser um colega ajudando ou alguém que não veio.<br>' + dup.map(function(r) { return esc(r.nome); }).join(', ') + '</div>';
+  if (isAdmin) html += '<p style="margin-bottom:16px;display:flex;gap:8px;flex-wrap:wrap"><button class="btn btn-secondary" onclick="abrirArte(\'' + fid + '\')"><i class="fa-solid fa-certificate"></i> Arte e prévia do certificado</button></p>';
   if (isAdmin && pendentes > 0) {
     html += '<div class="card" style="margin-bottom:16px"><div class="card-body" style="display:flex;align-items:center;gap:16px;flex-wrap:wrap">' +
       '<div><i class="fa-solid fa-rocket" style="color:var(--blue2);font-size:20px"></i></div>' +
@@ -1713,7 +1752,7 @@ function renderCertificados(fid, resumo) {
     var tdsTurnos = turnosArr.map(function(t) {
       var pp  = (r.presencasPorTurno || []).find(function(x) { return x.turnoId === t.id; });
       var sim = pp && pp.presente === 'SIM';
-      return '<td><span class="badge badge-' + (sim ? 'green' : 'gray') + '">' + (sim ? '✔ Presente' : 'Ausente') + '</span></td>';
+      return '<td><span class="badge badge-' + (sim ? 'green' : 'gray') + '">' + (sim ? '✔ Presente' : 'Ausente') + '</span>' + (sim && pp.sala ? '<br><small style="color:var(--muted)">' + esc(pp.sala) + '</small>' : '') + '</td>';
     }).join('');
     html += '<tr>' +
       '<td style="font-weight:500">' + esc(r.nome) + '</td>' +
@@ -1722,12 +1761,13 @@ function renderCertificados(fid, resumo) {
       '<td><strong>' + (r.chTotal > 0 ? r.chTotal + 'h' : '—') + '</strong></td>' +
       '<td>' + (r.certStatus === 'Emitido'
         ? '<span class="badge badge-green"><i class="fa-solid fa-check"></i> Emitido</span>'
-        : r.chTotal > 0 ? '<span class="badge badge-gold"><i class="fa-solid fa-clock"></i> Pendente</span>'
+        : r.certStatus === 'Cancelado' ? '<span class="badge badge-red">Cancelado</span>' : r.chTotal > 0 ? '<span class="badge badge-gold"><i class="fa-solid fa-clock"></i> Pendente</span>'
         : '<span class="badge badge-gray">—</span>') + '</td>' +
       '<td style="white-space:nowrap">' +
         (r.certStatus === 'Emitido'
           ? '<button class="btn btn-secondary btn-sm" onclick="pdfCert(\'' + esc(r.certId) + '\',this)"><i class="fa-solid fa-file-pdf" style="color:var(--red)"></i> PDF</button>' +
-            ' <button class="btn btn-cyan btn-sm" onclick=\'openModalReenvio("' + r.certId + '","' + esc(r.nome) + '","' + esc(r.email || '') + '")\'><i class="fa-solid fa-paper-plane"></i> Reenviar</button>'
+            ' <button class="btn btn-cyan btn-sm" onclick=\'openModalReenvio("' + r.certId + '","' + esc(r.nome) + '","' + esc(r.email || '') + '")\'><i class="fa-solid fa-paper-plane"></i> Reenviar</button>' +
+            (isAdmin ? ' <button class="btn btn-secondary btn-sm" onclick="refazerCerts(\'' + fid + '\',\'' + esc(r.certId) + '\')" title="Refazer o PDF" aria-label="Refazer o PDF"><i class="fa-solid fa-rotate-right"></i></button> <button class="btn btn-danger btn-sm" onclick="cancelarCert(\'' + esc(r.certId) + '\',this)" data-n="' + esc(r.nome) + '" title="Cancelar o certificado" aria-label="Cancelar o certificado"><i class="fa-solid fa-ban"></i></button>' : '')
           : r.chTotal > 0
             ? '<button class="btn btn-primary btn-sm" onclick="emitirIndividual(\'' + r.id + '\',this)"><i class="fa-solid fa-certificate"></i> Emitir</button>'
             : '—') +
@@ -1867,10 +1907,11 @@ function validarCert() {
           '<div style="margin:6px 0"><strong>Carga Horária:</strong><br>' + esc(r.ch) + 'h</div>' +
           '<div style="margin:6px 0"><strong>Emitido em:</strong><br>' + fmtDate(r.emitidoEm) + '</div>' +
           '</div>' +
+          ((r.turnos || []).length ? '<p style="margin-top:12px"><strong>Presenças:</strong><br>' + r.turnos.map(function(t) { return esc(t.nome) + (t.sala ? ' (' + esc(t.sala) + ')' : '') + ': ' + esc(t.ch) + 'h'; }).join('<br>') + '</p>' : '') +
           (r.url ? '<div style="margin-top:20px"><a href="' + r.url + '" target="_blank" class="btn btn-primary"><i class="fa-solid fa-file-pdf"></i> Abrir PDF</a></div>' : '') +
           '<p style="margin-top:16px;font-size:12px;color:#555">Documento emitido pela Secretaria Municipal de Educação de Viseu — Pará.</p></div>';
       } else {
-        div.innerHTML = '<div class="cert-invalido"><div style="font-size:48px;margin-bottom:12px">❌</div><h2>Certificado Não Encontrado</h2><p style="font-size:14px;margin-top:8px">O código <strong>' + esc(id) + '</strong> não corresponde a nenhum certificado emitido pela SEMED Viseu.</p></div>';
+        div.innerHTML = '<div class="cert-invalido"><div style="font-size:48px;margin-bottom:12px">❌</div><h2>' + (r.cancelado ? 'Certificado Cancelado' : 'Certificado Não Encontrado') + '</h2><p style="font-size:14px;margin-top:8px">O código <strong>' + esc(id) + '</strong> ' + (r.cancelado ? 'foi cancelado e não vale mais.' : 'não corresponde a nenhum certificado emitido pela SEMED Viseu.') + '</p></div>';
       }
     })
     .withFailureHandler(function(e) { document.getElementById('res-validacao').innerHTML = '<div class="alert alert-warn"><i class="fa-solid fa-triangle-exclamation"></i> Erro: ' + esc(String(e)) + '</div>'; })
@@ -1978,6 +2019,71 @@ function salvarSenha() {
 // ─── CERTIFICADO E TELÃO ─────────────────────────────────
 function pdfCert(id, b) { var t = b.innerHTML; b.disabled = true; b.innerHTML = '<i class="fa-solid fa-circle-notch fa-spin"></i>'; pedirPdf('pdfCertificado', [id], acesso.token).catch(function (e) { toast(e.message, 'err'); }).then(function () { b.disabled = false; b.innerHTML = t; }); }
 function abrirQrTurno(turnoId) { gravar('formacoes_equipe', Object.assign(ler('formacoes_equipe') || {}, { token: acesso.token, user: acesso.user, reentrar: false })); window.open('equipe.html#' + S.formacaoAtiva + '.' + turnoId, '_blank'); }
+
+// ─── ARTE DO CERTIFICADO, FORMAÇÃO PONTUAL E DUPLICAR ────
+var ARTE = '', previaUrl = '';
+function el(i) { return document.getElementById(i); }
+function achar(id) { return S.formacoes.find(function (f) { return f.id === id; }); }
+document.getElementById('lista-pastas').innerHTML = PASTAS.concat(['Gestão Escolar', 'Censo Escolar', 'Inspeção Escolar']).map(function (p) { return '<option value="' + esc(p) + '">'; }).join('');
+function formacaoPronta(fid, nome) { el('pr-nome').textContent = nome; el('pr-arte').onclick = function () { closeModal('modal-pronta'); abrirArte(fid, nome); }; openModal('modal-pronta'); }
+function msgArte(t, tipo) { var m = el('ar-msg'); m.style.display = t ? '' : 'none'; m.className = 'alert alert-' + (tipo || 'info'); m.textContent = t || ''; }
+function modeloVeio(fid, r) {
+  if (ARTE !== fid) return; if (!r.ok) return msgArte(r.error, 'red');
+  var a = el('ar-link'); a.href = r.url; a.style.cssText = '';
+  el('ar-refazer').style.display = r.prontos ? '' : 'none'; el('ar-refazer').firstElementChild.textContent = r.prontos + ' certificado(s) deste evento já têm PDF pronto com a arte anterior.';
+}
+function abrirArte(fid, nome) {
+  ARTE = fid; var f = achar(fid); el('ar-nome').textContent = nome || (f && f.nome) || ''; el('ar-link').removeAttribute('href'); el('ar-link').style.cssText = 'pointer-events:none;opacity:.5'; el('ar-refazer').style.display = 'none'; el('arte-ver').innerHTML = ''; msgArte('');
+  openModal('modal-arte'); google.script.run.withSuccessHandler(function (r) { modeloVeio(fid, r); }).withFailureHandler(function (e) { msgArte(e, 'red'); }).modeloCertificado(fid);
+}
+function mandarArte(inp) {
+  var a = inp.files[0], fid = ARTE; inp.value = ''; if (!a) return;
+  var u = URL.createObjectURL(a), im = new Image();
+  im.onerror = function () { URL.revokeObjectURL(u); msgArte('Este arquivo não abriu como imagem. Use PNG ou JPG.', 'red'); };
+  im.onload = function () {
+    URL.revokeObjectURL(u); var w = im.naturalWidth, h = im.naturalHeight, c = document.createElement('canvas'), x;
+    if (Math.abs(w / h / (297 / 210) - 1) > 0.03) return msgArte('A arte precisa ser A4 deitado (29,7 × 21 cm). Esta imagem tem ' + w + ' × ' + h + ' pontos' + (h > w ? ' e está em pé.' : '.'), 'red');
+    c.width = 2480; c.height = 1754; x = c.getContext('2d'); x.fillStyle = '#fff'; x.fillRect(0, 0, 2480, 1754); x.imageSmoothingQuality = 'high'; x.drawImage(im, 0, 0, 2480, 1754);
+    msgArte('Enviando a arte… pode levar meio minuto.'); el('ar-previa').disabled = true;
+    google.script.run.withSuccessHandler(function (r) { el('ar-previa').disabled = false; if (!r.ok) return msgArte(r.error, 'red'); msgArte('Arte trocada.' + (w < 1500 ? ' A imagem é pequena e pode sair borrada na impressão.' : '') + ' Veja a prévia para conferir.', w < 1500 ? 'warn' : 'ok'); modeloVeio(fid, r); el('arte-ver').innerHTML = ''; })
+      .withFailureHandler(function (e) { el('ar-previa').disabled = false; msgArte(e, 'red'); }).enviarArte(fid, c.toDataURL('image/jpeg', 0.92).split(',')[1]);
+  };
+  im.src = u;
+}
+function verPrevia() {
+  var b = el('ar-previa'), fid = ARTE, t = b.innerHTML; b.disabled = true; b.innerHTML = '<i class="fa-solid fa-circle-notch fa-spin"></i> Montando a prévia…';
+  central('previaCertificado', [fid], acesso.token).then(function (r) {
+    if (r.sessao) return sair('Seu acesso venceu. Entre de novo.'); if (!r.ok) throw new Error(r.error); if (ARTE !== fid) return;
+    if (navigator.pdfViewerEnabled === false) return abrirPdf(r);
+    var s = atob(r.pdf), u = new Uint8Array(s.length); for (var i = 0; i < s.length; i++) u[i] = s.charCodeAt(i);
+    if (previaUrl) URL.revokeObjectURL(previaUrl); previaUrl = URL.createObjectURL(new Blob([u], { type: 'application/pdf' }));
+    el('arte-ver').innerHTML = '<iframe title="Prévia do certificado" src="' + previaUrl + '#view=Fit"></iframe>'; el('arte-ver').scrollIntoView({ block: 'nearest' });
+  }).catch(function (e) { msgArte(e.message, 'red'); }).then(function () { b.disabled = false; b.innerHTML = t; });
+}
+function refazerCerts(fid, certId) {
+  confirm2(certId ? 'Refazer certificado' : 'Refazer certificados', 'O PDF será montado de novo com a arte, o nome e as presenças de agora. O código continua o mesmo.', function () {
+    google.script.run.withSuccessHandler(function (r) { if (!r.ok) return toast(r.error, 'err'); toast(r.total + ' certificado(s) serão refeitos quando forem abertos.' + (r.semPresenca ? ' ' + r.semPresenca + ' sem presença não mudaram: cancele se for o caso.' : ''), 'ok'); el('ar-refazer').style.display = 'none'; if (el('cert-formacao-sel').value === fid) carregarCertificados(); }).withFailureHandler(function (e) { toast(e, 'err'); }).refazerCertificados(fid, certId || '');
+  });
+}
+function cancelarCert(certId, b) {
+  var m = prompt('Cancelar o certificado de ' + b.dataset.n + '?\nQuem conferir o código verá que ele foi cancelado.\n\nMotivo (fica no histórico):'); if (m === null) return; if (!m.trim()) return toast('Informe o motivo.', 'err');
+  google.script.run.withSuccessHandler(function (r) { if (!r.ok) return toast(r.error, 'err'); toast('Certificado cancelado.', 'ok'); carregarCertificados(); }).withFailureHandler(function (e) { toast(e, 'err'); }).cancelarCertificado(certId, m.trim());
+}
+function duplicarFormacao(id) {
+  var f = Object.assign({}, achar(id)); openModalFormacao(f); el('mf-title').textContent = 'Nova Formação (cópia)'; el('mf-id').value = ''; el('mf-modelo').value = id; el('mf-del-btn').style.display = 'none'; el('mf-status').value = 'Ativa';
+  ['mf-data-inicio', 'mf-data-fim', 'mf-insc-inicio', 'mf-insc-fim'].forEach(function (x) { el(x).value = ''; });
+  _turnosList.forEach(function (t, i) { t.id = 'T' + Date.now() + i; t.nome = t.nome.replace(/^\S+ \d\d\/\d\d — /, ''); (t.salas || []).forEach(function (s) { s.id = novaSala().id; }); }); renderTurnosLista(); el('mf-nome').focus(); toast('Mude o nome, as datas e confira os turnos.', 'inf');
+}
+function abrirPontual() {
+  ['nome', 'pasta', 'local'].forEach(function (x) { el('fp-' + x).value = ''; }); el('fp-data').value = agora().slice(0, 10); el('fp-ch').value = 4;
+  el('fp-modelo').innerHTML = '<option value="">Arte padrão da SEMED</option>' + S.formacoes.filter(function (f) { return f.templateDocId; }).reverse().map(function (f) { return '<option value="' + esc(f.id) + '">Igual a: ' + esc(f.nome) + ' (' + fmtDate(f.dataInicio) + ')</option>'; }).join(''); openModal('modal-pontual');
+}
+function salvarPontual() {
+  var n = el('fp-nome').value.trim(), p = el('fp-pasta').value.trim(), d = el('fp-data').value, ch = Number(el('fp-ch').value);
+  if (!n || !p || !d || !(ch > 0)) return toast('Preencha nome, pasta, data e carga horária.', 'err'); lockBtn('fp-btn');
+  google.script.run.withSuccessHandler(function (r) { unlockBtn('fp-btn'); if (!r.ok) return toast(r.error, 'err'); ajustarCampos(r.id, 'Escola ou setor', []); closeModal('modal-pontual'); loadInitData(); loadDashboard(); formacaoPronta(r.id, n); }).withFailureHandler(function (e) { unlockBtn('fp-btn'); toast(e, 'err'); })
+    .addFormacao({ nome: n, pasta: p, dataInicio: d, dataFim: d, local: el('fp-local').value.trim(), vagas: 0, inscricoesAbertas: true, exibirVagas: false, aprovarManual: false, arteUrl: '', listaCargos: CARGOS_PRESET.slice(), dataInscricaoFim: d, modeloDe: el('fp-modelo').value, turnos: [{ id: 'T' + Date.now(), nome: 'Encontro', ch: ch }] });
+}
 function emitirLote() {
   var fid = S.formacaoAtiva || document.getElementById('cert-formacao-sel').value;
   confirm2('Emitir certificados', 'Todos os participantes com presença e sem certificado recebem agora. Confira as presenças antes: a carga horária do certificado é a dos turnos marcados.', function () {
@@ -1995,6 +2101,8 @@ function tabela(cab, l) { return '<div class="tbl-wrap"><table class="tbl"><thea
 function dadosRelatorio() {
   var t = document.getElementById('rel-tipo').value, g = REL.gente, F = {}; REL.formacoes.forEach(function (f) { F[f.id] = f; });
   if (t === 'servidor') { var m = {}; g.forEach(function (p) { var x = m[p.k] = m[p.k] || { n: p.nome, c: p.cpf, ca: p.cargo, e: p.escola, f: 0, h: 0 }; if (p.ch) { x.f++; x.h += p.ch; } }); return { cab: ['Servidor','CPF','Cargo','Escola ou setor','Formações com presença','Carga horária'], l: Object.values(m).sort(function (a, b) { return a.n.localeCompare(b.n); }).map(function (x) { return [x.n, x.c, x.ca, x.e, x.f, x.h + ' h']; }) }; }
+  if (t === 'sala') { var ls = []; REL.formacoes.forEach(function (f) { f.turnos.forEach(function (x) { var c = {}; g.forEach(function (p) { var i = p.f === f.id ? p.turnos.indexOf(x.id) : -1; if (i >= 0) { var s = (p.salas || [])[i] || ''; c[s] = (c[s] || 0) + 1; } }); var ss = (x.salas || []).map(function (s) { return [s.id, s.nome]; }); if (!ss.length) ss = [['', 'Todos juntos']]; else if (c['']) ss.push(['', 'Sem sala informada']); ss.forEach(function (s) { ls.push([f.nome, x.nome, s[1], c[s[0]] || 0]); }); }); }); return { cab: ['Formação','Turno','Sala','Presentes'], l: ls }; }
+  if (t === 'pasta') { var pa = {}; REL.formacoes.forEach(function (f) { var n = f.pasta || 'Não informada', x = pa[n] = pa[n] || [0, 0, 0]; x[0]++; g.forEach(function (p) { if (p.f === f.id && p.ch) { x[1]++; x[2] += p.ch; } }); }); return { cab: ['Pasta','Formações','Participações','Horas somadas'], l: Object.keys(pa).sort().map(function (n) { return [n].concat(pa[n]); }) }; }
   var k = { escola: 'escola', polo: 'polo', cargo: 'cargo' }[t], a = {}; g.forEach(function (p) { var n = p[k] || 'Não informado', x = a[n] = a[n] || [0, 0]; x[0]++; if (p.ch) x[1]++; });
   return { cab: [{ escola: 'Escola ou setor', polo: 'Polo', cargo: 'Cargo' }[t], 'Inscritos', 'Compareceram', 'Frequência'], l: Object.keys(a).sort(function (x, y) { return x.localeCompare(y); }).map(function (n) { return [n, a[n][0], a[n][1], Math.round(a[n][1] / a[n][0] * 100) + '%']; }) };
 }

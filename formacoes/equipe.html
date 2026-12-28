@@ -11,6 +11,7 @@
 <body>
 <style>
 .gente{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:#fff;border:1px solid var(--borda);border-radius:12px;padding:11px 13px;margin-bottom:7px;min-height:62px}.gente b{display:block;line-height:1.25;overflow-wrap:anywhere}.gente span{flex:1;min-width:0}.gente i{font-size:26px;color:#b3c0b5}.gente.s{background:var(--claro);border-color:#8fc4a3}.gente.s i{color:var(--verde)}
+.gente .tag{flex:none;margin-top:4px}.gente .tag i{font-size:13px;color:inherit}
 .tur{display:flex;gap:7px;overflow-x:auto;padding-bottom:6px;margin-bottom:8px}.tur button{white-space:nowrap;border:2px solid var(--borda);background:#fff;border-radius:10px;min-height:46px;padding:0 14px;font-weight:700}.tur .on{border-color:var(--verde);background:var(--claro);color:#0f5a2a}
 .conta{font:700 30px Sora;color:var(--esc)}.conta small{font:400 15px 'DM Sans';color:var(--fraco)}
 @media(max-width:480px){.topo img{display:none}}.topo button{white-space:nowrap}
@@ -24,7 +25,7 @@
 <dialog id="dlg"></dialog>
 <script src="config.js"></script><script src="qrcode.js"></script><script src="jsqr.js"></script><script src="comum.js"></script>
 <script>
-var CS = 'formacoes_equipe', CE = 'formacoes_eventos', ss = ler(CS) || {}, evs = ler(CE) || {}, at = null, turno = '', filtro = 'todos', enviando = false, telao = null, cam = null;
+var CS = 'formacoes_equipe', CE = 'formacoes_eventos', ss = ler(CS) || {}, evs = ler(CE) || {}, at = null, turno = '', sala = '', filtro = 'todos', enviando = false, telao = null, cam = null;
 // evs[id] = { ev, dif (relógio), fila:[], erros:[], em }
 function salvar() { return gravar(CE, evs); }
 function pend(e) { return (e ? e.fila : [].concat.apply([], Object.values(evs).map(function (x) { return x.fila; }))).length; }
@@ -39,23 +40,29 @@ function lista(novos) {
   if (!novos && navigator.onLine) central('eventosEquipe', [], ss.token).then(function (r) { if (sessao(r)) return; if (!r.ok) throw new Error(r.error); if (!at) lista(r.eventos); }).catch(function (e) { aviso(e.message, true); if (!at) lista([]); });
 }
 function guardaEvento(r) { var v = evs[r.evento.id] || { fila:[], erros:[] }; v.ev = r.evento; v.dif = r.agora - Date.now(); v.em = agora(); evs[r.evento.id] = v; aplicar(v); return salvar(); }
-function aplicar(v) { var m = {}; v.ev.gente.forEach(function (g) { m[g.id] = g; }); v.fila.forEach(function (o) { if (o.novo) { if (!m[o.p]) { m[o.p] = { id:o.p, nome:o.novo.nome, cpf:'incluído agora', cargo:o.novo.cargo, escola:o.novo.escola, pr:{} }; v.ev.gente.push(m[o.p]); } } else if (m[o.p]) { if (o.sim) m[o.p].pr[o.t] = 1; else delete m[o.p].pr[o.t]; } }); }
-function abrir(id) { at = evs[id]; if (!at) return lista(); if (!at.ev.turnos.some(function (t) { return t.id === turno; })) turno = at.ev.turnos[0] ? at.ev.turnos[0].id : ''; filtro = 'todos';
-  tela('<button class="bt" data-a="voltar" style="margin-bottom:12px">' + fa('arrow-left') + ' Eventos</button><h1>' + esc(at.ev.nome) + '</h1><p class="d" style="margin-bottom:12px">' + periodo(at.ev) + '</p><div id="erros"></div><div class="tur" id="tur"></div><div class="lin" style="margin-bottom:10px"><p class="conta cresce" id="conta"></p><select id="fil" aria-label="Mostrar" style="min-height:46px;border-radius:10px;border:1px solid var(--borda);padding:0 8px;background:#fff"><option value="todos">Todos</option><option value="nao">Faltam</option><option value="sim">Presentes</option></select></div><div class="tr"><button class="bt p" data-a="camera">' + fa('camera') + ' Ler QR</button><button class="bt" data-a="telao">' + fa('display') + ' Telão</button></div><input id="busca" type="search" placeholder="Buscar pelo nome ou escola" aria-label="Buscar" autocomplete="off"><div id="gente"></div><button class="bt g" data-a="nova" style="margin-top:8px">' + fa('user-plus') + ' Incluir pessoa que não está na lista</button>');
+function aplicar(v) { var m = {}; v.ev.gente.forEach(function (g) { m[g.id] = g; }); v.fila.forEach(function (o) { if (o.novo) { if (!m[o.p]) { m[o.p] = { id:o.p, nome:o.novo.nome, cpf:'incluído agora', cargo:o.novo.cargo, escola:o.novo.escola, pr:{} }; v.ev.gente.push(m[o.p]); } } else if (m[o.p]) { if (o.sim) m[o.p].pr[o.t] = o.s || m[o.p].pr[o.t] || 1; else delete m[o.p].pr[o.t]; } }); }
+function abrir(id) { at = evs[id]; if (!at) return lista(); if (!at.ev.turnos.some(function (t) { return t.id === turno; })) turno = at.ev.turnos[0] ? at.ev.turnos[0].id : ''; filtro = 'todos'; if (!salas().some(function (s) { return s.id === sala; })) sala = '';
+  tela('<button class="bt" data-a="voltar" style="margin-bottom:12px">' + fa('arrow-left') + ' Eventos</button><h1>' + esc(at.ev.nome) + '</h1><p class="d" style="margin-bottom:12px">' + periodo(at.ev) + '</p><div id="erros"></div><div class="tur" id="tur"></div><div class="tur" id="sal" hidden></div><div class="lin" style="margin-bottom:10px"><p class="conta cresce" id="conta"></p><select id="fil" aria-label="Mostrar" style="min-height:46px;border-radius:10px;border:1px solid var(--borda);padding:0 8px;background:#fff"><option value="todos">Todos</option><option value="nao">Faltam</option><option value="sim">Presentes</option></select></div><div class="tr"><button class="bt p" data-a="camera">' + fa('camera') + ' Ler QR</button><button class="bt" data-a="telao">' + fa('display') + ' Telão</button></div><input id="busca" type="search" placeholder="Buscar pelo nome ou escola" aria-label="Buscar" autocomplete="off"><div id="gente"></div><button class="bt g" data-a="nova" style="margin-top:8px">' + fa('user-plus') + ' Incluir pessoa que não está na lista</button>');
   desenhar();
 }
+// Salas do turno aberto. Cada cargo tem uma sala; sala sem cargo recebe qualquer pessoa
+function salas() { var t = at && at.ev.turnos.find(function (x) { return x.id === turno; }); return t && t.salas || []; }
+function nomeSala(id) { var s = salas().find(function (x) { return x.id === id; }); return s ? s.nome : ''; }
+function salaDe(g) { var c = norm(g.cargo); return c && salas().find(function (s) { return (s.cargos || []).some(function (x) { return norm(x) === c; }); }) || null; }
 function desenhar() {
   if (!at || !$('gente')) return barra();
   $('tur').innerHTML = at.ev.turnos.map(function (t) { return '<button data-a="turno" data-v="' + esc(t.id) + '" class="' + (t.id === turno ? 'on' : '') + '" aria-pressed="' + (t.id === turno) + '">' + esc(t.nome) + '</button>'; }).join('');
+  var ss_ = salas(); $('sal').hidden = !ss_.length; $('sal').innerHTML = ss_.length ? [{ id:'', nome:'Todas as salas' }].concat(ss_).map(function (s) { return '<button data-a="sala" data-v="' + esc(s.id) + '" class="' + (s.id === sala ? 'on' : '') + '" aria-pressed="' + (s.id === sala) + '">' + esc(s.nome) + '</button>'; }).join('') : '';
   $('erros').innerHTML = at.erros.map(function (x, i) { return '<p class="av e">Não foi aceito: ' + esc(x.nome) + '. ' + esc(x.erro) + ' <button class="bt" data-a="limpar" data-v="' + i + '">Entendi</button></p>'; }).join('');
-  var b = norm($('busca').value), n = at.ev.gente.filter(function (g) { return g.pr[turno]; }).length;
-  $('conta').innerHTML = n + ' <small>de ' + at.ev.gente.length + ' presentes</small>';
-  var l = at.ev.gente.filter(function (g) { return (filtro === 'todos' || (filtro === 'sim') === !!g.pr[turno]) && (!b || norm(g.nome + ' ' + g.escola).indexOf(b) >= 0); }).sort(function (x, y) { return x.nome.localeCompare(y.nome); });
-  $('gente').innerHTML = l.slice(0, 150).map(function (g) { var s = !!g.pr[turno]; return '<button class="gente' + (s ? ' s' : '') + '" data-a="marcar" data-v="' + esc(g.id) + '" aria-pressed="' + s + '"><span><b>' + esc(g.nome) + '</b><span class="d">' + esc([g.cargo, g.escola].filter(Boolean).join(' · ') || g.cpf) + '</span></span>' + fa(s ? 'circle-check' : 'circle') + '</button>'; }).join('') + (l.length > 150 ? '<p class="vazio">Mais ' + (l.length - 150) + ' pessoas. Use a busca.</p>' : '') || '<p class="vazio">Ninguém com esse nome na lista.</p>';
+  var b = norm($('busca').value), da = sala ? at.ev.gente.filter(function (g) { var p = g.pr[turno], s = salaDe(g); return p ? p === sala : !s || s.id === sala; }) : at.ev.gente, n = da.filter(function (g) { return g.pr[turno]; }).length;
+  $('conta').innerHTML = n + ' <small>de ' + da.length + (sala ? ' nesta sala' : ' presentes') + '</small>';
+  var l = (b ? at.ev.gente : da).filter(function (g) { return (filtro === 'todos' || (filtro === 'sim') === !!g.pr[turno]) && (!b || norm(g.nome + ' ' + g.escola).indexOf(b) >= 0); }).sort(function (x, y) { return x.nome.localeCompare(y.nome); });
+  $('gente').innerHTML = l.slice(0, 150).map(function (g) { var s = !!g.pr[turno]; return '<button class="gente' + (s ? ' s' : '') + '" data-a="marcar" data-v="' + esc(g.id) + '" aria-pressed="' + s + '"><span><b>' + esc(g.nome) + '</b><span class="d">' + esc([g.cargo, g.escola].filter(Boolean).join(' · ') || g.cpf) + '</span>' + (ss_.length ? sl(g) : '') + '</span>' + fa(s ? 'circle-check' : 'circle') + '</button>'; }).join('') + (l.length > 150 ? '<p class="vazio">Mais ' + (l.length - 150) + ' pessoas. Use a busca.</p>' : '') || '<p class="vazio">Ninguém com esse nome na lista.</p>';
   barra();
 }
+function sl(g) { var p = g.pr[turno], s = p ? nomeSala(p) : (salaDe(g) || {}).nome; return s ? '<br><span class="tag' + (p ? ' s' : '') + '">' + fa('door-open') + ' ' + esc(s) + '</span>' : p ? '<br><span class="tag">Sem sala informada</span>' : ''; }
 function op(o) { o.op = Math.random().toString(36).slice(2) + Date.now().toString(36); at.fila.push(o); salvar(); }
-function marcar(id, sim) { var g = at.ev.gente.find(function (x) { return x.id === id; }); if (sim) g.pr[turno] = 1; else delete g.pr[turno]; op({ p:id, t:turno, sim:sim, em:agora(), nome:g.nome }); desenhar(); agendar(); }
+function marcar(id, sim) { var g = at.ev.gente.find(function (x) { return x.id === id; }); var s = sala || (salaDe(g) || {}).id || ''; if (sim) g.pr[turno] = s || 1; else delete g.pr[turno]; op({ p:id, t:turno, s:s, sim:sim, em:agora(), nome:g.nome }); desenhar(); agendar(); }
 var tEnv; function agendar() { clearTimeout(tEnv); tEnv = setTimeout(enviar, 4000); }
 function enviar(manual) {
   if (enviando || !ss.token || ss.reentrar) return; var id = Object.keys(evs).find(function (k) { return evs[k].fila.length; });
@@ -84,12 +91,15 @@ function lido(t) {
   var m = /^SEMED:([A-Z0-9]{5,30})$/.exec(t), g = m && at.ev.gente.find(function (x) { return x.id === m[1]; }), p = $('lido');
   if (navigator.vibrate) navigator.vibrate(g ? 120 : [80, 60, 80]);
   if (!g) { p.className = 'av e'; p.textContent = m ? 'Esta pessoa não está na lista deste evento. Atualize a lista ou inclua o nome.' : 'Este não é um QR de participante.'; return; }
-  var ja = g.pr[turno]; if (!ja) marcar(g.id, true); p.className = 'av v'; p.innerHTML = '<b>' + esc(g.nome) + '</b><br>' + (ja ? 'Já estava presente.' : 'Presença marcada.');
+  var ja = g.pr[turno], s = salaDe(g), troca = ja && sala && ja !== sala, fora = !ja && sala && s && s.id !== sala;
+  if (troca || fora) { p.className = 'av'; p.innerHTML = '<b>' + esc(g.nome) + '</b><br>' + (troca ? 'Já está presente em: ' + esc(nomeSala(ja) || 'sala não informada') : 'Pelo cargo, a sala é: ' + esc(s.nome)) + '<button class="bt g" style="margin-top:8px" data-a="aqui" data-v="' + esc(g.id) + '">Marcar em ' + esc(nomeSala(sala)) + '</button>'; return; }
+  if (!ja) marcar(g.id, true); p.className = 'av v'; p.innerHTML = '<b>' + esc(g.nome) + '</b><br>' + (ja ? 'Já estava presente.' : 'Presença marcada.') + (nomeSala(g.pr[turno]) ? '<br>' + esc(nomeSala(g.pr[turno])) : '');
 }
 // Telão: o código muda a cada 30 s e é calculado aqui, sem precisar de internet
 function abrirTelao() {
-  var k = at.ev.chaves[turno], t = at.ev.turnos.find(function (x) { return x.id === turno; }), id = at.ev.id, tn = turno, dif = at.dif, n0 = 0; if (!k) return;
-  var d = document.createElement('div'); d.id = 'telao'; d.innerHTML = '<button class="bt">Fechar</button><h1>' + esc(at.ev.nome) + '</h1><p>' + esc(t.nome) + '</p><div class="q"></div><p><b>Aponte a câmera do celular para confirmar sua presença</b></p><p id="tt"></p>'; document.body.appendChild(d);
+  if (salas().length && !sala) return aviso('Escolha a sala deste aparelho antes de abrir o telão.', true);
+  var lugar = turno + (sala ? '~' + sala : ''), k = at.ev.chaves[lugar], t = at.ev.turnos.find(function (x) { return x.id === turno; }), id = at.ev.id, tn = lugar, dif = at.dif, n0 = 0; if (!k) return aviso('Abra a lista com internet uma vez para preparar o telão desta sala.', true);
+  var d = document.createElement('div'); d.id = 'telao'; d.innerHTML = '<button class="bt">Fechar</button><h1>' + esc(at.ev.nome) + '</h1><p>' + esc(t.nome) + '</p>' + (sala ? '<h1 style="color:var(--verde)">' + esc(nomeSala(sala)) + '</h1>' : '') + '<div class="q"></div><p><b>Aponte a câmera do celular para confirmar sua presença</b></p><p id="tt"></p>'; document.body.appendChild(d);
   var trava = null, vigia; function acorda() { if (navigator.wakeLock && !document.hidden) navigator.wakeLock.request('screen').then(function (w) { trava = w; }).catch(function () {}); } acorda(); document.addEventListener('visibilitychange', acorda);
   if (d.requestFullscreen) d.requestFullscreen().catch(function () {});
   crypto.subtle.importKey('raw', new TextEncoder().encode(k), { name:'HMAC', hash:'SHA-256' }, false, ['sign']).then(function (ch) {
@@ -102,9 +112,9 @@ function abrirTelao() {
 var A = {
   abrir: abrir, voltar: function () { lista(); }, camera: camera, telao: abrirTelao, sinc: function () { enviar(true); },
   baixar: function (id, b) { b.disabled = true; b.innerHTML = fa('circle-notch fa-spin') + ' Baixando…'; central('baixarEvento', [id], ss.token).then(function (r) { if (sessao(r)) return; if (!r.ok) throw new Error(r.error); if (guardaEvento(r)) { aviso('Lista guardada neste aparelho.'); abrir(id); } }).catch(function (e) { b.disabled = false; b.innerHTML = 'Baixar lista'; aviso(e.message, true); }); },
-  turno: function (v) { turno = v; desenhar(); }, limpar: function (i) { at.erros.splice(+i, 1); salvar(); desenhar(); },
-  marcar: function (id) { var g = at.ev.gente.find(function (x) { return x.id === id; }); if (!g.pr[turno]) return marcar(id, true); dlg('<h2 style="margin-top:0">Tirar a presença?</h2><p>' + esc(g.nome) + '</p><div class="tr" style="margin-top:16px"><button class="bt" data-a="fechar">Voltar</button><button class="bt r" data-a="tirar" data-v="' + esc(id) + '">Tirar presença</button></div>'); },
-  tirar: function (id) { $('dlg').close(); marcar(id, false); }, fechar: function () { $('dlg').close(); },
+  turno: function (v) { turno = v; sala = ''; desenhar(); }, sala: function (v) { sala = v; desenhar(); }, aqui: function (id) { marcar(id, true); lido('SEMED:' + id); }, limpar: function (i) { at.erros.splice(+i, 1); salvar(); desenhar(); },
+  marcar: function (id) { var g = at.ev.gente.find(function (x) { return x.id === id; }); if (!g.pr[turno]) return marcar(id, true); if (sala && g.pr[turno] !== sala) return dlg('<h2 style="margin-top:0">Mudar de sala?</h2><p><b>' + esc(g.nome) + '</b><br>Presente em: ' + esc(nomeSala(g.pr[turno]) || 'sala não informada') + '</p><div class="tr" style="margin-top:16px"><button class="bt" data-a="fechar">Voltar</button><button class="bt p" data-a="mudar" data-v="' + esc(id) + '">Passar para ' + esc(nomeSala(sala)) + '</button></div>'); dlg('<h2 style="margin-top:0">Tirar a presença?</h2><p>' + esc(g.nome) + '</p><div class="tr" style="margin-top:16px"><button class="bt" data-a="fechar">Voltar</button><button class="bt r" data-a="tirar" data-v="' + esc(id) + '">Tirar presença</button></div>'); },
+  mudar: function (id) { $('dlg').close(); marcar(id, true); }, tirar: function (id) { $('dlg').close(); marcar(id, false); }, fechar: function () { $('dlg').close(); },
   nova: function () { dlg('<form data-f="nova"><h2 style="margin-top:0">Incluir pessoa</h2><label class="c">Nome completo<input name="nome" required data-maiusc="1" value="' + esc($('busca').value.toUpperCase()) + '"></label><label class="c">CPF<input name="cpf" required inputmode="numeric" placeholder="000.000.000-00"></label><label class="c">E-mail<input name="email" type="email" autocapitalize="none"><small>Sem e-mail, a pessoa não consegue baixar o certificado sozinha.</small></label><label class="c">Cargo<input name="cargo" list="lc"></label><label class="c">Escola ou setor<input name="escola" list="le"></label><datalist id="lc">' + at.ev.cargos.map(function (c) { return '<option value="' + esc(c) + '">'; }).join('') + '</datalist><datalist id="le">' + at.ev.escolas.map(function (c) { return '<option value="' + esc(c) + '">'; }).join('') + '</datalist><div class="tr"><button type="button" class="bt" data-a="fechar">Voltar</button><button class="bt p">Incluir e marcar</button></div></form>'); },
   sair: function () { if (pend()) return aviso('Há presenças que ainda não foram enviadas. Conecte à internet antes de sair.', true); dlg('<h2 style="margin-top:0">Sair?</h2><p>As listas baixadas serão apagadas deste aparelho.</p><div class="tr" style="margin-top:16px"><button class="bt" data-a="fechar">Voltar</button><button class="bt r" data-a="sair2">Sair</button></div>'); },
   sair2: function () { $('dlg').close(); ss = {}; evs = {}; gravar(CS, null); gravar(CE, null); entrar(); }
@@ -125,7 +135,7 @@ document.addEventListener('change', function (e) { if (e.target.id === 'fil') { 
 addEventListener('online', function () { enviar(); }); document.addEventListener('visibilitychange', function () { if (!document.hidden) enviar(); }); setInterval(enviar, 60000);
 if (!ss.token) { var pn = ler('formacoes_painel'); if (pn && pn.token) { ss = { token:pn.token, user:pn.user }; gravar(CS, ss); } }
 var alvo = location.hash.slice(1).split('.'); history.replaceState(null, '', location.pathname);
-if (ss.token && !ss.reentrar && alvo[0]) { turno = alvo[1]; tela('<p class="vazio">' + fa('circle-notch fa-spin') + '<br>Preparando o telão…</p>'); central('baixarEvento', [alvo[0]], ss.token).then(function (r) { if (sessao(r)) return; if (!r.ok) throw new Error(r.error); guardaEvento(r); turno = alvo[1]; abrir(alvo[0]); abrirTelao(); }).catch(function (e) { aviso(e.message, true); lista(); }); }
+var alT = (alvo[1] || '').split('~'); if (ss.token && !ss.reentrar && alvo[0]) { turno = alT[0]; tela('<p class="vazio">' + fa('circle-notch fa-spin') + '<br>Preparando o telão…</p>'); central('baixarEvento', [alvo[0]], ss.token).then(function (r) { if (sessao(r)) return; if (!r.ok) throw new Error(r.error); guardaEvento(r); turno = alT[0]; sala = alT[1] || ''; abrir(alvo[0]); abrirTelao(); }).catch(function (e) { aviso(e.message, true); lista(); }); }
 else if (ss.token && !ss.reentrar) { lista(); enviar(); } else entrar(ss.token ? 'Entre de novo. O que você marcou continua guardado.' : '');
 </script>
 </body>
