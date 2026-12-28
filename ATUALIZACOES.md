@@ -2,6 +2,13 @@
 
 Toda conversa anota aqui ao terminar. Regras em `CLAUDE.md`.
 
+## 28/12/2026 20:53 · diários: INEP e direção da escola sem digitar
+- Os seis diários já preenchem o INEP pela lista `INEPS` do `index.html` (a mesma do Monitoramento) e travam o campo. O nome do(a) diretor(a) vem da central (ESCOLAS_DADOS) quando a resposta traz `esc`.
+- Versões: EI 1.13.0, Ciclo 1.13.0, 4º/5º 1.9.0, 6º–9º 1.6.0, EJA 1ª/2ª 1.3.0, EJA 3ª/4ª 1.2.0.
+- **Falta no Apps Script (Robson, 29/12 de manhã):** criar o arquivo `EscolaDiario.gs` e colar uma linha no `doPost`. Sem isso os diários funcionam normalmente; só a direção não chega.
+- Três escolas ficaram fora da lista até confirmar o INEP: Antônio Rodrigues de Sousa (P. da Ponte), Maria Nunes (Olho d'Água) e o segundo cadastro da Divina Providência (Curupaiti).
+- **Não desfazer:** o que vem pronto fica em `t.oficial` e não vira lançamento do professor.
+
 ## 28/12/2026 19:59 · portal dos diários 1.4.1 e proteção contra clique repetido nos diários
 - Nos seis diários e no Diagnóstico do Ciclo (cada um no seu repositório): o botão fica travado até a central responder, pedido igual em andamento não vai de novo, clique duplo rápido vale por um e o pedido sem resposta é solto em 3 minutos. O bloco fica logo antes de `App.iniciar()` no `index.html`.
 - Versões: EI 1.12.4, Ciclo 1.12.1, 4º/5º 1.8.1, 6º–9º 1.5.1, EJA 1ª/2ª 1.2.1, EJA 3ª/4ª 1.1.1, Diagnóstico do Ciclo 1.4.1.
