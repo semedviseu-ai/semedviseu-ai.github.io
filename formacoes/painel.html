@@ -1694,7 +1694,7 @@ function renderPresencaTable(fid, turnosArr, f) {
      return '<button class="btn btn-success btn-sm" onclick="marcarTodos(\'' + t.id + '\',true)"><i class="fa-solid fa-check"></i> ' + esc(t.nome) + '</button>' +
             '<button class="btn btn-secondary btn-sm" onclick="marcarTodos(\'' + t.id + '\',false)"><i class="fa-solid fa-xmark"></i> Limpar</button>' +
             ((t.salas || []).length ? t.salas.map(function(s) { return [t.id + '~' + s.id, s.nome]; }) : [[t.id, t.nome]]).map(function(q) { return '<button class="btn btn-cyan btn-sm" onclick="abrirQrTurno(\'' + q[0] + '\')"><i class="fa-solid fa-display"></i> Telão ' + esc(q[1]) + '</button>'; }).join('');
-   }).join('');
+   }).join('') + '<button class="btn btn-secondary btn-sm" onclick="abrirQrTurno(\'lista\')"><i class="fa-solid fa-print"></i> Lista da recepção</button>';
   var theadTurnos = turnosArr.map(function(t) { return '<th style="text-align:center">' + esc(t.nome) + '<br><small style="font-weight:400;text-transform:none">' + (t.ch || 0) + 'h</small></th>'; }).join('');
   var html = '<div class="card"><div class="card-head" style="flex-wrap:wrap;gap:10px"><span class="card-head-title"><i class="fa-solid fa-clipboard-check" style="color:var(--blue2)"></i> Lista de Presença — ' + esc(f ? f.nome : '') + '</span><div style="display:flex;gap:8px;flex-wrap:wrap">' + botoesTodos + '</div></div><div class="card-body" style="padding:0"><div class="tbl-wrap"><table class="tbl"><thead><tr><th>#</th><th>Participante</th><th>Escola / Secretaria</th>' + theadTurnos + '<th style="text-align:center">CH</th></tr></thead><tbody>';
   parts.forEach(function(p, i) {

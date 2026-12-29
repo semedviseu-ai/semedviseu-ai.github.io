@@ -2,6 +2,12 @@
 
 Toda conversa anota aqui ao terminar. Regras em `CLAUDE.md`.
 
+## 29/12/2026 14:20 · formacoes 1.6.0 e central 5.8: recepção, entregas e lista
+- Tela de presença: entregas (Kit, Almoço, o que a equipe criar) ao lado dos turnos. São gravadas na aba `Presencas` com turno `E:nome`; **não contam carga horária nem presença**. A mesma leitura do QR pode marcar a chegada e a entrega; quem já recebeu aparece em vermelho, com a hora e quem entregou.
+- **Lista da recepção** (na presença e no painel): quem chegou, quem recebeu ou todos, com colunas à escolha, impressão e planilha. Inclui quem se inscreveu na hora.
+- Os aparelhos buscam sozinhos, a cada 45 s, o que os outros e o telão registraram. Incluir pessoa pede o e-mail (ou marcar que não tem).
+- **Falta o Robson colar** `Code.gs` e `Api.gs` 5.8 (substituem os 5.7). Com a central antiga, as entregas ficam escondidas. **Não desfazer.**
+
 ## 29/12/2026 13:29 · revisão geral: formacoes 1.5.8 e central 5.7
 - Remover participante cancela a inscrição (libera a vaga e deixa a pessoa se inscrever de novo). Cancelar inscrição aprovada tira a pessoa da lista. Quem tem certificado emitido só sai depois de cancelar o certificado.
 - O e-mail da inscrição sai fora da trava, para não segurar a fila de quem está se inscrevendo. Se o Gmail recusar (limite diário), a confirmação vai para `EMAIL_FILA` (`INSC:código`) e sai antes dos certificados.
