@@ -98,7 +98,7 @@ function buscar(cpf, email) {
   return central('meusDados', [cpf, email]).then(function (r) { if (!r.ok) { eu = { cpf:cpf, email:email }; gravar(CH, null); return telaMeus('<p class="av e">' + esc(r.error) + '</p>'); } eu = { cpf:cpf, email:email, d:r }; gravar(CH, eu); mostrarMeus(); }).catch(function (e) { if (eu.d) aviso(e.message, true); else falhou(e, 'meus'); });
 }
 // Insiste sozinho quando a resposta se perde no caminho. A central reconhece a mesma pessoa e não duplica
-function insiste(fn, args, n) { return central(fn, args).catch(function (e) { if (!n) throw e; return new Promise(function (ok) { setTimeout(ok, 4000); }).then(function () { return insiste(fn, args, n - 1); }); }); }
+function insiste(fn, args, n) { return central(fn, args).then(function (r) { if (n && r && !r.ok && /não conseguiu atender/.test(r.error || '')) throw new Error(r.error); return r; }).catch(function (e) { if (!n) throw e; return new Promise(function (ok) { setTimeout(ok, 4000); }).then(function () { return insiste(fn, args, n - 1); }); }); }
 // Mostra o que está guardado e busca a lista nova por trás: inscrição nova entra e formação excluída sai
 var tMeus = 0, naTela = '';
 function renovar() {
@@ -168,7 +168,7 @@ var F = {
       if (!r.ok) throw new Error(r.error); var cpf = o.cpf.replace(/\D/g, '');
       eu = { cpf:cpf, email:o.email || '' };
       if (passe && passe.fid === ins.formacao.id && !r.pendente) { aviso('Inscrição feita. Confirmando a presença…'); return confirmar(cpf, false); }   // veio do QR do telão
-      tela('<div class="cx centro"><p class="grande">' + fa('circle-check') + '</p><h1>' + (r.ja ? 'Você já está inscrito' : 'Inscrição feita') + '</h1><p style="margin:8px 0">' + esc(ins.formacao.nome) + '<br>' + periodo(ins.formacao) + '</p><p class="d">Código: ' + esc(r.id) + '</p>' + (r.pendente ? '<p class="av a" style="margin-top:12px">Aguarde a aprovação da SEMED. O QR de presença chega no seu e-mail.</p>' : o.email ? '<div id="qrnovo"><button class="bt p g" style="margin-top:14px" data-a="atualizar">' + fa('qrcode') + ' Ver meu QR de presença</button></div>' : '') + '</div>' + (AT ? partilha('Chame os colegas') : ''));
+      tela('<div class="cx centro"><p class="grande">' + fa('circle-check') + '</p><h1>' + (r.ja ? 'Você já está inscrito' : 'Inscrição feita') + '</h1><p style="margin:8px 0">' + esc(ins.formacao.nome) + '<br>' + periodo(ins.formacao) + '</p><p class="d">Código: ' + esc(r.id) + '</p>' + (r.emailDepois ? '<p class="av a" style="margin-top:12px">O e-mail de confirmação vai chegar mais tarde.' + (r.pendente ? '' : ' Baixe seu QR agora, aqui embaixo.') + '</p>' : '') + (r.pendente ? '<p class="av a" style="margin-top:12px">Aguarde a aprovação da SEMED. O QR de presença chega no seu e-mail.</p>' : o.email ? '<div id="qrnovo"><button class="bt p g" style="margin-top:14px" data-a="atualizar">' + fa('qrcode') + ' Ver meu QR de presença</button></div>' : '') + '</div>' + (AT ? partilha('Chame os colegas') : ''));
       if (o.email && !r.pendente) { var fid = ins.formacao.id; central('meusDados', [cpf, o.email]).then(function (d) { if (!d.ok || eu.cpf !== cpf) return; eu.d = d; tMeus = Date.now(); gravar(CH, eu); var x = d.lista.find(function (y) { return y.f.id === fid; }), q = $('qrnovo'); if (x && q) q.innerHTML = '<h2>Seu QR de presença</h2>' + blocoQr(x) + '<button class="bt g" style="margin-top:10px" data-a="meus">Minhas formações e certificados</button>'; }).catch(function () {}); }
     }).catch(function (e) { ocupar(f, false); aviso(e.message, true); });
   },

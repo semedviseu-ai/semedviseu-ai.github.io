@@ -2,6 +2,13 @@
 
 Toda conversa anota aqui ao terminar. Regras em `CLAUDE.md`.
 
+## 29/12/2026 13:29 · revisão geral: formacoes 1.5.8 e central 5.7
+- Remover participante cancela a inscrição (libera a vaga e deixa a pessoa se inscrever de novo). Cancelar inscrição aprovada tira a pessoa da lista. Quem tem certificado emitido só sai depois de cancelar o certificado.
+- O e-mail da inscrição sai fora da trava, para não segurar a fila de quem está se inscrevendo. Se o Gmail recusar (limite diário), a confirmação vai para `EMAIL_FILA` (`INSC:código`) e sai antes dos certificados.
+- Formação excluída: fora do Dashboard, dos e-mails na fila e dos aparelhos da equipe.
+- O aplicativo insiste sozinho quando a central responde que está ocupada.
+- **Falta o Robson colar** `Code.gs` e `Api.gs` 5.7 (os dois juntos). **Não desfazer.**
+
 ## 29/12/2026 12:21 · formacoes 1.5.7 e central 5.6.2
 - Texto do QR de presença: vale a qualquer hora e em todos os turnos (antes dizia "na entrada"), na tela, na imagem baixada e no e-mail. O `Code.gs` 5.6.2 substitui o 5.6.1; `Api.gs` continua 5.6. **Falta o Robson colar.**
 
