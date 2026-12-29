@@ -12,7 +12,7 @@ Toda conversa anota aqui ao terminar. Regras em `CLAUDE.md`.
 ## 28/12/2026 20:53 · diários: INEP e direção da escola sem digitar
 - Os seis diários já preenchem o INEP pela lista `INEPS` do `index.html` (a mesma do Monitoramento) e travam o campo. O nome do(a) diretor(a) vem da central (ESCOLAS_DADOS) quando a resposta traz `esc`.
 - Versões: EI 1.13.0, Ciclo 1.13.0, 4º/5º 1.9.0, 6º–9º 1.6.0, EJA 1ª/2ª 1.3.0, EJA 3ª/4ª 1.2.0.
-- **Falta no Apps Script (Robson, 29/12 de manhã):** criar o arquivo `EscolaDiario.gs` e colar uma linha no `doPost`. Sem isso os diários funcionam normalmente; só a direção não chega.
+- **Apps Script: feito em 29/12/2026.** `EscolaDiario.gs` criado, linha no `doPost` colada e nova versão implantada; a direção já chega aos diários. Não tirar a linha `comEscola_(p, out)`.
 - Três escolas ficaram fora da lista até confirmar o INEP: Antônio Rodrigues de Sousa (P. da Ponte), Maria Nunes (Olho d'Água) e o segundo cadastro da Divina Providência (Curupaiti).
 - **Não desfazer:** o que vem pronto fica em `t.oficial` e não vira lançamento do professor.
 
