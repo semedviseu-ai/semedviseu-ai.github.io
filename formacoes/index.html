@@ -71,6 +71,10 @@ var A = {
   trocar: function () { eu = {}; gravar(CH, null); telaMeus(); },
   baixar: function (id, b) { var t = b.innerHTML; b.disabled = true; b.innerHTML = fa('circle-notch fa-spin') + ' Preparando o certificado…'; pedirPdf('meuCertificado', [id, eu.cpf, eu.email]).then(function () { aviso('Certificado baixado.'); }).catch(function (e) { aviso(e.message, true); }).then(function () { b.disabled = false; b.innerHTML = t; }); },
   validar: function () { telaValidar(''); },
+  baixarQr: function (v, b) {
+    var x = eu.d && eu.d.lista.find(function (y) { return y.qr === v; }); if (!x) return aviso('Atualize a página e tente de novo.', true); b.disabled = true;
+    cartaoQr(x, eu.d.nome).then(function (c) { return DIV.arquivo(c, 'QR de presenca ' + x.f.nome.normalize('NFD').replace(/[^A-Za-z0-9 ]/g, '').slice(0, 50).trim()); }).then(function (f) { var a = document.createElement('a'); a.href = URL.createObjectURL(f); a.download = f.name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(function () { URL.revokeObjectURL(a.href); }, 60000); aviso('QR baixado. Procure em Downloads ou na galeria.'); }).catch(function () { aviso('Não foi possível baixar. Tire um print desta tela.', true); }).then(function () { b.disabled = false; });
+  },
   lerDeNovo: function () { tela('<div class="cx centro"><p class="grande">' + fa('qrcode') + '</p><h2>Leia de novo o QR do telão</h2><p>Abra a câmera do celular e aponte para o QR que está na tela do evento. Ele muda a cada 30 segundos.</p></div>'); },
   instalar: function () { if (instalador) instalador.prompt(); }
 };
@@ -102,7 +106,18 @@ function renovar() {
   central('meusDados', [c, m]).then(function (r) { if (!r.ok || eu.cpf !== c || !eu.d) return; var mudou = JSON.stringify(r) !== JSON.stringify(eu.d); eu.d = r; gravar(CH, eu); if (mudou && naTela === 'meus' && $('meus')) mostrarMeus(); }).catch(function () {});
 }
 document.addEventListener('visibilitychange', function () { if (!document.hidden && $('meus')) renovar(); });
-function blocoQr(x) { return '<div class="qr">' + desenhaQr(x.qr) + '</div><p class="centro d">Mostre este QR à equipe na entrada. Ele abre mesmo sem internet.</p>'; }
+function blocoQr(x) { return '<div class="qr">' + desenhaQr(x.qr) + '</div><p class="centro d">Mostre este QR à equipe na entrada.</p><button class="bt p g" style="margin-top:12px" data-a="baixarQr" data-v="' + esc(x.qr) + '">' + fa('download') + ' Baixar meu QR</button><p class="centro d" style="margin-top:6px">Vai para um lugar sem internet? Baixe e mostre a imagem.</p>'; }
+// Cartão em imagem, com o evento e o nome, para guardar na galeria ou imprimir
+async function cartaoQr(x, nome) {
+  await Promise.all(['800 60px Sora', '700 40px "DM Sans"', '500 40px "DM Sans"'].map(function (z) { return document.fonts.load(z, 'Ação'); })).catch(function () {});
+  var c = document.createElement('canvas'), g = c.getContext('2d'), W = c.width = 1080, y = 0; c.height = 1620; var logo = await DIV.img('logo.png');
+  function linhas(t, fonte, mx, mn, n, cor, alt) { var s = mx, l; for (; s >= mn; s -= 2) { g.font = fonte.replace('#', s); l = []; var a = ''; String(t).split(/\s+/).forEach(function (p) { var b = a ? a + ' ' + p : p; if (g.measureText(b).width > W - 140 && a) { l.push(a); a = p; } else a = b; }); l.push(a); if (l.length <= n && l.every(function (z) { return g.measureText(z).width <= W - 140; })) break; } g.fillStyle = cor; l.slice(0, n).forEach(function (z) { y += s * alt; g.fillText(z, W / 2, y); }); }
+  g.fillStyle = '#fff'; g.fillRect(0, 0, W, 1620); g.textAlign = 'center'; if (logo) { var lw = 430, lh = lw * logo.height / logo.width; g.drawImage(logo, (W - lw) / 2, 44, lw, lh); }
+  g.fillStyle = '#ffcb05'; g.fillRect(0, 196, W, 12); g.fillStyle = '#0b5a31'; g.fillRect(0, 208, W, 292); y = 222;
+  linhas(x.f.nome, '800 #px Sora', 58, 30, 3, '#fff', 1.16); y += 10; linhas(periodo(x.f) + (x.f.local ? ' · ' + x.f.local : ''), '500 #px "DM Sans"', 36, 24, 1, '#d5ebdc', 1.3);
+  var q = qrcode(0, 'M'); q.addData(x.qr); q.make(); var n = q.getModuleCount(), m = Math.floor(740 / n), l = m * n, x0 = Math.round((W - l) / 2), y0 = 560; g.fillStyle = '#000'; for (var i = 0; i < n; i++) for (var j = 0; j < n; j++) if (q.isDark(i, j)) g.fillRect(x0 + j * m, y0 + i * m, m, m);
+  y = y0 + l + 40; linhas(nome, '800 #px Sora', 50, 28, 2, '#0b3d22', 1.18); y += 14; linhas('Mostre este QR na entrada para confirmar sua presença', '500 #px "DM Sans"', 34, 26, 2, '#45504a', 1.3); return c;
+}
 function mostrarMeus() {
   naTela = 'meus';
   var d = eu.d, hoje = agora().slice(0, 10), fimDe = function (x) { return x.f.dataFim || x.f.dataInicio; }, l = d.lista.slice().sort(function (a, b) { var pa = fimDe(a) < hoje, pb = fimDe(b) < hoje; return pa !== pb ? (pa ? 1 : -1) : pa ? b.f.dataInicio.localeCompare(a.f.dataInicio) : a.f.dataInicio.localeCompare(b.f.dataInicio); });

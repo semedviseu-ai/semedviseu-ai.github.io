@@ -2,6 +2,11 @@
 
 Toda conversa anota aqui ao terminar. Regras em `CLAUDE.md`.
 
+## 29/12/2026 12:19 · formacoes 1.5.6 e central 5.6.1
+- Botão **Baixar meu QR** ao terminar a inscrição e em "Minhas formações": imagem com o evento, a data, o nome e o QR, para usar sem internet (`cartaoQr` em `index.html`).
+- `Code.gs` 5.6.1: o e-mail de confirmação leva o QR também como anexo. `Api.gs` continua 5.6. **Falta o Robson colar.**
+- **Não desfazer.**
+
 ## 29/12/2026 12:14 · formacoes 1.5.5 e central 5.6
 - Inscrição: se a resposta se perde no caminho, o aplicativo insiste sozinho, e a central reconhece a mesma pessoa (CPF e e-mail iguais) em vez de dar erro de "já inscrito". Ao terminar, o QR de presença já aparece na tela.
 - "Minhas formações" mostra o que está guardado e busca a lista nova por trás: inscrição nova entra, formação excluída sai. O evento do dia vem primeiro, com o selo "É hoje".
