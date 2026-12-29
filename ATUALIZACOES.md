@@ -2,6 +2,12 @@
 
 Toda conversa anota aqui ao terminar. Regras em `CLAUDE.md`.
 
+## 29/12/2026 11:18 · formacoes 1.5.3, veiculos 1.1.4, arquivo 1.0.2 e estoque 1.0.1
+- As listas de sugestão (escola ou setor, motorista, lugares, produto) não apareciam em alguns celulares, porque dependiam do `<datalist>` do navegador. Agora o `lista.js` mostra a lista em qualquer um. É o mesmo arquivo nas quatro pastas: se mudar um, copie para as outras.
+- Para usar: `<input list="x">` + `<datalist id="x">`, como antes. Com `data-so`, só vale o que está na lista.
+- Monitoramento e Contratos ainda usam o `<datalist>` puro e podem ter o mesmo problema.
+- **Não desfazer.** O Apps Script não mudou.
+
 ## 29/12/2026 11:13 · formacoes 1.5.2
 - Lista de formações: o selo mostra **Encerrado** depois do prazo e **Abre em dd/mm** antes dele (`situacao` em `divulga.js`, mesma regra de `aberta_` na central). O Divulgar avisa nos dois casos.
 - O `Code.gs` 5.4 (e-mail sem a logo repetida) já foi implantado pelo Robson. A rotina de prévia foi confirmada com uma formação real.

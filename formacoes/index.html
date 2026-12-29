@@ -24,7 +24,7 @@
 <body>
 <header class="topo"><div><span class="lg"><img src="logo.png" alt="SEMED Viseu"></span><b>Sistema de Formações<small>Inscrição, presença e certificados</small></b><button id="volta" data-a="inicio" hidden><i class="fa-solid fa-house"></i> Início</button></div></header>
 <main id="tela"></main>
-<script src="config.js"></script><script src="qrcode.js"></script><script src="comum.js"></script><script src="divulga.js"></script>
+<script src="config.js"></script><script src="lista.js"></script><script src="qrcode.js"></script><script src="comum.js"></script><script src="divulga.js"></script>
 <script>
 var CH = 'formacoes_eu', eu = ler(CH) || {}, ins = null, passe = null, jor = null, minhaEscola = '', guardado = null;
 function tela(h, inicio) { $('tela').innerHTML = h; $('volta').hidden = !!inicio; scrollTo(0, 0); }
@@ -60,7 +60,7 @@ var A = {
       if (!r.aberta || r.lotada) return tela(topo + '<div class="cx fi"><p class="av" style="margin:0">' + (r.lotada ? 'As vagas desta formação acabaram.' : 'As inscrições desta formação não estão abertas.') + '</p></div>');
       tela(topo + '<form class="cx fi" data-f="inscrever"><h2>Faça sua inscrição</h2><p class="d">Leva menos de 1 minuto.</p>' + r.campos.map(function (c) {
         var q = c.obrigatorio ? ' required' : '', n = ' name="' + esc(c.key) + '"', v = c.key === 'cpf' ? fmtCpf(eu.cpf) : c.key === 'email' ? eu.email || '' : c.key === 'secretaria' || c.key === 'escola' ? minhaEscola : '', h = '';
-        if (c.tipo === 'select' && c.opcoes && c.opcoes.length) h = c.opcoes.length > 25 ? '<input' + n + q + ' list="l-' + esc(c.key) + '" autocomplete="off" value="' + (c.opcoes.indexOf(v) >= 0 ? esc(v) : '') + '" placeholder="Digite parte do nome e escolha"><datalist id="l-' + esc(c.key) + '">' + c.opcoes.map(function (o) { return '<option value="' + esc(o) + '">'; }).join('') + '</datalist>' : '<select' + n + q + '><option value="">Escolha</option>' + c.opcoes.map(function (o) { return '<option' + (v && o === v ? ' selected' : '') + '>' + esc(o) + '</option>'; }).join('') + '</select>';
+        if (c.tipo === 'select' && c.opcoes && c.opcoes.length) h = c.opcoes.length > 25 ? '<input' + n + q + ' data-so list="l-' + esc(c.key) + '" autocomplete="off" value="' + (c.opcoes.indexOf(v) >= 0 ? esc(v) : '') + '" placeholder="Digite parte do nome e escolha"><datalist id="l-' + esc(c.key) + '">' + c.opcoes.map(function (o) { return '<option value="' + esc(o) + '">'; }).join('') + '</datalist>' : '<select' + n + q + '><option value="">Escolha</option>' + c.opcoes.map(function (o) { return '<option' + (v && o === v ? ' selected' : '') + '>' + esc(o) + '</option>'; }).join('') + '</select>';
         else h = '<input' + n + q + ' value="' + esc(v) + '" ' + (c.key === 'nome' ? 'data-maiusc="1" autocomplete="name" autocapitalize="characters"' : c.tipo === 'cpf' ? 'inputmode="numeric" placeholder="000.000.000-00"' : c.tipo === 'email' ? 'type="email" autocomplete="email" autocapitalize="none"' : c.tipo === 'tel' ? 'type="tel" autocomplete="tel"' : '') + '>';
         return '<label class="c">' + esc(c.label) + (c.obrigatorio ? '' : ' (opcional)') + h + (c.key === 'nome' ? '<small>Completo e sem abreviar: é o nome que sai no certificado.</small>' : c.key === 'email' ? '<small>Guarde este e-mail: ele abre seu QR de presença e seu certificado.</small>' : '') + '</label>';
       }).join('') + '<button class="bt p g">Confirmar inscrição</button><p class="d" style="margin-top:12px">Seus dados são usados pela SEMED apenas para a inscrição, a presença e o certificado desta formação.</p></form>' + partilha('Chame os colegas'));
@@ -78,7 +78,7 @@ var A = {
 function abrirJornada(id) {
   espera(); central('jornada', [id]).then(function (r) {
     if (!r.ok) throw new Error(r.error); jor = r; history.replaceState(null, '', '?jornada=' + encodeURIComponent(id));
-    tela(hero({ id:id, nome:r.grupo, grupo:r.grupo, arteUrl:r.arteUrl }, r.arteUrl, null, r.encontros.some(function (x) { return x.aberta && !x.lotada; }) ? '' : 'INSCRIÇÕES ENCERRADAS', r.encontros.length) + '<div class="cx fi"><label class="c" style="margin:0">Qual é a sua escola?<input id="esc" list="le" autocomplete="off" placeholder="Digite parte do nome e escolha" value="' + esc(minhaEscola) + '"></label><datalist id="le">' + r.escolas.map(function (e) { return '<option value="' + esc(e.nome) + '">'; }).join('') + '</datalist></div><div id="enc"></div>' + partilha('Chame os colegas'));
+    tela(hero({ id:id, nome:r.grupo, grupo:r.grupo, arteUrl:r.arteUrl }, r.arteUrl, null, r.encontros.some(function (x) { return x.aberta && !x.lotada; }) ? '' : 'INSCRIÇÕES ENCERRADAS', r.encontros.length) + '<div class="cx fi"><label class="c" style="margin:0">Qual é a sua escola?<input id="esc" data-so list="le" autocomplete="off" placeholder="Digite parte do nome e escolha" value="' + esc(minhaEscola) + '"></label><datalist id="le">' + r.escolas.map(function (e) { return '<option value="' + esc(e.nome) + '">'; }).join('') + '</datalist></div><div id="enc"></div>' + partilha('Chame os colegas'));
     mostrarEncontros();
   }).catch(function (e) { falhou(e, 'jornada'); });
 }
