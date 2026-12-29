@@ -2,6 +2,13 @@
 
 Toda conversa anota aqui ao terminar. Regras em `CLAUDE.md`.
 
+## 29/12/2026 14:47 · formacoes 1.7.0 e central 5.9: credenciamento separado e salas previstas
+- **As entregas de kits da 1.6.0 foram retiradas a pedido do Robson.** Não trazer de volta.
+- **Credenciamento** é uma lista à parte (turno `CRED` na aba `Presencas`): só registra quem passou pela recepção, inclusive quem se inscreveu na hora. **Não é presença e não conta carga horária.** Liga em cada formação (coluna 23 de `Formacoes`). A lista de presença por sala é outra.
+- **Sala prevista por pessoa e turno**, sem aparecer na inscrição. Ordem: escolhida para a pessoa (coluna 14 de `Participantes`), lista de nomes ou CPFs da sala, cargo. O participante só vê a sala depois de credenciado (ou, sem credenciamento, no dia do evento). A sala errada só avisa, não impede.
+- Limite de lugares com sugestão de outra sala, troca durante o evento, credenciados que não foram às salas e lista para a porta.
+- **Falta o Robson colar** `Code.gs` e `Api.gs` 5.9 (substituem todos os anteriores, inclusive a 5.8). Com a central antiga, tudo isso fica escondido. **Não desfazer.**
+
 ## 29/12/2026 14:20 · formacoes 1.6.0 e central 5.8: recepção, entregas e lista
 - Tela de presença: entregas (Kit, Almoço, o que a equipe criar) ao lado dos turnos. São gravadas na aba `Presencas` com turno `E:nome`; **não contam carga horária nem presença**. A mesma leitura do QR pode marcar a chegada e a entrega; quem já recebeu aparece em vermelho, com a hora e quem entregou.
 - **Lista da recepção** (na presença e no painel): quem chegou, quem recebeu ou todos, com colunas à escolha, impressão e planilha. Inclui quem se inscreveu na hora.

@@ -783,6 +783,7 @@ table { border-collapse: collapse; }
         <div class="fg"><label style="display:flex;align-items:center;gap:8px;cursor:pointer;text-transform:none;font-size:13px;font-weight:600;letter-spacing:0"><input type="checkbox" id="mf-inscricoes-abertas" style="width:18px;height:18px;accent-color:var(--blue2)"> Inscrições abertas ao público</label><div class="hint">O formulário público estará disponível.</div></div>
         <div class="fg"><label style="display:flex;align-items:center;gap:8px;cursor:pointer;text-transform:none;font-size:13px;font-weight:600;letter-spacing:0"><input type="checkbox" id="mf-exibir-vagas" style="width:18px;height:18px;accent-color:var(--blue2)"> Exibir contador de vagas</label><div class="hint">Mostra vagas restantes no formulário.</div></div>
         <div class="fg"><label style="display:flex;align-items:center;gap:8px;cursor:pointer;text-transform:none;font-size:13px;font-weight:600;letter-spacing:0"><input type="checkbox" id="mf-aprovar-manual" style="width:18px;height:18px;accent-color:var(--blue2)"> Exigir aprovação manual</label><div class="hint">Desmarcado = inscrição aprovada automaticamente.</div></div>
+        <div class="fg" id="mf-cred-cx"><label style="display:flex;align-items:center;gap:8px;cursor:pointer;text-transform:none;font-size:13px;font-weight:600;letter-spacing:0"><input type="checkbox" id="mf-cred" style="width:18px;height:18px;accent-color:var(--blue2)"> Fazer credenciamento na recepção</label><div class="hint">Lista à parte, de quem passou pela recepção. Não conta carga horária. O participante só vê a sala dele depois de se credenciar.</div></div>
       </div>
       <div class="fg"><label>Arte da inscrição e dos e-mails (opcional)</label><input type="hidden" id="mf-arte-url"><div class="banner-up" data-alvo="mf-arte-url"></div><div class="hint">Imagem deitada, de preferência 1200 × 400. Sem arte, entra o brasão com a logo do governo.</div></div>
       <div class="fg">
@@ -977,6 +978,11 @@ table { border-collapse: collapse; }
 
 <!-- ══ DIVULGAR ══ -->
 <style>.dv-l{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;align-items:end}.dv-l figure{margin:0;text-align:center}.dv-l canvas,.dv-l .esp{width:100%;height:auto;display:block;border-radius:10px;border:1px solid var(--border);background:var(--gray-lt)}.dv-l .esp{aspect-ratio:4/5}.dv-l figcaption{font-size:12.5px;font-weight:600;margin:8px 0}.dv-l .btn{width:100%;justify-content:center;margin-bottom:6px}.dv-op{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;background:var(--gray-lt);border-radius:10px;padding:12px 14px;margin-bottom:16px;font-size:13px}.dv-op label{display:flex;gap:7px;align-items:center;cursor:pointer}.dv-op input{width:17px;height:17px;accent-color:#0b5a31}.dv-op span{flex:1 1 100%;font-size:12px;opacity:.75}.dv-b{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}#dv-txt{width:100%;min-height:190px;border:1px solid var(--border);border-radius:10px;padding:12px;font:14px/1.5 var(--font);resize:vertical}@media(max-width:560px){.dv-l{grid-template-columns:1fr 1fr}.dv-l figure:last-child{grid-column:1/-1}}</style>
+<div class="modal-ov" id="modal-salas"><div class="modal" style="max-width:920px">
+  <div class="modal-head"><div class="modal-head-icon" style="background:var(--green-lt);color:var(--green)"><i class="fa-solid fa-door-open"></i></div><div class="modal-head-title">Definir salas</div><button class="modal-close" aria-label="Fechar" onclick="closeModal('modal-salas')"><i class="fa-solid fa-xmark"></i></button></div>
+  <div class="modal-body"><div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:10px"><input type="search" id="ds-b" placeholder="Buscar por nome, cargo ou escola" aria-label="Buscar" oninput="pintaSalas()" style="flex:1 1 220px;min-height:42px;border:1px solid var(--border);border-radius:8px;padding:6px 12px"><label style="display:flex;gap:8px;align-items:center;font-size:13px"><input type="checkbox" id="ds-so" onchange="pintaSalas()" style="width:18px;height:18px"> Só quem está sem sala</label></div><div id="ds-r" style="font-size:12.5px;line-height:1.7;margin-bottom:10px"></div><div id="ds-l" class="tbl-wrap" style="max-height:50vh;overflow:auto"></div><div class="hint">Pode mudar durante o evento. O celular do participante e os aparelhos da equipe recebem a mudança quando tiverem internet.</div></div>
+  <div class="modal-foot"><button class="btn btn-secondary" onclick="closeModal('modal-salas')">Voltar</button><button class="btn btn-primary" id="ds-ok" onclick="salvarDefSalas()"><i class="fa-solid fa-check"></i> Salvar salas</button></div>
+</div></div>
 <div class="modal-ov" id="modal-div"><div class="modal" style="max-width:820px">
   <div class="modal-head"><div class="modal-head-icon" style="background:var(--green-lt);color:var(--green)"><i class="fa-solid fa-bullhorn"></i></div><div class="modal-head-title">Divulgar a inscrição</div><button class="modal-close" aria-label="Fechar" onclick="closeModal('modal-div')"><i class="fa-solid fa-xmark"></i></button></div>
   <div class="modal-body"><div class="alert alert-warn" id="dv-av" style="display:none;margin-bottom:14px"></div><div id="dv-op" class="dv-op"><b>A arte do evento já traz:</b><label><input type="checkbox" id="dv-nome" onchange="dvMonta()"> o nome do evento</label><label><input type="checkbox" id="dv-logo" onchange="dvMonta()"> a logo da SEMED</label><span>Desmarque o que faltar na arte, e o sistema acrescenta.</span></div><div class="dv-l" id="dv-l"></div>
@@ -1319,6 +1325,7 @@ function openModalFormacao(f) {
   document.getElementById('mf-inscricoes-abertas').checked = isEdit ? (f.inscricoesAbertas === 'true') : false;
   document.getElementById('mf-exibir-vagas').checked       = isEdit ? (f.exibirVagas === 'true') : false;
   document.getElementById('mf-aprovar-manual').checked     = isEdit ? (f.aprovarManual === 'true') : false;
+  el('mf-cred').checked = isEdit && f.credenciamento === 'true'; el('mf-cred-cx').style.display = central59() ? '' : 'none';
   document.getElementById('mf-insc-inicio').value = isEdit ? String(f.dataInscricaoInicio || '').substring(0, 10) : '';
   document.getElementById('mf-insc-fim').value    = isEdit ? String(f.dataInscricaoFim    || '').substring(0, 10) : '';
   var arteUrl = isEdit ? (f.arteUrl || '') : '';
@@ -1369,6 +1376,7 @@ function salvarFormacao() {
   if (!nome || !dataIni) { _busy = false; toast('Preencha nome e data de início.', 'err'); return; }
   var turnosValidos = _turnosList.filter(function(t) { return t.nome.trim(); }).map(function(t) { var x = { id: t.id, nome: t.nome.trim(), ch: t.ch }, s = (t.salas || []).filter(function(y) { return y.nome.trim(); }); if (s.length) x.salas = s; return x; });
   if (!turnosValidos.length) { _busy = false; toast('Adicione ao menos um turno.', 'err'); return; }
+  if (JSON.stringify(turnosValidos).length > 45000) { _busy = false; toast('As listas de nomes das salas ficaram grandes demais. Cole os CPFs no lugar dos nomes ou use Definir salas, na Presença.', 'err'); return; }
   var payload = {
     id: id, nome: nome, dataInicio: dataIni,
     dataFim:          document.getElementById('mf-data-fim').value || dataIni,
@@ -1386,7 +1394,7 @@ function salvarFormacao() {
     modeloDe:         document.getElementById('mf-modelo').value,
     grupo:            document.getElementById('mf-grupo').value.trim(),
     polos:            _polosMf,
-    turnos:           turnosValidos,
+    turnos:           turnosValidos, credenciamento: el('mf-cred').checked,
     criadoPor:        S.user ? S.user.nome : 'Admin',
     atualizadoPor:    S.user ? S.user.nome : 'Admin',
   };
@@ -1477,14 +1485,31 @@ var SALAS_PERFIL = [['Gestores', ['DIRETOR(A)','VICE DIRETOR(A)']], ['Coordenado
 var PASTAS = ['Educação Infantil', 'Ciclo de Alfabetização (1º ao 3º ano)', '4º e 5º ano', '6º ao 9º ano', 'EJA', 'Educação Especial'];
 function novaSala(nome, cargos) { return { id: 'S' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6), nome: nome || '', cargos: cargos || [] }; }
 function abreSalas(i) { _turnosList[i].aberto = !_turnosList[i].aberto; renderTurnosLista(); }
+function central59() { return !S.formacoes.length || S.formacoes.some(function (f) { return f.credenciamento !== undefined; }); }
+// Cada linha colada do Excel vira o CPF (se houver) ou o nome
+function pessoaDaLinha(l) { var c = l.split(/[\t;]/).map(function (x) { return x.trim().replace(/^"|"$/g, ''); }).filter(Boolean), d = c.find(function (x) { return x.replace(/\D/g, '').length === 11 && !/[a-z]/i.test(x); }); return d ? d.replace(/\D/g, '') : (c[0] || '').replace(/\s+/g, ' '); }
+function nomesSala(i, k, v) { var s = _turnosList[i].salas[k], u = {}; s.nomes = v.split('\n').map(pessoaDaLinha).filter(function (n) { var c = n.toUpperCase(); return n && !u[c] && (u[c] = 1); }); if (!s.nomes.length) delete s.nomes; var b = el('qt-' + i + '-' + k); if (b) b.textContent = rotNomes(s); }
+function rotNomes(s) { var n = (s.nomes || []).length; return n ? n + (n === 1 ? ' pessoa na lista' : ' pessoas na lista') : 'Lista de nomes'; }
+function abreNomes(i, k) { var c = el('nm-' + i + '-' + k); c.hidden = !c.hidden; if (!c.hidden) c.querySelector('textarea').focus(); }
+function abreColar(i) { var c = el('cl-' + i); c.hidden = !c.hidden; if (!c.hidden) c.querySelector('textarea').focus(); }
+function arqLista(i, inp) { var a = inp.files[0]; if (!a) return; var r = new FileReader(); r.onload = function () { var u = new Uint8Array(r.result), t; try { t = new TextDecoder('utf-8', { fatal: true }).decode(u); } catch (e) { t = new TextDecoder('windows-1252').decode(u); } if (/^PK|\u0000/.test(t.slice(0, 200))) return toast('Este é um arquivo do Excel. Copie as colunas e cole aqui, ou salve como CSV.', 'err'); el('cl-' + i).querySelector('textarea').value = t.replace(/^\ufeff/, ''); }; r.readAsArrayBuffer(a); inp.value = ''; }
+// Lista com a pessoa e a sala: cria as salas que faltarem
+function usarLista(i) {
+  var t = _turnosList[i], l = t.salas = t.salas || [], n = 0, ruim = 0, chave = function (x) { return x.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toUpperCase().replace(/\s+/g, ' ').trim(); };
+  el('cl-' + i).querySelector('textarea').value.split(/\r?\n/).forEach(function (x, z) {
+    if (!x.trim()) return; var c = x.split(/[\t;]/).map(function (y) { return y.trim().replace(/^"|"$/g, ''); }).filter(Boolean), nome = c[c.length - 1]; if (z === 0 && /^(SALA|TURMA|OFICINA)S?$/.test(chave(nome || ''))) return; if (c.length < 2) { ruim++; return; }
+    var s = l.find(function (y) { return chave(y.nome) === chave(nome); }); if (!s) l.push(s = novaSala(nome)); var p = pessoaDaLinha(c.slice(0, -1).join('\t')); l.forEach(function (y) { if (y.nomes) y.nomes = y.nomes.filter(function (w) { return chave(w) !== chave(p); }); }); (s.nomes = s.nomes || []).push(p); n++;
+  });
+  if (!n) return toast('Cada linha precisa ter a pessoa e a sala, em duas colunas.', 'err'); renderTurnosLista(); toast(n + ' pessoa(s) colocadas nas salas.' + (ruim ? ' ' + ruim + ' linha(s) sem sala ficaram de fora.' : '') + ' Falta salvar a formação.', ruim ? 'inf' : 'ok');
+}
 function htmlSalas(t, i) {
   var ant = _turnosList.slice(0, i).reverse().find(function(x) { return (x.salas || []).length; });
-  return '<div style="margin-top:10px"><p style="font-size:12px;color:var(--muted);margin-bottom:6px">' + ((t.salas || []).length ? 'O cargo é só uma sugestão de sala: a pessoa é avisada, mas pode ficar em qualquer uma.' : 'Sem salas, todos ficam juntos neste turno (grupão).') + '</p>' +
+  return '<div style="margin-top:10px"><p style="font-size:12px;color:var(--muted);margin-bottom:6px">' + ((t.salas || []).length ? 'Diga quem vai para cada sala pelo cargo, por uma lista de nomes, ou deixe para definir na hora. Nada disso aparece na inscrição. A sala prevista só avisa: a pessoa pode ficar em outra.' : 'Sem salas, todos ficam juntos neste turno (grupão).') + '</p>' +
     (t.salas || []).map(function(s, k) {
       return '<div class="sala-ln"><input type="text" value="' + esc(s.nome) + '" placeholder="Nome da sala ou da pasta" aria-label="Nome da sala" oninput="_turnosList[' + i + '].salas[' + k + '].nome=this.value"><button type="button" class="btn btn-secondary btn-sm" aria-label="Remover sala" onclick="_turnosList[' + i + '].salas.splice(' + k + ',1);renderTurnosLista()"><i class="fa-solid fa-xmark"></i></button>' +
-        '<div style="flex-basis:100%;display:flex;flex-wrap:wrap;gap:5px">' + _cargosList.map(function(c, z) { var on = s.cargos.indexOf(c) >= 0; return '<button type="button" class="cargo-preset-btn' + (on ? ' on' : '') + '" aria-pressed="' + on + '" onclick="cargoSala(' + i + ',' + k + ',' + z + ')">' + (on ? '✓ ' : '') + esc(c) + '</button>'; }).join('') + '</div></div>';
-    }).join('') +
-    '<div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:8px"><button type="button" class="cargo-preset-btn" onclick="porSalas(' + i + ',\'nova\')">+ Sala</button><button type="button" class="cargo-preset-btn" onclick="porSalas(' + i + ',\'perfil\')">+ Por perfil (gestores, coordenadores, secretários)</button><button type="button" class="cargo-preset-btn" onclick="porSalas(' + i + ',\'pasta\')">+ Por pasta</button>' + (ant ? '<button type="button" class="cargo-preset-btn" onclick="porSalas(' + i + ',\'igual\')">Copiar do turno anterior</button>' : '') + '</div></div>';
+        '<div style="flex-basis:100%;display:flex;flex-wrap:wrap;gap:5px">' + _cargosList.map(function(c, z) { var on = s.cargos.indexOf(c) >= 0; return '<button type="button" class="cargo-preset-btn' + (on ? ' on' : '') + '" aria-pressed="' + on + '" onclick="cargoSala(' + i + ',' + k + ',' + z + ')">' + (on ? '✓ ' : '') + esc(c) + '</button>'; }).join('') + '</div>' + (central59() ? '<div style="flex-basis:100%;display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:12px;color:var(--muted)"><label style="display:flex;gap:6px;align-items:center">Lugares<input type="number" min="0" value="' + (s.vagas || '') + '" placeholder="livre" style="flex:none;width:76px" oninput="_turnosList[' + i + '].salas[' + k + '].vagas=Number(this.value)||0"></label><button type="button" class="cargo-preset-btn" onclick="abreNomes(' + i + ',' + k + ')"><i class="fa-solid fa-users"></i> <span id="qt-' + i + '-' + k + '">' + rotNomes(s) + '</span></button></div><div id="nm-' + i + '-' + k + '" hidden style="flex-basis:100%"><textarea rows="5" style="width:100%" aria-label="Pessoas desta sala" placeholder="Um nome completo ou CPF por linha" onchange="nomesSala(' + i + ',' + k + ',this.value)">' + esc((s.nomes || []).join('\n')) + '</textarea><div class="hint">Pode colar do Excel. O nome precisa estar igual ao da inscrição; com o CPF não há erro.</div></div>' : '') + '</div>';
+    }).join('') + (central59() ? '<div id="cl-' + i + '" hidden style="margin-top:8px"><textarea rows="6" style="width:100%" aria-label="Lista de pessoas e salas" placeholder="Cole duas colunas do Excel: nome ou CPF, e sala"></textarea><div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:6px"><button type="button" class="btn btn-primary btn-sm" onclick="usarLista(' + i + ')">Usar esta lista</button><label class="btn btn-secondary btn-sm" style="cursor:pointer">Abrir arquivo CSV<input type="file" accept=".csv,.txt" hidden onchange="arqLista(' + i + ',this)"></label></div></div>' : '') +
+    '<div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:8px"><button type="button" class="cargo-preset-btn" onclick="porSalas(' + i + ',\'nova\')">+ Sala</button><button type="button" class="cargo-preset-btn" onclick="porSalas(' + i + ',\'perfil\')">+ Por perfil (gestores, coordenadores, secretários)</button><button type="button" class="cargo-preset-btn" onclick="porSalas(' + i + ',\'pasta\')">+ Por pasta</button>' + (central59() ? '<button type="button" class="cargo-preset-btn" onclick="abreColar(' + i + ')">+ Colar lista com nome e sala</button>' : '') + (ant ? '<button type="button" class="cargo-preset-btn" onclick="porSalas(' + i + ',\'igual\')">Copiar do turno anterior</button>' : '') + '</div></div>';
 }
 function cargoSala(i, k, z) {
   var c = _cargosList[z], l = _turnosList[i].salas, tem = l[k].cargos.indexOf(c) >= 0;
@@ -1495,7 +1520,7 @@ function porSalas(i, tipo) {
   if (tipo === 'nova') l.push(novaSala());
   if (tipo === 'pasta') PASTAS.forEach(function(p) { l.push(novaSala(p)); });
   if (tipo === 'perfil') SALAS_PERFIL.forEach(function(p) { p[1].forEach(addCargoTag); l.push(novaSala(p[0], p[1].slice())); });
-  if (tipo === 'igual') { var a = _turnosList.slice(0, i).reverse().find(function(x) { return (x.salas || []).length; }); t.salas = a.salas.map(function(s) { return novaSala(s.nome, s.cargos.slice()); }); }
+  if (tipo === 'igual') { var a = _turnosList.slice(0, i).reverse().find(function(x) { return (x.salas || []).length; }); t.salas = a.salas.map(function(s) { var n = novaSala(s.nome, s.cargos.slice()); if (s.vagas) n.vagas = s.vagas; if (s.nomes) n.nomes = s.nomes.slice(); return n; }); }
   renderTurnosLista();
 }
 
@@ -1694,7 +1719,9 @@ function renderPresencaTable(fid, turnosArr, f) {
      return '<button class="btn btn-success btn-sm" onclick="marcarTodos(\'' + t.id + '\',true)"><i class="fa-solid fa-check"></i> ' + esc(t.nome) + '</button>' +
             '<button class="btn btn-secondary btn-sm" onclick="marcarTodos(\'' + t.id + '\',false)"><i class="fa-solid fa-xmark"></i> Limpar</button>' +
             ((t.salas || []).length ? t.salas.map(function(s) { return [t.id + '~' + s.id, s.nome]; }) : [[t.id, t.nome]]).map(function(q) { return '<button class="btn btn-cyan btn-sm" onclick="abrirQrTurno(\'' + q[0] + '\')"><i class="fa-solid fa-display"></i> Telão ' + esc(q[1]) + '</button>'; }).join('');
-   }).join('') + '<button class="btn btn-secondary btn-sm" onclick="abrirQrTurno(\'lista\')"><i class="fa-solid fa-print"></i> Lista da recepção</button>';
+   }).join('') + '<button class="btn btn-secondary btn-sm" onclick="abrirQrTurno(\'lista\')"><i class="fa-solid fa-print"></i> Listas para imprimir</button>';
+  if (f && f.credenciamento === 'true') botoesTodos = '<button class="btn btn-primary btn-sm" onclick="abrirQrTurno(\'CRED\')"><i class="fa-solid fa-id-card"></i> Telão do credenciamento</button>' + botoesTodos;
+  if (f && f.credenciamento !== undefined && turnosArr.some(function(t) { return (t.salas || []).length; })) botoesTodos = '<button class="btn btn-primary btn-sm" onclick="definirSalas()"><i class="fa-solid fa-door-open"></i> Definir salas</button>' + botoesTodos;
   var theadTurnos = turnosArr.map(function(t) { return '<th style="text-align:center">' + esc(t.nome) + '<br><small style="font-weight:400;text-transform:none">' + (t.ch || 0) + 'h</small></th>'; }).join('');
   var html = '<div class="card"><div class="card-head" style="flex-wrap:wrap;gap:10px"><span class="card-head-title"><i class="fa-solid fa-clipboard-check" style="color:var(--blue2)"></i> Lista de Presença — ' + esc(f ? f.nome : '') + '</span><div style="display:flex;gap:8px;flex-wrap:wrap">' + botoesTodos + '</div></div><div class="card-body" style="padding:0"><div class="tbl-wrap"><table class="tbl"><thead><tr><th>#</th><th>Participante</th><th>Escola / Secretaria</th>' + theadTurnos + '<th style="text-align:center">CH</th></tr></thead><tbody>';
   parts.forEach(function(p, i) {
@@ -1706,6 +1733,22 @@ function renderPresencaTable(fid, turnosArr, f) {
   cont.innerHTML = html;
 }
 
+// ─── DEFINIR SALAS, PESSOA POR PESSOA ────────────────────
+var _ds = null;
+function definirSalas() {
+  var fid = S.formacaoAtiva; el('ds-l').innerHTML = '<div class="empty-state"><i class="fa-solid fa-circle-notch fa-spin"></i></div>'; el('ds-b').value = ''; el('ds-so').checked = false; el('ds-r').textContent = ''; _ds = null; openModal('modal-salas');
+  google.script.run.withSuccessHandler(function(r) { if (!r.ok) { closeModal('modal-salas'); return toast(r.error, 'err'); } var e = r.evento; _ds = { fid: fid, ts: e.turnos.filter(function(t) { return (t.salas || []).length; }), g: e.gente.sort(function(a, b) { return a.nome.localeCompare(b.nome); }), cred: e.cred, m: {} }; pintaSalas(); }).withFailureHandler(function(e) { closeModal('modal-salas'); toast(e, 'err'); }).baixarEvento(fid);
+}
+function dsSala(g, t) { var k = g.id + '|' + t.id; return k in _ds.m ? _ds.m[k] : (g.sl || {})[t.id] || ''; }
+function pintaSalas() {
+  if (!_ds) return; var b = el('ds-b').value.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toUpperCase(), so = el('ds-so').checked;
+  var l = _ds.g.filter(function(g) { return (!b || (g.nome + ' ' + g.cargo + ' ' + g.escola).normalize('NFD').replace(/[\u0300-\u036f]/g, '').toUpperCase().indexOf(b) >= 0) && (!so || _ds.ts.some(function(t) { return !(g.sl || {})[t.id]; })); });
+  el('ds-l').innerHTML = '<table class="tbl"><thead><tr><th>Participante</th>' + _ds.ts.map(function(t) { return '<th>' + esc(t.nome) + '</th>'; }).join('') + '</tr></thead><tbody>' + (l.slice(0, 300).map(function(g) { return '<tr><td><b>' + esc(g.nome) + '</b><br><small style="color:var(--muted)">' + esc([g.cargo, g.escola].filter(Boolean).join(' · ')) + (_ds.cred && g.pr.CRED ? ' · credenciado' : '') + '</small></td>' + _ds.ts.map(function(t) { var a = dsSala(g, t); return '<td><select aria-label="Sala de ' + esc(g.nome) + ' em ' + esc(t.nome) + '" style="min-height:40px;width:100%;min-width:130px" onchange="mudaSala(\'' + g.id + '\',\'' + t.id + '\',this.value)"><option value="">' + ((g.sl || {})[t.id] ? 'Voltar ao automático' : 'Sem sala') + '</option>' + t.salas.map(function(s) { return '<option value="' + esc(s.id) + '"' + (s.id === a ? ' selected' : '') + '>' + esc(s.nome) + '</option>'; }).join('') + '</select></td>'; }).join('') + '</tr>'; }).join('') || '<tr><td>Ninguém aqui.</td></tr>') + '</tbody></table>' + (l.length > 300 ? '<p class="hint">Mais ' + (l.length - 300) + ' pessoas. Use a busca.</p>' : '');
+  contaSalas();
+}
+function mudaSala(p, t, s) { var g = _ds.g.find(function(x) { return x.id === p; }), k = p + '|' + t; if (s === ((g.sl || {})[t] || '')) delete _ds.m[k]; else _ds.m[k] = s; contaSalas(); }
+function contaSalas() { el('ds-r').innerHTML = _ds.ts.map(function(t) { return '<b>' + esc(t.nome) + ':</b> ' + t.salas.map(function(s) { var n = _ds.g.filter(function(g) { return dsSala(g, t) === s.id; }).length, x = s.vagas && n > s.vagas; return '<span' + (x ? ' style="color:var(--red);font-weight:700"' : '') + '>' + esc(s.nome) + ': ' + n + (s.vagas ? ' de ' + s.vagas : '') + '</span>'; }).join(' · ') + ' · sem sala: ' + _ds.g.filter(function(g) { return !dsSala(g, t); }).length; }).join('<br>'); el('ds-ok').disabled = !Object.keys(_ds.m).length; }
+function salvarDefSalas() { var l = Object.keys(_ds.m).map(function(k) { var q = k.split('|'); return { p: q[0], t: q[1], s: _ds.m[k] }; }); lockBtn('ds-ok'); google.script.run.withSuccessHandler(function(r) { unlockBtn('ds-ok'); if (!r.ok) return toast(r.error, 'err'); closeModal('modal-salas'); toast('Salas salvas.', 'ok'); }).withFailureHandler(function(e) { unlockBtn('ds-ok'); toast(e, 'err'); }).salvarSalas(_ds.fid, l); }
 function nomeSala(t, id) { var s = (t.salas || []).find(function(x) { return x.id === id; }); return s ? s.nome : ''; }
 function marcarPresenca(participanteId, turnoId, presente) {
   var fid = S.formacaoAtiva || document.getElementById('pres-formacao-sel').value;
@@ -2166,7 +2209,7 @@ function duplicarFormacao(id) {
   var f = Object.assign({}, achar(id)); openModalFormacao(f); el('mf-title').textContent = 'Nova Formação (cópia)'; el('mf-id').value = ''; el('mf-modelo').value = id; el('mf-del-btn').style.display = 'none'; el('mf-status').value = 'Ativa';
   _polosMf = []; pintaPolos('mf-polos', _polosMf);
   ['mf-data-inicio', 'mf-data-fim', 'mf-insc-inicio', 'mf-insc-fim'].forEach(function (x) { el(x).value = ''; });
-  _turnosList.forEach(function (t, i) { t.id = 'T' + Date.now() + i; t.nome = t.nome.replace(/^\S+ \d\d\/\d\d — /, ''); (t.salas || []).forEach(function (s) { s.id = novaSala().id; }); }); renderTurnosLista(); el('mf-nome').focus(); toast('Mude o nome, as datas e confira os turnos.', 'inf');
+  _turnosList.forEach(function (t, i) { t.id = 'T' + Date.now() + i; t.nome = t.nome.replace(/^\S+ \d\d\/\d\d — /, ''); (t.salas || []).forEach(function (s) { s.id = novaSala().id; delete s.nomes; }); }); renderTurnosLista(); el('mf-nome').focus(); toast('Mude o nome, as datas e confira os turnos.', 'inf');
 }
 function abrirJornada() { el('jo-arte').value = ''; pintaBanner('jo-arte'); el('jo-nome').value = el('jo-pasta').value = ''; el('jo-ch').value = 4; el('jo-salas').value = PASTAS.join('\n'); _enc = []; for (var i = 0; i < 5; i++) _enc.push({ ini: '', fim: '', local: '', polos: [] }); pintaEnc(); openModal('modal-jornada'); }
 function maisEncontro() { _enc.push({ ini: '', fim: '', local: '', polos: [] }); pintaEnc(); }
