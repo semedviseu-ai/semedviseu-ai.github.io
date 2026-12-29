@@ -2139,7 +2139,7 @@ function mandarArte(inp) {
   im.src = u;
 }
 function artePadrao() {
-  var fid = ARTE; confirm2('Usar a arte padrão', 'A arte atual deste certificado será trocada pela arte da SEMED, com o brasão e a logo do governo.', function () {
+  var fid = ARTE; confirm2('Usar a arte padrão', 'A arte atual deste certificado será trocada pela arte da SEMED, com fundo de segurança, brasão, logo do governo e as assinaturas.', function () {
     msgArte('Trocando a arte… pode levar meio minuto.'); google.script.run.withSuccessHandler(function (r) { if (!r.ok) return msgArte(r.error, 'red'); msgArte('Arte padrão colocada. Veja a prévia para conferir.', 'ok'); modeloVeio(fid, r); el('arte-ver').innerHTML = ''; }).withFailureHandler(function (e) { msgArte(e, 'red'); }).enviarArte(fid, 'padrao');
   });
 }

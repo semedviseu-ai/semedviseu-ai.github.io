@@ -2,6 +2,13 @@
 
 Toda conversa anota aqui ao terminar. Regras em `CLAUDE.md`.
 
+## 29/12/2026 11:26 · certificado novo (formacoes 1.5.4, central 5.5) e `lista.js`
+- Arte padrão do certificado: `formacoes/arte-certificado-2.jpg`, com degradê, trama de segurança, moldura e microtexto. A `arte-certificado.jpg` antiga fica, por causa dos modelos já criados.
+- As assinaturas (as do modelo do Encontro de Gestores) são postas pela central, em `ASSINATURAS` no fim do `Code.gs`. **Não pôr imagem de assinatura neste repositório, que é público.**
+- O texto do certificado concorda com o nome e o local ("participou da FORMAÇÃO X", "do Encontro Y, realizado no Auditório") e não tem mais espaço solto antes das vírgulas.
+- **Falta o Robson colar** `Code.gs` e `Api.gs` 5.5 no Apps Script. Eventos já criados: Certificado → "Usar a arte padrão".
+- `lista.js` ganhou a opção `data-toque` (usada no Monitoramento e nos Contratos). veiculos 1.1.5, arquivo 1.0.3 e estoque 1.0.2 só receberam a cópia igual.
+
 ## 29/12/2026 11:18 · formacoes 1.5.3, veiculos 1.1.4, arquivo 1.0.2 e estoque 1.0.1
 - As listas de sugestão (escola ou setor, motorista, lugares, produto) não apareciam em alguns celulares, porque dependiam do `<datalist>` do navegador. Agora o `lista.js` mostra a lista em qualquer um. É o mesmo arquivo nas quatro pastas: se mudar um, copie para as outras.
 - Para usar: `<input list="x">` + `<datalist id="x">`, como antes. Com `data-so`, só vale o que está na lista.
