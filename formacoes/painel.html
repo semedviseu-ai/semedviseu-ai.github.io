@@ -1263,7 +1263,7 @@ function renderFormacoes() {
         return '<span class="badge badge-blue">' + esc(t.nome) + ' ' + (t.ch || 0) + 'h</span>';
       }).join(' ');
       var vagas = Number(f.vagas) || 0;
-      var inscAberta = f.inscricoesAbertas === 'true';
+      var sit = DIV.situacao(f);
       var dataFimNorm = String(f.dataFim || '').substring(0,10);
       var dataIniNorm = String(f.dataInicio || '').substring(0,10);
       var periodo = fmtDate(f.dataInicio);
@@ -1281,7 +1281,7 @@ function renderFormacoes() {
         '<td><span class="badge badge-blue">' + f.chTotal + 'h</span></td>' +
         '<td>' + (turnosBadges || '<span class="badge badge-gray">—</span>') + '</td>' +
         '<td>' + (vagas > 0 ? '<span class="badge badge-gray">' + vagas + ' vagas</span>' : '<span class="badge badge-gray">Ilimitado</span>') +
-          (inscAberta ? ' <span class="badge badge-green"><i class="fa-solid fa-globe"></i> Aberto</span>' : '') + '</td>' +
+          (sit === 'aberta' ? ' <span class="badge badge-green"><i class="fa-solid fa-globe"></i> Aberto</span>' : sit === 'encerrada' ? ' <span class="badge badge-gray" title="O prazo terminou em ' + DIV.curta(f.dataInscricaoFim) + '"><i class="fa-solid fa-lock"></i> Encerrado</span>' : sit === 'futura' ? ' <span class="badge badge-gray"><i class="fa-solid fa-calendar-days"></i> Abre em ' + DIV.curta(f.dataInscricaoInicio) + '</span>' : '') + '</td>' +
         '<td><span class="badge badge-' + (f.status === 'Ativa' ? 'green' : 'gray') + '">' + esc(f.status) + '</span></td>' +
         '<td style="min-width:180px"><div style="display:flex;flex-wrap:wrap;gap:4px">' +
           '<button class="btn btn-secondary btn-sm" onclick="abrirFormacao(\'' + f.id + '\')"><i class="fa-solid fa-arrow-right"></i> Abrir</button>' +
@@ -2098,11 +2098,11 @@ function dvCopiaArte(k) { var c = DV && DV.c[k]; if (!c) return toast('A arte ai
 function divulgar(fid) {
   var f = S.formacoes.find(function (x) { return x.id === fid; }); if (!f) return toast('Abra a lista de formações e tente de novo.', 'warn');
   var g = f.grupo ? S.formacoes.filter(function (x) { return x.grupo === f.grupo && x.status !== 'Excluida'; }).sort(function (a, b) { return a.dataInicio < b.dataInicio ? -1 : 1; }).map(function (x) { return { dataInicio:x.dataInicio, dataFim:x.dataFim, local:x.local, polos:polosDe(x) }; }) : null;
-  DV = { f:f, g:g, c:{} }; el('dv-txt').value = DIV.texto(f, g ? g.length : 0); var av = DIV.passou(f) ? 'A data desta formação já passou. Confira em Editar antes de divulgar.' : f.inscricoesAbertas === 'true' ? '' : 'As inscrições desta formação estão fechadas. Abra em Editar antes de divulgar.'; el('dv-av').style.display = av ? '' : 'none'; el('dv-av').textContent = av;
+  DV = { f:f, g:g, c:{} }; el('dv-txt').value = DIV.texto(f, g ? g.length : 0); var sit = DIV.situacao(f), av = DIV.passou(f) ? 'A data desta formação já passou. Confira em Editar antes de divulgar.' : sit === 'aberta' ? '' : sit === 'encerrada' ? 'O prazo de inscrição terminou em ' + DIV.curta(f.dataInscricaoFim) + '. Mude em Editar antes de divulgar.' : sit === 'futura' ? 'As inscrições só abrem em ' + DIV.curta(f.dataInscricaoInicio) + '. Até lá, quem abrir o link não consegue se inscrever.' : 'As inscrições desta formação estão fechadas. Abra em Editar antes de divulgar.'; el('dv-av').style.display = av ? '' : 'none'; el('dv-av').textContent = av;
   var o = ler('formacoes_div_' + (f.grupo || f.id)) || {}; el('dv-nome').checked = o.temNome !== false; el('dv-logo').checked = o.temLogo !== false; el('dv-op').style.display = DIV.propria(f.arteUrl) ? '' : 'none';
   var L = [['feed', 'Instagram e Facebook'], ['story', 'Story e status'], ['largo', 'Site e capa']];
   el('dv-l').innerHTML = L.map(function (x) { return '<figure><div class="esp" id="dv-' + x[0] + '"></div><figcaption>' + x[1] + '</figcaption><button class="btn btn-secondary btn-sm" onclick="dvBaixar(\'' + x[0] + '\')"><i class="fa-solid fa-download"></i> Baixar</button>' + (window.ClipboardItem && !matchMedia('(pointer:coarse)').matches ? '<button class="btn btn-secondary btn-sm" onclick="dvCopiaArte(\'' + x[0] + '\')"><i class="fa-solid fa-copy"></i> Copiar arte</button>' : '') + (navigator.canShare ? '<button class="btn btn-primary btn-sm" onclick="dvPartilhar(\'' + x[0] + '\')"><i class="fa-solid fa-share-nodes"></i> Compartilhar</button>' : '') + '</figure>'; }).join(''); openModal('modal-div'); dvMonta();
-  var eu = DV, t0 = el('dv-txt').value; el('dv-pv').textContent = ''; if (f.inscricoesAbertas === 'true' && !f.previa) DIV.achaPrevia(f).then(function (ok) { if (DV !== eu) return; if (!ok) { el('dv-pv').textContent = 'A miniatura do link com o nome deste evento ainda está sendo criada. Costuma levar até meia hora. Até lá, o link funciona e mostra a miniatura geral da SEMED.'; return; } if (el('dv-txt').value === t0) el('dv-txt').value = DIV.texto(f, g ? g.length : 0); });
+  var eu = DV, t0 = el('dv-txt').value; el('dv-pv').textContent = ''; if (sit === 'aberta' && !f.previa) DIV.achaPrevia(f).then(function (ok) { if (DV !== eu) return; if (!ok) { el('dv-pv').textContent = 'A miniatura do link com o nome deste evento ainda está sendo criada. Costuma levar até meia hora. Até lá, o link funciona e mostra a miniatura geral da SEMED.'; return; } if (el('dv-txt').value === t0) el('dv-txt').value = DIV.texto(f, g ? g.length : 0); });
 }
 function dvNome(k) { return 'Inscricao ' + DIV.nome(DV.f).normalize('NFD').replace(/[^A-Za-z0-9 ]/g, '').slice(0, 50).trim() + ' ' + k; }
 function dvPega(k) { var c = DV && DV.c[k]; if (!c) { toast('A arte ainda está sendo montada.', 'warn'); return null; } try { return DIV.arquivo(c, dvNome(k)); } catch (e) { toast('A arte deste evento não permite baixar. Use uma imagem enviada pelo sistema.', 'err'); return null; } }

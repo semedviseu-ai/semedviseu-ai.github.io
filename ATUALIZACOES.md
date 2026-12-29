@@ -2,6 +2,11 @@
 
 Toda conversa anota aqui ao terminar. Regras em `CLAUDE.md`.
 
+## 29/12/2026 11:13 · formacoes 1.5.2
+- Lista de formações: o selo mostra **Encerrado** depois do prazo e **Abre em dd/mm** antes dele (`situacao` em `divulga.js`, mesma regra de `aberta_` na central). O Divulgar avisa nos dois casos.
+- O `Code.gs` 5.4 (e-mail sem a logo repetida) já foi implantado pelo Robson. A rotina de prévia foi confirmada com uma formação real.
+- **Não desfazer.** O Apps Script não mudou nesta versão.
+
 ## 29/12/2026 10:07 · formacoes 1.5.1 e rotina de prévia dos links
 - Rotina automática `.github/workflows/previa.yml`: de 15 em 15 minutos (o GitHub pode atrasar) lê as inscrições abertas e cria `inscricao/CÓDIGO/`, com miniatura própria (nome, data e arte) para WhatsApp e Facebook. O Divulgar passa a usar esse link quando a página já existe; o QR Code usa o link direto.
 - **A rotina publica sozinha em `main`**, só na pasta `inscricao/`. Antes de publicar, faça `git pull`. **Não apagar `inscricao/`:** os links já enviados apontam para lá.

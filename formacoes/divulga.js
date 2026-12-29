@@ -18,6 +18,8 @@ var DIV = (function () {
     var q = f.grupo && n > 1 ? n + ' encontros, divididos por polo' : dataTxt(f), l = [passou(f) ? '' : '*INSCRIÇÕES ABERTAS*', '*' + nome(f) + '*', '', q ? '*Quando:* ' + q : null, !f.grupo && f.local ? '*Onde:* ' + f.local : null, !f.grupo && horas(f) ? '*Carga horária:* ' + horas(f) + ', com certificado' : '*Certificado:* sim', prazo(f) && !f.grupo ? '*Inscrições até:* ' + curta(prazo(f)) : null, '', '*Faça sua inscrição aqui:*', link(f)];
     return l.filter(function (x, i) { return x !== null && (i || x); }).join('\n');
   }
+  // Mesma regra da central (aberta_ em Api.gs): opção marcada, evento ativo e hoje dentro do prazo
+  function situacao(f) { var i = String(f.dataInscricaoInicio || '').slice(0, 10), z = String(f.dataInscricaoFim || '').slice(0, 10), h = hoje(); return f.inscricoesAbertas !== 'true' || f.status && f.status !== 'Ativa' ? 'fechada' : z && h > z ? 'encerrada' : i && h < i ? 'futura' : 'aberta'; }
   function passou(f) { var u = String(f.dataFim || f.dataInicio || '').slice(0, 10); return !f.grupo && !!u && u < hoje(); }
   function whats(t) { return 'https://api.whatsapp.com/send?text=' + encodeURIComponent(t); }
   function propria(u) { return u && !/arte-inscricao\.png/.test(u) ? u : ''; }
@@ -103,5 +105,5 @@ var DIV = (function () {
     return c;
   }
   function arquivo(c, n) { return new Promise(function (ok) { c.toBlob(function (b) { ok(new File([b], n + '.png', { type:'image/png' })); }, 'image/png'); }); }
-  return { dataTxt:dataTxt, curta:curta, link:link, achaPrevia:achaPrevia, texto:texto, whats:whats, arte:arte, arquivo:arquivo, prazo:prazo, horas:horas, propria:propria, img:img, paleta:paleta, passou:passou, nome:nome, raiz:RAIZ };
+  return { dataTxt:dataTxt, curta:curta, link:link, achaPrevia:achaPrevia, texto:texto, whats:whats, arte:arte, arquivo:arquivo, prazo:prazo, horas:horas, propria:propria, img:img, paleta:paleta, passou:passou, situacao:situacao, nome:nome, raiz:RAIZ };
 })();
