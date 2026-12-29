@@ -2,6 +2,10 @@
 
 Toda conversa anota aqui ao terminar. Regras em `CLAUDE.md`.
 
+## 29/12/2026 11:29 · arte do certificado sem a roseta central
+- A pedido do Robson, `formacoes/arte-certificado-2.jpg` ficou só com o degradê, as ondas, a moldura e o microtexto. **Não voltar a roseta do centro.**
+- Mesmo nome de arquivo: nenhum código mudou (central 5.5, formacoes 1.5.4).
+
 ## 29/12/2026 11:26 · certificado novo (formacoes 1.5.4, central 5.5) e `lista.js`
 - Arte padrão do certificado: `formacoes/arte-certificado-2.jpg`, com degradê, trama de segurança, moldura e microtexto. A `arte-certificado.jpg` antiga fica, por causa dos modelos já criados.
 - As assinaturas (as do modelo do Encontro de Gestores) são postas pela central, em `ASSINATURAS` no fim do `Code.gs`. **Não pôr imagem de assinatura neste repositório, que é público.**
