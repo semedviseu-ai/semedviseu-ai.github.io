@@ -2,6 +2,13 @@
 
 Toda conversa anota aqui ao terminar. Regras em `CLAUDE.md`.
 
+## 29/12/2026 09:06 · diários com o topo no padrão dos outros sistemas
+- Seis diários, Diagnóstico do Ciclo e página de entrada (`diario.html`): faixa verde com o logo SEMED | Viseu no branco e a curva amarela e verde-clara. No celular, o logo sobe ao rolar e a linha da turma fica presa.
+- Versões: EI 1.14.0, Ciclo 1.14.0, 4º/5º 1.10.0, 6º–9º 1.7.0, EJA 1ª/2ª 1.4.0, EJA 3ª/4ª 1.3.0, Diagnóstico 1.5.0, página de entrada 1.5.0.
+- As folhas impressas continuam com o brasão.
+- **Pendente (Robson):** ligar o GitHub Pages do repositório `diario-eja34`; sem isso o diário da EJA 3ª e 4ª não abre.
+- **Não desfazer.** O Apps Script não mudou.
+
 ## 28/12/2026 20:53 · diários: INEP e direção da escola sem digitar
 - Os seis diários já preenchem o INEP pela lista `INEPS` do `index.html` (a mesma do Monitoramento) e travam o campo. O nome do(a) diretor(a) vem da central (ESCOLAS_DADOS) quando a resposta traz `esc`.
 - Versões: EI 1.13.0, Ciclo 1.13.0, 4º/5º 1.9.0, 6º–9º 1.6.0, EJA 1ª/2ª 1.3.0, EJA 3ª/4ª 1.2.0.

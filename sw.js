@@ -1,7 +1,7 @@
 /* Service worker da página de entrada dos diários (raiz do endereço).
    Cuida SÓ dos arquivos desta página: cada diário e o monitoramento têm o seu próprio.
    Ao publicar uma versão nova, mude o número abaixo. */
-const VERSAO = 'portal-v1.4.1';
+const VERSAO = 'portal-v1.5.0';
 const ARQUIVOS = ['./', './index.html', './diario.html', './manifest.webmanifest', './icons/icon-192.png', './icons/icon-512.png'];
 const MEUS = new Set(ARQUIVOS.map(a => new URL(a, self.registration.scope).pathname));
 
