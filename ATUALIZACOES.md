@@ -2,6 +2,9 @@
 
 Toda conversa anota aqui ao terminar. Regras em `CLAUDE.md`.
 
+## 29/12/2026 12:21 · formacoes 1.5.7 e central 5.6.2
+- Texto do QR de presença: vale a qualquer hora e em todos os turnos (antes dizia "na entrada"), na tela, na imagem baixada e no e-mail. O `Code.gs` 5.6.2 substitui o 5.6.1; `Api.gs` continua 5.6. **Falta o Robson colar.**
+
 ## 29/12/2026 12:19 · formacoes 1.5.6 e central 5.6.1
 - Botão **Baixar meu QR** ao terminar a inscrição e em "Minhas formações": imagem com o evento, a data, o nome e o QR, para usar sem internet (`cartaoQr` em `index.html`).
 - `Code.gs` 5.6.1: o e-mail de confirmação leva o QR também como anexo. `Api.gs` continua 5.6. **Falta o Robson colar.**
