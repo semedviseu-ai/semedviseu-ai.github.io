@@ -2,6 +2,13 @@
 
 Toda conversa anota aqui ao terminar. Regras em `CLAUDE.md`.
 
+## 29/12/2026 10:00 · formacoes 1.5.0
+- Evento com arte própria: a arte aparece inteira, e o fundo, os ícones e a curva usam as cores dela (`paleta` e `comArte` em `divulga.js`). Vale para as artes de divulgação e para a página de inscrição. Sem arte própria, o modelo verde continua igual.
+- No Divulgar: opções "a arte já traz o nome / a logo" (guardadas no aparelho), botão **Copiar arte** e aviso quando a data já passou.
+- WhatsApp: o texto não usa mais emojis (viravam losango com interrogação). No computador, o botão copia a arte e abre o WhatsApp; no celular, compartilha arte e texto juntos.
+- Prévia do link: `capa-2.jpg`, com tudo no centro, porque o WhatsApp corta em quadrado. `capa.jpg` fica por causa dos links antigos.
+- **Não desfazer:** não voltar os emojis no texto nem pôr informação nas laterais da capa. O Apps Script não mudou (continua 5.3).
+
 ## 29/12/2026 09:06 · diários com o topo no padrão dos outros sistemas
 - Seis diários, Diagnóstico do Ciclo e página de entrada (`diario.html`): faixa verde com o logo SEMED | Viseu no branco e a curva amarela e verde-clara. No celular, o logo sobe ao rolar e a linha da turma fica presa.
 - Versões: EI 1.14.0, Ciclo 1.14.0, 4º/5º 1.10.0, 6º–9º 1.7.0, EJA 1ª/2ª 1.4.0, EJA 3ª/4ª 1.3.0, Diagnóstico 1.5.0, página de entrada 1.5.0.
