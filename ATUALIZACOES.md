@@ -2,6 +2,14 @@
 
 Toda conversa anota aqui ao terminar. Regras em `CLAUDE.md`.
 
+## 29/12/2026 12:14 · formacoes 1.5.5 e central 5.6
+- Inscrição: se a resposta se perde no caminho, o aplicativo insiste sozinho, e a central reconhece a mesma pessoa (CPF e e-mail iguais) em vez de dar erro de "já inscrito". Ao terminar, o QR de presença já aparece na tela.
+- "Minhas formações" mostra o que está guardado e busca a lista nova por trás: inscrição nova entra, formação excluída sai. O evento do dia vem primeiro, com o selo "É hoje".
+- QR do participante: `SEMED:inscrição:pessoa`. O segundo código (assinado, sem CPF) faz o QR valer em qualquer evento em que a pessoa esteja inscrita. O formato antigo continua aceito. Quem não está na lista baixada é procurado uma vez na lista nova.
+- E-mail: o QR de presença vai em destaque. Com aprovação manual, o primeiro e-mail diz "aguardando aprovação" e o QR vai depois de aprovar. O QR é gerado na própria central (`qrLib_`), inclusive no certificado, sem site de fora.
+- **Falta o Robson colar** `Code.gs` e `Api.gs` 5.6. Enquanto isso, o aplicativo 1.5.5 funciona com a 5.5.
+- **Não desfazer.**
+
 ## 29/12/2026 11:29 · arte do certificado sem a roseta central
 - A pedido do Robson, `formacoes/arte-certificado-2.jpg` ficou só com o degradê, as ondas, a moldura e o microtexto. **Não voltar a roseta do centro.**
 - Mesmo nome de arquivo: nenhum código mudou (central 5.5, formacoes 1.5.4).

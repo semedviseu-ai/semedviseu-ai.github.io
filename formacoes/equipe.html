@@ -87,10 +87,18 @@ function camera() {
     (function passo() { if (!cam) return; if (v.videoWidth) { var e = Math.min(1, 640 / v.videoWidth); c.width = v.videoWidth * e; c.height = v.videoHeight * e; x.drawImage(v, 0, 0, c.width, c.height); var q = jsQR(x.getImageData(0, 0, c.width, c.height).data, c.width, c.height, { inversionAttempts:'dontInvert' }); if (q && q.data && (q.data !== ult || Date.now() - tu > 4000)) { ult = q.data; tu = Date.now(); lido(q.data); } } setTimeout(passo, 160); })();
   }).catch(function () { $('lido').className = 'av e'; $('lido').textContent = 'A câmera está bloqueada. Libere nas permissões ou marque pelo nome.'; });
 }
+// Quem se inscreveu depois que a lista foi baixada: busca a lista nova uma vez e tenta de novo
+var naoAchou = {};
+function renovaLista(t) {
+  naoAchou[t] = 1; setTimeout(function () { delete naoAchou[t]; }, 20000); var id = at.ev.id, p = $('lido'); p.className = 'av a'; p.textContent = 'Procurando na lista atualizada…';
+  function fim() { if (at && at.ev.id === id && $('dlg').open && $('lido')) lido(t); }
+  central('baixarEvento', [id], ss.token).then(function (r) { if (sessao(r)) return; if (r.ok && at && at.ev.id === id) { guardaEvento(r); at = evs[id]; desenhar(); } fim(); }).catch(fim);
+}
 function lido(t) {
-  var m = /^SEMED:([A-Z0-9]{5,30})$/.exec(t), g = m && at.ev.gente.find(function (x) { return x.id === m[1]; }), p = $('lido');
+  var m = /^SEMED:([A-Z0-9]{5,30})(?::([A-Z0-9]{6,20}))?$/.exec(t), g = m && at.ev.gente.find(function (x) { return x.id === m[1] || (m[2] && x.h === m[2]); }), p = $('lido');
+  if (m && !g && !naoAchou[t] && navigator.onLine) return renovaLista(t);
   if (navigator.vibrate) navigator.vibrate(g ? 120 : [80, 60, 80]);
-  if (!g) { p.className = 'av e'; p.textContent = m ? 'Esta pessoa não está na lista deste evento. Atualize a lista ou inclua o nome.' : 'Este não é um QR de participante.'; return; }
+  if (!g) { p.className = 'av e'; p.textContent = m ? 'Esta pessoa não está inscrita em “' + at.ev.nome + '”. ' + (m[2] ? 'Inclua o nome, se ela for participar.' : 'Este QR pode ser de outro evento. Peça para ela tocar em atualizar, no alto da página do QR, e leia de novo.') + (navigator.onLine ? '' : ' A lista deste aparelho pode estar antiga: atualize quando houver internet.') : 'Este não é um QR de participante.'; return; }
   // Lido pela câmera nesta sala: a pessoa está aqui. O cargo só gera aviso
   var ja = g.pr[turno], s = salaDe(g), antes = ja && sala && ja !== sala ? nomeSala(ja) : ''; if (!ja || (sala && ja !== sala)) marcar(g.id, true); var fora = sala && s && s.id !== sala;
   p.className = fora ? 'av' : 'av v'; p.innerHTML = '<b>' + esc(g.nome) + '</b><br>' + (antes ? 'Mudou de sala. Estava em: ' + esc(antes) : ja && ja === g.pr[turno] ? 'Já estava presente.' : 'Presença marcada.') + (nomeSala(g.pr[turno]) ? '<br>' + esc(nomeSala(g.pr[turno])) : '') + (fora ? '<br>Aviso: pelo cargo, a sala sugerida é ' + esc(s.nome) + '.' : '');
