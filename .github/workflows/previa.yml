@@ -1,0 +1,33 @@
+# Cria, para cada formação com inscrição aberta, uma página com prévia própria (nome, data e arte)
+# para o WhatsApp e o Facebook. Só mexe na pasta inscricao/. Regras em CLAUDE.md.
+name: Previa das inscricoes
+on:
+  schedule:
+    - cron: '7,22,37,52 9-23,0-2 * * *'   # a cada 15 min, das 6h às 23h59 de Viseu
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/previa/**', '.github/workflows/previa.yml']
+permissions:
+  contents: write
+  pages: write
+concurrency:
+  group: previa
+jobs:
+  previa:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - run: node .github/previa/gera.js
+      - name: Publicar se mudou
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git add -A inscricao 2>/dev/null || true
+          if git diff --cached --quiet; then echo "Nada mudou."; exit 0; fi
+          git config user.name "rotina-previa"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -qm "Previa das inscricoes (automatico)"
+          for i in 1 2 3; do git pull -q --rebase origin main && git push -q origin HEAD:main && break; sleep 5; done
+          gh api -X POST "repos/${{ github.repository }}/pages/builds" || true

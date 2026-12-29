@@ -7,7 +7,10 @@ var DIV = (function () {
   function curta(s) { return String(s || '').slice(0, 10).split('-').reverse().slice(0, 2).join('/'); }
   function hoje() { return new Date(Date.now() - 108e5).toISOString().slice(0, 10); }
   function prazo(f) { var p = String(f.inscFim || f.dataInscricaoFim || '').slice(0, 10); return p && p >= hoje() ? p : ''; }
-  function link(f) { return !f.id ? RAIZ : RAIZ + (f.grupo ? '?jornada=' : '?inscricao=') + encodeURIComponent(f.id); }
+  // Página com prévia própria do evento (criada pela rotina .github/workflows/previa.yml). Enquanto ela não existe, vale o link direto
+  function achaPrevia(f) { if (!f.id) return Promise.resolve(false); var u = new URL('../inscricao/' + encodeURIComponent(f.id) + '/', RAIZ).href; return fetch(u, { method:'HEAD', cache:'no-store' }).then(function (r) { if (r.ok) f.previa = u; return r.ok; }, function () { return false; }); }
+  function link(f) { return f.previa || direto(f); }
+  function direto(f) { return !f.id ? RAIZ : RAIZ + (f.grupo ? '?jornada=' : '?inscricao=') + encodeURIComponent(f.id); }
   function horas(f) { var h = Number(f.chTotal) || 0; return h ? String(h).replace('.', ',') + (h === 1 ? ' hora' : ' horas') : ''; }
   function nome(f) { return f.grupo || f.nome; }
   // Sem emojis: no caminho até o WhatsApp do computador eles viram um losango com interrogação
@@ -64,7 +67,7 @@ var DIV = (function () {
     var sobra = lg ? 0 : Math.max(0, hT - t.l.length * t.s * 1.12), yt = y + sobra * .28; t.l.forEach(function (l, i) { x.fillText(l, m, yt + t.s * .95 + i * t.s * 1.12); });
     var yi = Math.min(fim - inf.length * li, yt + t.l.length * t.s * 1.12 + (lg ? 26 : 34) + sobra * .22);
     inf.forEach(function (z, i) { var cy = yi + li * (i + .5); icone(x, z[0], m + ri, cy, ri, P); x.fillStyle = '#fff'; var a = m + ri * 2 + (lg ? 16 : 26), mw = m + larg - a; if (z[2]) { x.font = '700 ' + ti + 'px "DM Sans"'; x.fillText(z[1], a, cy - 3); x.font = '500 ' + ti * .74 + 'px "DM Sans"'; x.fillStyle = '#d5ebdc'; x.fillText(quebra(x, z[2], mw)[0], a, cy + ti * .86); } else { for (var s = ti; s > 20; s--) { x.font = '700 ' + s + 'px "DM Sans"'; if (quebra(x, z[1], mw).length < 3 && s * 2.3 < li || quebra(x, z[1], mw).length === 1) break; } var q = quebra(x, z[1], mw).slice(0, 2); q.forEach(function (w, k) { x.fillText(w, a, cy + s * .34 + (k - (q.length - 1) / 2) * s * 1.12); }); } });
-    var lk = link(f), pz = prazo(f) && !f.grupo ? 'Inscrições até ' + curta(prazo(f)) : 'Rápido e pelo celular';
+    var lk = direto(f), pz = prazo(f) && !f.grupo ? 'Inscrições até ' + curta(prazo(f)) : 'Rápido e pelo celular';
     if (lg && f.semQr) ; else if (lg) { var ql = 270, qx = W - m - ql, qy = H - ql - 96; x.fillStyle = '#fff'; rr(x, qx - 20, qy - 20, ql + 40, ql + 40, 24); qr(x, lk, qx, qy, ql); x.fillStyle = '#ffcb05'; x.font = '700 26px "DM Sans"'; x.textAlign = 'center'; x.fillText(pz.length > 22 ? 'Inscreva-se' : pz, qx + ql / 2, H - 34); }
     else {
       [['#b5d67c', 34], ['#ffcb05', 17], ['#ffffff', 0]].forEach(function (z) { x.fillStyle = z[0]; x.beginPath(); x.moveTo(0, base - z[1] + 30); x.bezierCurveTo(W * .28, base - z[1] - 46, W * .62, base - z[1] + 66, W, base - z[1] - 14); x.lineTo(W, H); x.lineTo(0, H); x.fill(); });
@@ -88,17 +91,17 @@ var DIV = (function () {
     function titulo(y, w, h, a, i) { var t = cabe(x, nome(f), w, h, a, i, 800, 1.12); x.fillStyle = '#fff'; t.l.forEach(function (l, k) { x.fillText(l, m, y + t.s * .95 + k * t.s * 1.12); }); return y + t.l.length * t.s * 1.12; }
     if (lg) {
       var ql = Math.min(H - y - 56, 230), cx = ql + 28, qx = W - m - cx, qy = y + (H - y - cx) / 2, w = qx - m - 36, t0 = y + 18; x.fillStyle = P.a1; x.fillRect(0, y, W, 6);
-      if (!o.temNome) t0 = titulo(t0 + 8, w, 92, 54, 32) + 4; linhas(t0, H - 16 - t0, w, 34); x.fillStyle = '#fff'; rr(x, qx, qy, cx, cx, 20); qr(x, link(f), qx + 14, qy + 14, ql); return c;
+      if (!o.temNome) t0 = titulo(t0 + 8, w, 92, 54, 32) + 4; linhas(t0, H - 16 - t0, w, 34); x.fillStyle = '#fff'; rr(x, qx, qy, cx, cx, 20); qr(x, direto(f), qx + 14, qy + 14, ql); return c;
     }
     var base = H - (st ? 560 : 330) - (o.temLogo ? 0 : 40); y = selo(y + (st ? 64 : 40), st ? 38 : 34) + (st ? 40 : 26); if (!o.temNome) y = titulo(y, W - m * 2, st ? 260 : 124, st ? 96 : 72, 40) + (st ? 26 : 12);
     linhas(y, base - 62 - y, W - m * 2, st ? 52 : 46);
     [[P.a2, 34], [P.a1, 17], ['#ffffff', 0]].forEach(function (z) { x.fillStyle = z[0]; x.beginPath(); x.moveTo(0, base - z[1] + 30); x.bezierCurveTo(W * .28, base - z[1] - 46, W * .62, base - z[1] + 66, W, base - z[1] - 14); x.lineTo(W, H); x.lineTo(0, H); x.fill(); });
-    var q2 = st ? 290 : 220, qy2 = base + (st ? 88 : 72), tx = m + q2 + 44, tw = W - tx - m; qr(x, link(f), m, qy2, q2); x.fillStyle = P.esc; x.font = '800 ' + (st ? 54 : 46) + 'px Sora'; x.fillText('Faça sua inscrição', tx, qy2 + (st ? 56 : 44)); x.fillStyle = '#45504a'; x.font = '500 ' + (st ? 34 : 29) + 'px "DM Sans"';
+    var q2 = st ? 290 : 220, qy2 = base + (st ? 88 : 72), tx = m + q2 + 44, tw = W - tx - m; qr(x, direto(f), m, qy2, q2); x.fillStyle = P.esc; x.font = '800 ' + (st ? 54 : 46) + 'px Sora'; x.fillText('Faça sua inscrição', tx, qy2 + (st ? 56 : 44)); x.fillStyle = '#45504a'; x.font = '500 ' + (st ? 34 : 29) + 'px "DM Sans"';
     quebra(x, 'Aponte a câmera para o QR Code ou acesse o link da publicação.', tw).slice(0, 3).forEach(function (l, i) { x.fillText(l, tx, qy2 + (st ? 114 : 90) + i * (st ? 44 : 37)); });
     x.font = '700 ' + (st ? 34 : 29) + 'px "DM Sans"'; var pw = x.measureText(pz).width, ph = st ? 62 : 52; x.fillStyle = P.esc; rr(x, tx, qy2 + q2 - ph, pw + 44, ph, ph / 2); x.fillStyle = '#fff'; x.fillText(pz, tx + 22, qy2 + q2 - ph * .3);
     if (!o.temLogo && o.logo) { var lw = st ? 300 : 210, lh = lw * o.logo.height / o.logo.width; x.drawImage(o.logo, W - m - lw, st ? H - 70 - lh : H - 16 - lh, lw, lh); }
     return c;
   }
   function arquivo(c, n) { return new Promise(function (ok) { c.toBlob(function (b) { ok(new File([b], n + '.png', { type:'image/png' })); }, 'image/png'); }); }
-  return { dataTxt:dataTxt, curta:curta, link:link, texto:texto, whats:whats, arte:arte, arquivo:arquivo, prazo:prazo, horas:horas, propria:propria, img:img, paleta:paleta, passou:passou, nome:nome, raiz:RAIZ };
+  return { dataTxt:dataTxt, curta:curta, link:link, achaPrevia:achaPrevia, texto:texto, whats:whats, arte:arte, arquivo:arquivo, prazo:prazo, horas:horas, propria:propria, img:img, paleta:paleta, passou:passou, nome:nome, raiz:RAIZ };
 })();

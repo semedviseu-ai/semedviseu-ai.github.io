@@ -1,0 +1,17 @@
+<!DOCTYPE html><html lang="pt-BR"><meta charset="UTF-8">
+<style>@font-face{font-family:Sora;src:url(/formacoes/sora-700.woff2)}@font-face{font-family:DM;src:url(/formacoes/dm-700.woff2)}
+*{margin:0;box-sizing:border-box}body{width:1200px;height:630px;overflow:hidden;color:#fff;display:flex;flex-direction:column;background:linear-gradient(135deg,var(--f1),var(--f2))}
+#a{flex:none;text-align:center;border-bottom:10px solid var(--a1);background:var(--f1)}#a img{display:block;margin:auto;max-width:1200px;max-height:400px}#a.p{background:#fff;padding:34px 0 30px;box-shadow:0 9px var(--a2)}#a.p img{width:440px}
+#t{flex:1;min-height:0;width:600px;margin:auto;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;text-align:center}h1{font-family:Sora;line-height:1.1;overflow-wrap:anywhere}p{font:28px DM;background:var(--a1);color:var(--na1);border-radius:40px;padding:9px 26px;white-space:nowrap}</style>
+<!-- O WhatsApp corta em quadrado: todo texto fica nos 600 pontos do meio -->
+<div id="a"><img id="i"></div><div id="t"><h1 id="n"></h1><p id="q"></p></div>
+<script src="/formacoes/divulga.js"></script>
+<script>
+var d = JSON.parse(new URLSearchParams(location.search).get('d')), $ = function (i) { return document.getElementById(i); };
+DIV.img(d.arte).then(function (im) {
+  var P = DIV.paleta(im); Object.keys(P).forEach(function (k) { document.body.style.setProperty('--' + k, P[k]); });
+  if (im) { $('i').crossOrigin = 'anonymous'; $('i').src = d.arte; var e = Math.min(1200 / im.width, 400 / im.height); $('i').style.width = im.width * e + 'px'; } else { $('a').className = 'p'; $('i').src = '/formacoes/logo.png'; }
+  $('n').textContent = d.nome; $('q').textContent = d.quando; if (!d.quando) $('q').remove();
+  return Promise.all([document.fonts.load('40px Sora'), document.fonts.load('40px DM'), $('i').decode()]);
+}).then(function () { var s = 76, n = $('n'), t = $('t'); do n.style.fontSize = s + 'px'; while ((t.scrollHeight > t.clientHeight || n.offsetHeight > (d.arte ? 125 : 260) || n.scrollWidth > 600) && --s > 22); });
+</script>

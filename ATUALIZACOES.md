@@ -2,6 +2,12 @@
 
 Toda conversa anota aqui ao terminar. Regras em `CLAUDE.md`.
 
+## 29/12/2026 10:07 · formacoes 1.5.1 e rotina de prévia dos links
+- Rotina automática `.github/workflows/previa.yml`: de 15 em 15 minutos (o GitHub pode atrasar) lê as inscrições abertas e cria `inscricao/CÓDIGO/`, com miniatura própria (nome, data e arte) para WhatsApp e Facebook. O Divulgar passa a usar esse link quando a página já existe; o QR Code usa o link direto.
+- **A rotina publica sozinha em `main`**, só na pasta `inscricao/`. Antes de publicar, faça `git pull`. **Não apagar `inscricao/`:** os links já enviados apontam para lá.
+- `inscricao/` fica fora de `formacoes/` de propósito: dentro dela, o aplicativo instalado abriria a página errada.
+- E-mails de inscrição e de certificado: saiu a logo repetida do rodapé, ficou o nome da Secretaria. Está no `Code.gs` 5.4, **que o Robson ainda precisa colar no Apps Script**; `Api.gs` continua 5.3.
+
 ## 29/12/2026 10:00 · formacoes 1.5.0
 - Evento com arte própria: a arte aparece inteira, e o fundo, os ícones e a curva usam as cores dela (`paleta` e `comArte` em `divulga.js`). Vale para as artes de divulgação e para a página de inscrição. Sem arte própria, o modelo verde continua igual.
 - No Divulgar: opções "a arte já traz o nome / a logo" (guardadas no aparelho), botão **Copiar arte** e aviso quando a data já passou.
