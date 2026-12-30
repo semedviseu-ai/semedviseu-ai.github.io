@@ -2,6 +2,14 @@
 
 Toda conversa anota aqui ao terminar. Regras em `CLAUDE.md`.
 
+## 30/12/2026 14:35 — Formações 1.7.6 (Api.gs 5.11)
+- Relatórios contam como presente quem tem turno marcado, e não quem tem carga horária (a presença por QR tem 0 hora).
+- Novo relatório "Escolas que ainda faltam", por polo, somando os encontros da mesma série; avisa quando há presença com nome fora da lista de escolas.
+- "Presença por QR" ganhou o campo Série de encontros (é o mesmo campo `grupo` da jornada).
+- "Presença no celular" pede o telefone nos encontros só de presença.
+- **Não desfazer:** a função `veio(p)` nos relatórios; não voltar a usar `p.ch` para contar presença.
+- O Api.gs 5.11 substitui o 5.10 (que não chegou a ser confirmado como colado).
+
 ## 30/12/2026 13:54 · formacoes 1.7.5 e Api.gs 5.10: Presença por QR
 - Botão novo **Presença por QR**, na lista de formações: encontro **sem inscrição, sem e-mail e sem certificado**. A pessoa lê um QR **fixo** (pode ir no slide), preenche nome, CPF, telefone, e-mail, função e escola, e a presença já fica marcada. Só vale no dia do encontro. Pedido do Robson para o encontro com as escolas.
 - Por dentro: formação de 0 hora, com o campo telefone marcado `uso:'presenca'`; página `?presenca=ID` (`telaPresenca`); função pública `presencaDireta`. Não aparece em "Fazer inscrição" nem em "Minhas formações". **Não desfazer.** O QR do telão, que muda a cada 30 s, continua igual para as formações com certificado.
