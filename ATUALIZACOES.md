@@ -2,6 +2,9 @@
 
 Toda conversa anota aqui ao terminar. Regras em `CLAUDE.md`.
 
+## 30/12/2026 00:12 · formacoes 1.7.4: imprimir todas as salas de uma vez
+- Em **Quem entra na lista**, opção "uma folha por sala" (presença e porta): cada sala começa em folha nova, com cabeçalho próprio e o nome da sala no rodapé. Presença sem sala sai numa folha "Sem sala informada". **Não desfazer.** Central não muda (5.9).
+
 ## 30/12/2026 00:06 · formacoes 1.7.3: nome sem negrito na folha das listas
 - Nome em 12 **sem negrito**, e as outras colunas em 11, para não destoar (pedido do Robson). O resto da folha é o da 1.7.2. Central não muda (5.9).
 
