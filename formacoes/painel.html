@@ -509,6 +509,7 @@ table { border-collapse: collapse; }
             <span class="card-head-title">Formações cadastradas</span>
             <span style="display:flex;flex-wrap:wrap;gap:8px"><button class="btn btn-primary admin-only" style="display:none" onclick="openModalFormacao(null)"><i class="fa-solid fa-plus"></i> Nova Formação</button>
             <button class="btn btn-secondary admin-only" style="display:none" onclick="abrirPontual()"><i class="fa-solid fa-bolt"></i> Formação pontual</button>
+            <button class="btn btn-secondary admin-only" style="display:none" onclick="abrirSoPresenca()"><i class="fa-solid fa-qrcode"></i> Presença por QR</button>
             <button class="btn btn-secondary admin-only" style="display:none" onclick="abrirJornada()"><i class="fa-solid fa-layer-group"></i> Jornada em encontros</button></span>
           </div>
           <div class="card-body">
@@ -598,6 +599,7 @@ table { border-collapse: collapse; }
                 </select>
               </div>
               <button class="btn btn-primary" onclick="openModalParticipante(null)" id="btn-add-part" style="display:none"><i class="fa-solid fa-plus"></i> Adicionar Participante</button>
+              <button class="btn btn-secondary" onclick="levarContatos()" id="btn-contatos" style="display:none"><i class="fa-solid fa-address-book"></i> Contatos para o Escola em Dia</button>
             </div>
           </div>
         </div>
@@ -938,6 +940,23 @@ table { border-collapse: collapse; }
     <div class="fg"><label for="fp-modelo">Arte do certificado</label><select id="fp-modelo"></select><div class="hint">Escolha um encontro anterior da pasta para repetir a mesma arte.</div></div>
   </div>
   <div class="modal-foot"><button class="btn btn-secondary" onclick="closeModal('modal-pontual')">Cancelar</button><button class="btn btn-primary" id="fp-btn" onclick="salvarPontual()"><i class="fa-solid fa-floppy-disk"></i> Salvar</button></div>
+</div></div>
+<!-- ══ PRESENÇA POR QR (sem inscrição e sem certificado) ══ -->
+<div class="modal-ov" id="modal-sopres"><div class="modal">
+  <div class="modal-head"><div class="modal-head-icon"><i class="fa-solid fa-qrcode"></i></div><div class="modal-head-title">Presença por QR</div><button class="modal-close" aria-label="Fechar" onclick="closeModal('modal-sopres')"><i class="fa-solid fa-xmark"></i></button></div>
+  <div class="modal-body">
+    <p class="alert alert-info">A pessoa aponta para o QR, preenche os dados e já sai com a presença confirmada. Não tem inscrição, e-mail nem certificado.</p>
+    <div class="fg"><label for="sp-nome">Nome do encontro *</label><input type="text" id="sp-nome" placeholder="ex: Encontro Escola em Dia"></div>
+    <div class="form-grid"><div class="fg"><label for="sp-data">Data *</label><input type="date" id="sp-data"><div class="hint">O QR só confirma presença neste dia.</div></div><div class="fg"><label for="sp-local">Local</label><input type="text" id="sp-local"></div></div>
+    <div class="fg"><label for="sp-pasta">Pasta responsável *</label><input type="text" id="sp-pasta" list="lista-pastas"></div>
+    <div class="hint">Pede nome, CPF, telefone, e-mail, função e escola. Avisa que o contato atualiza o Escola em Dia. O CPF não vai para lá.</div>
+  </div>
+  <div class="modal-foot"><button class="btn btn-secondary" onclick="closeModal('modal-sopres')">Cancelar</button><button class="btn btn-primary" id="sp-btn" onclick="salvarSoPresenca()"><i class="fa-solid fa-qrcode"></i> Criar QR</button></div>
+</div></div>
+<div class="modal-ov" id="modal-qrpres"><div class="modal" style="max-width:480px">
+  <div class="modal-head"><div class="modal-head-icon"><i class="fa-solid fa-qrcode"></i></div><div class="modal-head-title">QR de presença</div><button class="modal-close" aria-label="Fechar" onclick="closeModal('modal-qrpres')"><i class="fa-solid fa-xmark"></i></button></div>
+  <div class="modal-body" style="text-align:center"><p style="font-size:14px;line-height:1.6;margin-bottom:10px"><b id="qp-nome"></b><br><span id="qp-data"></span></p><div id="qp-qr" style="max-width:280px;margin:0 auto"></div><p class="hint" style="margin-top:10px">Este QR não muda: pode ir no slide ou no papel.</p></div>
+  <div class="modal-foot"><button class="btn btn-secondary" id="qp-link"><i class="fa-solid fa-link"></i> Copiar link</button><button class="btn btn-primary" id="qp-png"><i class="fa-solid fa-download"></i> Baixar QR</button></div>
 </div></div>
 <!-- ══ JORNADA ══ -->
 <div class="modal-ov" id="modal-jornada"><div class="modal modal-lg">
@@ -1291,7 +1310,7 @@ function renderFormacoes() {
         '<td><span class="badge badge-' + (f.status === 'Ativa' ? 'green' : 'gray') + '">' + esc(f.status) + '</span></td>' +
         '<td style="min-width:180px"><div style="display:flex;flex-wrap:wrap;gap:4px">' +
           '<button class="btn btn-secondary btn-sm" onclick="abrirFormacao(\'' + f.id + '\')"><i class="fa-solid fa-arrow-right"></i> Abrir</button>' +
-          (isAdmin ? ' <button class="btn btn-secondary btn-sm" onclick=\'openModalFormacao(' + JSON.stringify(f).replace(/'/g,"&#39;") + ')\' title="Editar" aria-label="Editar"><i class="fa-solid fa-pen"></i></button> <button class="btn btn-secondary btn-sm" onclick="abrirArte(\'' + f.id + '\')"><i class="fa-solid fa-certificate"></i> Certificado</button> <button class="btn btn-secondary btn-sm" onclick="divulgar(\'' + f.id + '\')"><i class="fa-solid fa-bullhorn"></i> Divulgar</button> <button class="btn btn-secondary btn-sm" title="Duplicar" aria-label="Duplicar" onclick="duplicarFormacao(\'' + f.id + '\')"><i class="fa-solid fa-copy"></i></button>' : '') +
+          (isAdmin ? ' <button class="btn btn-secondary btn-sm" onclick=\'openModalFormacao(' + JSON.stringify(f).replace(/'/g,"&#39;") + ')\' title="Editar" aria-label="Editar"><i class="fa-solid fa-pen"></i></button>' + (soPresenca(f) ? ' <button class="btn btn-primary btn-sm" onclick="qrPresenca(achar(\'' + f.id + '\'))"><i class="fa-solid fa-qrcode"></i> QR</button>' : ' <button class="btn btn-secondary btn-sm" onclick="abrirArte(\'' + f.id + '\')"><i class="fa-solid fa-certificate"></i> Certificado</button> <button class="btn btn-secondary btn-sm" onclick="divulgar(\'' + f.id + '\')"><i class="fa-solid fa-bullhorn"></i> Divulgar</button> <button class="btn btn-secondary btn-sm" title="Duplicar" aria-label="Duplicar" onclick="duplicarFormacao(\'' + f.id + '\')"><i class="fa-solid fa-copy"></i></button>') : '') +
         '</div></td></tr>';
     }).join('');
   } catch(err) {
@@ -1352,7 +1371,7 @@ function openModalFormacao(f) {
   onSecLabelChange();
   var turnos = [];
   if (isEdit && f.turnos) { try { turnos = JSON.parse(f.turnos); } catch(e) {} }
-  turnos = turnos.map(function(t, i) { return { id: t.id || ('T' + i), nome: t.nome, ch: Number(t.ch) || 4, salas: t.salas || [] }; });
+  turnos = turnos.map(function(t, i) { return { id: t.id || ('T' + i), nome: t.nome, ch: Number(t.ch) === 0 && t.ch !== '' ? 0 : Number(t.ch) || 4, salas: t.salas || [] }; });
   initTurnosEditor(turnos);
   document.getElementById('mf-del-btn').style.display = (isEdit && S.user && S.user.perfil === 'admin') ? '' : 'none';
   resetBtn('mf-save-btn');
@@ -1398,6 +1417,7 @@ function salvarFormacao() {
     criadoPor:        S.user ? S.user.nome : 'Admin',
     atualizadoPor:    S.user ? S.user.nome : 'Admin',
   };
+  if (id && soPresenca(achar(id)) && !turnosValidos.some(function(t) { return Number(t.ch); })) { payload.dataInscricaoInicio = payload.dataInicio; payload.dataInscricaoFim = payload.dataFim; }   // o QR vale no dia do encontro
   lockBtn('mf-save-btn');
   var cb = function(r) {
     _busy = false; unlockBtn('mf-save-btn');
@@ -1467,7 +1487,7 @@ function renderTurnosLista() {
     return '<div style="background:#fff;border:1px solid var(--border);border-radius:var(--rs);padding:8px 10px"><div style="display:flex;align-items:center;flex-wrap:wrap;gap:8px">' +
       diaSelector +
       '<input type="text" id="nome-turno-' + i + '" value="' + esc(t.nome) + '" placeholder="Nome do turno" oninput="_turnosList[' + i + '].nome=this.value" style="flex:1 1 150px;min-width:0;border:1px solid var(--border);border-radius:6px;padding:6px 10px;font-size:13px;min-height:36px">' +
-      '<input type="number" value="' + (t.ch || 4) + '" min="1" max="24" oninput="_turnosList[' + i + '].ch=Number(this.value)||0" style="width:70px;border:1px solid var(--border);border-radius:6px;padding:6px 8px;font-size:13px;min-height:36px">' +
+      '<input type="number" value="' + (t.ch === 0 ? 0 : t.ch || 4) + '" min="0" max="24" oninput="_turnosList[' + i + '].ch=Number(this.value)||0" style="width:70px;border:1px solid var(--border);border-radius:6px;padding:6px 8px;font-size:13px;min-height:36px">' +
       '<span style="font-size:11px;color:var(--muted);white-space:nowrap">h</span>' +
       '<button type="button" class="btn btn-secondary btn-sm" onclick="abreSalas(' + i + ')" aria-expanded="' + !!t.aberto + '"><i class="fa-solid fa-door-open"></i> Salas' + (ns ? ' (' + ns + ')' : '') + '</button>' +
       '<button type="button" class="btn btn-danger btn-sm" title="Remover turno" aria-label="Remover turno" onclick="removeTurnoRow(' + i + ')"><i class="fa-solid fa-trash"></i></button></div>' + (t.aberto ? htmlSalas(t, i) : '') + '</div>';
@@ -1642,15 +1662,24 @@ function aprovarTodasPendentes() {
 function carregarParticipantes() {
   var fid = document.getElementById('part-formacao-sel').value;
   var card = document.getElementById('card-participantes'); var btn = document.getElementById('btn-add-part');
+  el('btn-contatos').style.display = 'none';
   if (!fid) { card.style.display = 'none'; btn.style.display = 'none'; return; }
   S.formacaoAtiva = fid;
   var f = S.formacoes.find(function(x) { return x.id === fid; });
   document.getElementById('part-card-title').textContent = 'Participantes — ' + (f ? f.nome : fid);
   card.style.display = ''; btn.style.display = '';
   document.getElementById('tbody-participantes').innerHTML = '<tr><td colspan="7" class="tbl-empty"><div class="spinner" style="margin:0 auto 8px"></div></td></tr>';
-  google.script.run.withSuccessHandler(function(lista) { S.participantes = lista || []; renderParticipantes(); }).withFailureHandler(function(e) { toast('Erro: ' + e, 'err'); }).getParticipantes(fid);
+  google.script.run.withSuccessHandler(function(lista) { S.participantes = lista || []; el('btn-contatos').style.display = S.participantes.some(function(p) { return p.telefone; }) ? '' : 'none'; renderParticipantes(); }).withFailureHandler(function(e) { toast('Erro: ' + e, 'err'); }).getParticipantes(fid);
 }
 
+// Arquivo para o Escola em Dia (Painel da Rede → Contatos das escolas → Importar do encontro). Sem CPF
+function levarContatos() {
+  var l = S.participantes.filter(function(p) { return p.telefone; }).map(function(p) { return [p.nome, p.cargo, p.telefone, p.email, p.escola || p.secretaria, String(p.criadoEm || '').substring(0, 16)]; });
+  if (!l.length) return toast('Ninguém informou telefone nesta formação.', 'inf');
+  var t = '\ufeff' + [['Nome', 'Função', 'Telefone', 'E-mail', 'Escola', 'Data']].concat(l).map(function(r) { return r.map(function(x) { x = String(x == null ? '' : x); if (/^[=+\-@]/.test(x)) x = "'" + x; return '"' + x.replace(/"/g, '""') + '"'; }).join(';'); }).join('\r\n');
+  var a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([t], { type: 'text/csv;charset=utf-8' })); a.download = 'contatos-do-encontro.csv'; a.click(); setTimeout(function() { URL.revokeObjectURL(a.href); }, 60000);
+  toast(l.length + ' contato(s) no arquivo. Importe no Escola em Dia: Painel da Rede, Contatos das escolas.', 'ok');
+}
 function renderParticipantes() {
   var s    = (document.getElementById('part-search')?.value || '').toLowerCase();
   var list = S.participantes.filter(function(p) { return !s || p.nome.toLowerCase().includes(s) || p.cpf.includes(s) || (p.secretaria||'').toLowerCase().includes(s); });
@@ -2239,6 +2268,39 @@ function abrirPontual() {
   el('fp-arte').value = ''; pintaBanner('fp-arte');
   ['nome', 'pasta', 'local'].forEach(function (x) { el('fp-' + x).value = ''; }); el('fp-data').value = agora().slice(0, 10); el('fp-ch').value = 4;
   el('fp-modelo').innerHTML = '<option value="">Arte padrão da SEMED</option>' + S.formacoes.filter(function (f) { return f.templateDocId; }).reverse().map(function (f) { return '<option value="' + esc(f.id) + '">Igual a: ' + esc(f.nome) + ' (' + fmtDate(f.dataInicio) + ')</option>'; }).join(''); openModal('modal-pontual');
+}
+// ─── PRESENÇA POR QR: formação de 0 hora, com o campo telefone marcado uso:'presenca' ───
+function soPresenca(f) { return !!f && Number(f.chTotal) === 0; }
+function abrirSoPresenca() { ['nome', 'local', 'pasta'].forEach(function (x) { el('sp-' + x).value = ''; }); el('sp-data').value = agora().slice(0, 10); openModal('modal-sopres'); }
+function salvarSoPresenca() {
+  var n = el('sp-nome').value.trim(), d = el('sp-data').value, p = el('sp-pasta').value.trim(); if (!n || !d || !p) return toast('Preencha nome, data e pasta.', 'err'); lockBtn('sp-btn');
+  var erro = function (e) { unlockBtn('sp-btn'); toast(String(e && e.message || e), 'err'); };
+  // central antiga não conhece a função: avisa antes de criar um QR que não funcionaria
+  central('presencaDireta', ['', {}]).then(function (r) {
+    if (/central 5\.3|desconhecido/.test(r.error || '')) throw new Error('Falta colar o Api.gs 5.10 no Apps Script das Formações e implantar uma nova versão.');
+    google.script.run.withFailureHandler(erro).withSuccessHandler(function (r) {
+      if (!r.ok) return erro(r.error); var fid = r.id;
+      google.script.run.withFailureHandler(erro).withSuccessHandler(function (c) {
+        if (!c.ok) return erro(c.error);
+        google.script.run.withFailureHandler(erro).withSuccessHandler(function (g) {
+          if (!g.ok) return erro(g.error); unlockBtn('sp-btn'); closeModal('modal-sopres'); loadInitData(); loadDashboard(); qrPresenca({ id: fid, nome: n, dataInicio: d });
+        }).saveCamposFormulario(fid, c.campos.map(function (x) {
+          if (x.key === 'telefone') return Object.assign({}, x, { label: 'Telefone / WhatsApp', tipo: 'tel', ativo: true, uso: 'presenca' });
+          return x.key === 'secretaria' ? Object.assign({}, x, { label: 'Escola ou setor', opcoes: [], fonte: 'ESCOLAS', tipo: 'select' }) : x;
+        }));
+      }).getCamposFormulario(fid);
+    }).addFormacao({ nome: n, pasta: p, dataInicio: d, dataFim: d, local: el('sp-local').value.trim(), vagas: 0, inscricoesAbertas: true, exibirVagas: false, aprovarManual: false, arteUrl: '', listaCargos: ['DIRETOR(A)', 'VICE DIRETOR(A)', 'COORDENADOR(A)', 'SECRETÁRIO(A) ESCOLAR', 'OUTRA FUNÇÃO'], dataInscricaoInicio: d, dataInscricaoFim: d, turnos: [{ id: 'T' + Date.now(), nome: 'Encontro', ch: 0 }] });
+  }).catch(erro);
+}
+function qrPresenca(f) {
+  var u = new URL('./?presenca=' + encodeURIComponent(f.id), location.href).href, q = qrcode(0, 'M'); q.addData(u); q.make();
+  el('qp-nome').textContent = f.nome; el('qp-data').textContent = 'Vale só no dia ' + fmtDate(f.dataInicio); el('qp-qr').innerHTML = q.createSvgTag({ cellSize: 6, margin: 2, scalable: true });
+  el('qp-link').onclick = function () { navigator.clipboard.writeText(u).then(function () { toast('Link copiado.', 'ok'); }, function () { prompt('Copie o link:', u); }); };
+  el('qp-png').onclick = function () {
+    var n = q.getModuleCount(), t = Math.floor(1200 / (n + 8)), c = document.createElement('canvas'), x = c.getContext('2d'); c.width = c.height = t * (n + 8); x.fillStyle = '#fff'; x.fillRect(0, 0, c.width, c.height); x.fillStyle = '#0c2416';
+    for (var i = 0; i < n; i++) for (var j = 0; j < n; j++) if (q.isDark(i, j)) x.fillRect((j + 4) * t, (i + 4) * t, t, t);
+    var a = document.createElement('a'); a.href = c.toDataURL('image/png'); a.download = 'qr-de-presenca.png'; a.click();
+  }; openModal('modal-qrpres');
 }
 function salvarPontual() {
   if (_enviandoBanner) return toast('Espere a arte terminar de enviar.', 'err');

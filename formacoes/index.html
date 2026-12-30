@@ -55,7 +55,8 @@ var A = {
   inscrever: function (id) {
     id = id || (ins && ins.formacao.id) || new URLSearchParams(location.search).get('inscricao'); espera();
     central('dadosInscricao', [id]).then(function (r) {
-      if (!r.ok) throw new Error(r.error); ins = r; history.replaceState(null, '', '?inscricao=' + encodeURIComponent(id));
+      if (!r.ok) throw new Error(r.error); ins = r; if (r.campos.some(function (c) { return c.uso === 'presenca'; })) return telaPresenca(r);
+      history.replaceState(null, '', '?inscricao=' + encodeURIComponent(id));
       r.formacao.arteUrl = r.arteUrl; var topo = hero(r.formacao, r.arteUrl, r.vagas, r.lotada ? 'VAGAS ESGOTADAS' : r.aberta ? '' : 'INSCRIÇÕES ENCERRADAS');
       if (!r.aberta || r.lotada) return tela(topo + '<div class="cx fi"><p class="av" style="margin:0">' + (r.lotada ? 'As vagas desta formação acabaram.' : 'As inscrições desta formação não estão abertas.') + '</p></div>');
       tela(topo + '<form class="cx fi" data-f="inscrever"><h2>Faça sua inscrição</h2><p class="d">Leva menos de 1 minuto.</p>' + r.campos.map(function (c) {
@@ -76,6 +77,7 @@ var A = {
     cartaoQr(x, eu.d.nome).then(function (c) { return DIV.arquivo(c, 'QR de presenca ' + x.f.nome.normalize('NFD').replace(/[^A-Za-z0-9 ]/g, '').slice(0, 50).trim()); }).then(function (f) { var a = document.createElement('a'); a.href = URL.createObjectURL(f); a.download = f.name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(function () { URL.revokeObjectURL(a.href); }, 60000); aviso('QR baixado. Procure em Downloads ou na galeria.'); }).catch(function () { aviso('Não foi possível baixar. Tire um print desta tela.', true); }).then(function () { b.disabled = false; });
   },
   lerDeNovo: function () { tela('<div class="cx centro"><p class="grande">' + fa('qrcode') + '</p><h2>Leia de novo o QR do telão</h2><p>Abra a câmera do celular e aponte para o QR que está na tela do evento. Ele muda a cada 30 segundos.</p></div>'); },
+  outraPresenca: function () { telaPresenca(ins); },
   instalar: function () { if (instalador) instalador.prompt(); }
 };
 // Jornada em vários encontros: a escola leva ao encontro do polo dela, sem impedir a escolha de outro
@@ -136,6 +138,19 @@ function telaValidar(id, r) {
       ((r.turnos || []).length ? '<h3 style="margin:16px 0 6px">Presença registrada no evento</h3>' + r.turnos.map(function (t) { return '<p style="border-top:1px solid var(--borda);padding:9px 0"><b>' + esc(t.nome) + '</b>' + (t.sala ? ' · ' + esc(t.sala) : '') + ' · ' + esc(t.ch) + ' h' + (t.em ? '<br><span class="d">' + (t.qr ? 'Confirmada pelo participante com o QR do evento' : 'Marcada pela equipe da SEMED') + ' em ' + br(t.em) + (t.em.length > 15 ? ', às ' + t.em.slice(11, 16) : '') + '</span>' : '') + '</p>'; }).join('') : '') +
       '<p class="av a" style="margin:12px 0 0">Compare o nome, o evento e a carga horária com o certificado que você recebeu. Se algo estiver diferente, não aceite o documento e procure a SEMED.</p></div>' : '<p class="av e">' + (r.cancelado ? 'Este certificado foi cancelado pela SEMED Viseu e não vale mais.' : 'Nenhum certificado da SEMED Viseu tem este código. Confira se digitou certo.') + '</p>' : ''));
 }
+// Presença por QR fixo: preenche uma vez e a presença já fica confirmada. Sem inscrição, e-mail nem certificado
+function telaPresenca(r) {
+  var f = r.formacao, h = new Date(), hoje = h.getFullYear() + '-' + ('0' + (h.getMonth() + 1)).slice(-2) + '-' + ('0' + h.getDate()).slice(-2); history.replaceState(null, '', '?presenca=' + encodeURIComponent(f.id));
+  document.querySelector('.topo small').textContent = 'Lista de presença';
+  var topo = '<div class="cx"><h1>' + esc(f.nome) + '</h1><p class="d">' + fa('calendar-days') + ' ' + periodo(f) + (f.local ? ' · ' + esc(f.local) : '') + '</p></div>';
+  if (!r.aberta) { tela(topo + '<div class="cx centro"><p class="grande">' + fa('calendar-days') + '</p><h2>' + (hoje < f.dataInicio ? 'Ainda não é o dia do encontro' : 'A lista de presença foi encerrada') + '</h2><p>A presença só pode ser confirmada no dia ' + br(f.dataInicio) + '.</p></div>', true); return; }
+  tela(topo + '<form class="cx" data-f="presenca"><h2>Confirme sua presença</h2><p class="d">Preencha e toque no botão. Leva menos de 1 minuto.</p>' + r.campos.map(function (c) {
+        var q = c.obrigatorio ? ' required' : '', n = ' name="' + esc(c.key) + '"', v = c.key === 'cpf' ? '' : c.key === 'email' ? '' : c.key === 'secretaria' || c.key === 'escola' ? '' : '', h = '';
+        if (c.tipo === 'select' && c.opcoes && c.opcoes.length) h = c.opcoes.length > 25 ? '<input' + n + q + ' data-so list="l-' + esc(c.key) + '" autocomplete="off" value="' + (c.opcoes.indexOf(v) >= 0 ? esc(v) : '') + '" placeholder="Digite parte do nome e escolha"><datalist id="l-' + esc(c.key) + '">' + c.opcoes.map(function (o) { return '<option value="' + esc(o) + '">'; }).join('') + '</datalist>' : '<select' + n + q + '><option value="">Escolha</option>' + c.opcoes.map(function (o) { return '<option' + (v && o === v ? ' selected' : '') + '>' + esc(o) + '</option>'; }).join('') + '</select>';
+        else h = '<input' + n + q + ' value="' + esc(v) + '" ' + (c.key === 'nome' ? 'data-maiusc="1" autocomplete="name" autocapitalize="characters"' : c.tipo === 'cpf' ? 'inputmode="numeric" placeholder="000.000.000-00"' : c.tipo === 'email' ? 'type="email" autocomplete="email" autocapitalize="none"' : c.tipo === 'tel' ? 'type="tel" autocomplete="tel"' : '') + '>';
+        return '<label class="c">' + esc(c.label) + (c.obrigatorio ? '' : ' (opcional)') + h + (c.key === 'nome' ? '<small>Completo, sem abreviar.</small>' : '') + '</label>';
+      }).join('') + '<button class="bt p g">Confirmar minha presença</button><p class="d" style="margin-top:12px">Seus dados são usados pela SEMED para a lista de presença deste encontro. Nome, função, telefone e e-mail também atualizam o contato da sua escola no sistema Escola em Dia, consultado pela SEMED e pela própria escola. O CPF não vai para lá.</p></form>', true);
+}
 function conferir(id) { espera(); return central('validarCertificado', [id]).then(function (r) { telaValidar(id, r); }).catch(function (e) { telaValidar(id); aviso(e.message, true); }); }
 function aparelho() { var a = ler('formacoes_ap'); if (!a) { a = Math.random().toString(36).slice(2) + Date.now().toString(36); gravar('formacoes_ap', a); } return a; }
 function checkin(c) {
@@ -175,6 +190,17 @@ var F = {
       if (o.email && !r.pendente) { var fid = ins.formacao.id; central('meusDados', [cpf, o.email]).then(function (d) { if (!d.ok || eu.cpf !== cpf) return; eu.d = d; tMeus = Date.now(); gravar(CH, eu); var x = d.lista.find(function (y) { return y.f.id === fid; }), q = $('qrnovo'); if (x && q) q.innerHTML = '<h2>Seu QR de presença</h2>' + blocoQr(x) + '<button class="bt g" style="margin-top:10px" data-a="meus">Minhas formações e certificados</button>'; }).catch(function () {}); }
     }).catch(function (e) { ocupar(f, false); aviso(e.message, true); });
   },
+  presenca: function (f, o) {
+    if (!cpfOk(o.cpf)) return aviso('CPF inválido. Confira os números.', true);
+    if (o.nome.split(/\s+/).length < 2) return aviso('Informe o nome completo.', true);
+    if (o.telefone.replace(/\D/g, '').length < 10) return aviso('Informe o telefone com o DDD.', true);
+    var ruim = ins.campos.find(function (c) { return c.opcoes && c.opcoes.length > 25 && c.opcoes.indexOf(o[c.key]) < 0; }); if (ruim) return aviso('Escolha uma opção da lista em “' + ruim.label + '”.', true);
+    ocupar(f, true);
+    insiste('presencaDireta', [ins.formacao.id, o, aparelho()], 2).then(function (r) {
+      if (!r.ok || !r.presenca) throw new Error(r.error || 'A presença não foi gravada. Procure a equipe.');
+      tela('<div class="cx centro"><p class="grande">' + fa('circle-check') + '</p><h1>' + (r.ja ? 'Sua presença já estava confirmada' : 'Presença confirmada') + '</h1><p style="margin-top:8px"><b>' + esc(r.nome) + '</b><br>' + esc(o.secretaria || '') + '<br>' + esc(ins.formacao.nome) + '</p></div><button class="bt g" data-a="outraPresenca">Confirmar a presença de outra pessoa neste celular</button>', true);
+    }).catch(function (e) { ocupar(f, false); aviso(e.message, true); });
+  },
   meus: function (f, o) { if (!cpfOk(o.cpf)) return aviso('CPF inválido. Confira os números.', true); eu = {}; buscar(o.cpf.replace(/\D/g, ''), o.email.toLowerCase()); },
   validar: function (f, o) { conferir(o.id.toUpperCase()); },
   checkin: function (f, o) { if (!cpfOk(o.cpf)) return aviso('CPF inválido. Confira os números.', true); ocupar(f, true); confirmar(o.cpf, false, f); }
@@ -182,7 +208,7 @@ var F = {
 document.addEventListener('click', function (e) { var b = e.target.closest('[data-a]'); if (b) A[b.dataset.a](b.dataset.v, b); });
 document.addEventListener('input', function (e) { if (e.target.id === 'esc') mostrarEncontros(); });
 document.addEventListener('submit', function (e) { e.preventDefault(); F[e.target.dataset.f](e.target, form(e.target)); });
-(function () { var q = new URLSearchParams(location.search); if (q.get('c')) checkin(q.get('c')); else if (q.get('validar')) conferir(q.get('validar')); else if (q.get('inscricao')) A.inscrever(q.get('inscricao')); else if (q.get('jornada')) A.jornada(q.get('jornada')); else if (q.get('area') === 'meus') A.meus(); else A.inicio(); })();
+(function () { var q = new URLSearchParams(location.search); if (q.get('c')) checkin(q.get('c')); else if (q.get('validar')) conferir(q.get('validar')); else if (q.get('inscricao') || q.get('presenca')) A.inscrever(q.get('presenca') || q.get('inscricao')); else if (q.get('jornada')) A.jornada(q.get('jornada')); else if (q.get('area') === 'meus') A.meus(); else A.inicio(); })();
 </script>
 </body>
 </html>

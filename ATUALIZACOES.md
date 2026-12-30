@@ -2,6 +2,12 @@
 
 Toda conversa anota aqui ao terminar. Regras em `CLAUDE.md`.
 
+## 30/12/2026 13:54 · formacoes 1.7.5 e Api.gs 5.10: Presença por QR
+- Botão novo **Presença por QR**, na lista de formações: encontro **sem inscrição, sem e-mail e sem certificado**. A pessoa lê um QR **fixo** (pode ir no slide), preenche nome, CPF, telefone, e-mail, função e escola, e a presença já fica marcada. Só vale no dia do encontro. Pedido do Robson para o encontro com as escolas.
+- Por dentro: formação de 0 hora, com o campo telefone marcado `uso:'presenca'`; página `?presenca=ID` (`telaPresenca`); função pública `presencaDireta`. Não aparece em "Fazer inscrição" nem em "Minhas formações". **Não desfazer.** O QR do telão, que muda a cada 30 s, continua igual para as formações com certificado.
+- Em Participantes, **Contatos para o Escola em Dia** gera `contatos-do-encontro.csv`, **sem CPF**, quando alguém informou telefone.
+- **Falta o Robson colar** `Api.gs` 5.10 (o `Code.gs` continua 5.9). Sem ele, o botão avisa e não cria o QR. Feito pela conversa do Escola em Dia.
+
 ## 30/12/2026 00:12 · formacoes 1.7.4: imprimir todas as salas de uma vez
 - Em **Quem entra na lista**, opção "uma folha por sala" (presença e porta): cada sala começa em folha nova, com cabeçalho próprio e o nome da sala no rodapé. Presença sem sala sai numa folha "Sem sala informada". **Não desfazer.** Central não muda (5.9).
 
