@@ -2,6 +2,10 @@
 
 Toda conversa anota aqui ao terminar. Regras em `CLAUDE.md`.
 
+## 29/12/2026 23:51 · formacoes 1.7.2: folha das listas compacta
+- Altura de linha fixa (8 mm com assinatura, 7 mm sem): 18 pessoas na 1ª folha e 22 nas outras (300 pessoas = 14 folhas). Nome 12 negrito em uma linha; escola e cargo não aumentam a linha (`ajustaPapel`). Páginas numeradas.
+- Cabeçalho sem quantidade de pessoas; com turno único, o nome do turno não se repete no título. A pedido do Robson. **Não desfazer.** Central não muda (5.9).
+
 ## 29/12/2026 23:34 · formacoes 1.7.1: folha das listas
 - Listas impressas (credenciamento, presença, porta) sempre **deitadas**, nome em negrito tamanho 13 e **sempre em uma linha** (nome comprido demais diminui sozinho, `ajustaPapel`). Cabeçalho: brasão à esquerda, logo do governo à direita, "Prefeitura Municipal de Viseu" e "Secretaria Municipal de Educação" no centro. A pedido do Robson. **Não desfazer.** Central não muda (5.9).
 
