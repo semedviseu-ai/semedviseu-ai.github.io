@@ -1,7 +1,7 @@
 // Guarda o aplicativo no aparelho para abrir sem internet.
 // A cada publicação nova, a versão abaixo muda.
-var VERSAO = 'formacoes-1.7.0';
-var ARQUIVOS = ['./', 'index.html', 'equipe.html', 'painel.html', 'comum.js', 'divulga.js', 'comum.css', 'fontes.css', 'icones.css', 'config.js', 'lista.js', 'manifest.webmanifest', 'jsqr.js', 'qrcode.js', 'chart.js', 'fa-solid-900.woff2', 'dm-400.woff2', 'dm-500.woff2', 'dm-700.woff2', 'sora-700.woff2', 'logo.png', 'arte-inscricao.png', 'icone-192.png', 'icone-512.png', 'icone-180.png'];
+var VERSAO = 'formacoes-1.7.1';
+var ARQUIVOS = ['./', 'index.html', 'equipe.html', 'painel.html', 'comum.js', 'divulga.js', 'comum.css', 'fontes.css', 'icones.css', 'config.js', 'lista.js', 'manifest.webmanifest', 'jsqr.js', 'qrcode.js', 'chart.js', 'fa-solid-900.woff2', 'dm-400.woff2', 'dm-500.woff2', 'dm-700.woff2', 'sora-700.woff2', 'logo.png', 'brasao.svg', 'arte-inscricao.png', 'icone-192.png', 'icone-512.png', 'icone-180.png'];
 
 self.addEventListener('install', function (e) {
   e.waitUntil(caches.open(VERSAO).then(function (c) {

@@ -2,6 +2,9 @@
 
 Toda conversa anota aqui ao terminar. Regras em `CLAUDE.md`.
 
+## 29/12/2026 23:34 · formacoes 1.7.1: folha das listas
+- Listas impressas (credenciamento, presença, porta) sempre **deitadas**, nome em negrito tamanho 13 e **sempre em uma linha** (nome comprido demais diminui sozinho, `ajustaPapel`). Cabeçalho: brasão à esquerda, logo do governo à direita, "Prefeitura Municipal de Viseu" e "Secretaria Municipal de Educação" no centro. A pedido do Robson. **Não desfazer.** Central não muda (5.9).
+
 ## 29/12/2026 14:47 · formacoes 1.7.0 e central 5.9: credenciamento separado e salas previstas
 - **As entregas de kits da 1.6.0 foram retiradas a pedido do Robson.** Não trazer de volta.
 - **Credenciamento** é uma lista à parte (turno `CRED` na aba `Presencas`): só registra quem passou pela recepção, inclusive quem se inscreveu na hora. **Não é presença e não conta carga horária.** Liga em cada formação (coluna 23 de `Formacoes`). A lista de presença por sala é outra.
