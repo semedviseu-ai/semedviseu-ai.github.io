@@ -2,6 +2,9 @@
 
 Toda conversa anota aqui ao terminar. Regras em `CLAUDE.md`.
 
+## 30/12/2026 00:06 · formacoes 1.7.3: nome sem negrito na folha das listas
+- Nome em 12 **sem negrito**, e as outras colunas em 11, para não destoar (pedido do Robson). O resto da folha é o da 1.7.2. Central não muda (5.9).
+
 ## 29/12/2026 23:51 · formacoes 1.7.2: folha das listas compacta
 - Altura de linha fixa (8 mm com assinatura, 7 mm sem): 18 pessoas na 1ª folha e 22 nas outras (300 pessoas = 14 folhas). Nome 12 negrito em uma linha; escola e cargo não aumentam a linha (`ajustaPapel`). Páginas numeradas.
 - Cabeçalho sem quantidade de pessoas; com turno único, o nome do turno não se repete no título. A pedido do Robson. **Não desfazer.** Central não muda (5.9).
