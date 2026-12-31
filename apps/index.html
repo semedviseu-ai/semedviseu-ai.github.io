@@ -4,33 +4,76 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0b5a31">
-<title>Aplicativos - SEMED Viseu</title>
-<link rel="icon" href="/icons/icon-192.png">
+<meta name="robots" content="noindex,nofollow">
+<title>Sistemas da SEMED Viseu</title>
+<link rel="icon" href="icone-192.png"><link rel="apple-touch-icon" href="icone-192.png"><link rel="manifest" href="manifest.webmanifest">
 <link rel="stylesheet" href="/formacoes/fontes.css"><link rel="stylesheet" href="/formacoes/comum.css">
 <style>
-.ap{display:flex;align-items:center;gap:14px}.ap img{border-radius:12px;flex:none;border:1px solid var(--borda);background:#fff}.ap .t{flex:1;min-width:0}.ap .bt{flex:none}
-ol{padding-left:22px}ol li{margin-bottom:9px}
-@media(max-width:560px){.ap{flex-wrap:wrap}.ap .t{flex:1 1 60%}.ap .bt{width:100%}}
+main{max-width:1060px}section{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,460px),1fr));gap:10px;margin-bottom:8px}section h2,section .d{grid-column:1/-1;margin-bottom:0}
+.ap{display:flex;align-items:center;gap:8px;padding:0 12px 0 0;margin:0}.ir{flex:1;min-width:0;display:flex;align-items:center;gap:14px;padding:13px 0 13px 14px;text-decoration:none;color:inherit}
+.ir:hover b{text-decoration:underline}.ap img{border-radius:12px;flex:none;border:1px solid var(--borda);background:#fff}.ir .t{min-width:0}.ir b{display:block;font-size:17px;color:var(--esc)}.ir .t span{color:var(--fraco);font-size:14.5px;line-height:1.35;display:block}
+.mandar{flex:none;font-size:14px;padding:8px 12px;min-height:44px;font-weight:500}
+#q{display:block;width:100%;min-height:50px;border:1px solid #93a496;border-radius:11px;padding:10px 14px;font-size:16px;background:#fff}
+details{margin-top:14px}summary{cursor:pointer;font-weight:700;padding:14px 16px;background:#fff;border:1px solid var(--borda);border-radius:14px;color:var(--esc)}details[open] summary{margin-bottom:10px}
+ul{padding-left:22px}ul li{margin-bottom:9px}
 </style>
 </head>
 <body>
-<header class="topo"><div><span class="lg"><img src="/formacoes/logo.png" alt="SEMED Viseu"></span><b>Aplicativos</b></div></header>
+<header class="topo"><div><span class="lg"><img src="/formacoes/logo.png" alt="SEMED Viseu"></span><b>Sistemas da SEMED</b><button id="inst" hidden>Instalar</button></div></header>
 <main>
-<h1 style="margin-bottom:6px">Instalar os aplicativos</h1>
-<p class="d" style="margin-bottom:16px">Cada um fica com o seu ícone e abre na própria janela. Instale um de cada vez.</p>
-<div class="cx"><ol>
-<li>Clique em <b>Abrir para instalar</b>.</li>
-<li><b>No computador:</b> clique no ícone de instalar, no fim da barra de endereço. Se ele não aparecer, no Chrome use o menu ⋮ → <b>Transmitir, salvar e compartilhar</b> → <b>Instalar página como app</b>; no Edge, menu ⋯ → <b>Aplicativos</b> → <b>Instalar este site como um aplicativo</b>.</li>
-<li><b>No celular:</b> Android, menu ⋮ → <b>Adicionar à tela inicial</b> → <b>Instalar</b>. iPhone, abra no Safari → Compartilhar → <b>Adicionar à Tela de Início</b>.</li>
-</ol></div>
-<div class="cx ap"><img src="/icons/icon-192.png" alt="" width="56" height="56"><div class="t"><h3>Diário de Classe</h3><p class="d">Um só para todas as etapas: Educação Infantil, 1º ao 9º ano e EJA.</p></div><a class="bt p" href="/diario.html" target="_blank" rel="noopener">Abrir para instalar</a></div>
-<div class="cx ap"><img src="/monitoramento/icons/icon-192.png" alt="" width="56" height="56"><div class="t"><h3>Monitoramento Escolar</h3><p class="d">Turmas, frequência, notas, matrícula e documentos.</p></div><a class="bt p" href="/monitoramento/" target="_blank" rel="noopener">Abrir para instalar</a></div>
-<div class="cx ap"><img src="/formacoes/icone-192.png" alt="" width="56" height="56"><div class="t"><h3>Formações</h3><p class="d">Inscrição, presença, certificados e painel de gestão.</p></div><a class="bt p" href="/formacoes/" target="_blank" rel="noopener">Abrir para instalar</a></div>
-<div class="cx ap"><img src="/veiculos/icone-192.png" alt="" width="56" height="56"><div class="t"><h3>Controle de Veículo</h3><p class="d">Agenda, pedidos, viagens e abastecimento do carro.</p></div><a class="bt p" href="/veiculos/" target="_blank" rel="noopener">Abrir para instalar</a></div>
-<div class="cx ap"><img src="/arquivo/icone-192.png" alt="" width="56" height="56"><div class="t"><h3>Setor de Arquivo</h3><p class="d">Localizar pastas, pedidos e digitalização.</p></div><a class="bt p" href="/arquivo/" target="_blank" rel="noopener">Abrir para instalar</a></div>
-<div class="cx ap"><img src="/estoque/icone-192.png" alt="" width="56" height="56"><div class="t"><h3>Controle de Estoque</h3><p class="d">Notas fiscais, entregas, pedidos e patrimônio.</p></div><a class="bt p" href="/estoque/" target="_blank" rel="noopener">Abrir para instalar</a></div>
-<div class="cx ap"><img src="/contratos/icon-192.png" alt="" width="56" height="56"><div class="t"><h3>Gerador de Contratos</h3><p class="d">Contratos dos contratados da SEMED.</p></div><a class="bt p" href="/contratos/" target="_blank" rel="noopener">Abrir para instalar</a></div>
+<label for="q" class="d">Procurar um sistema</label>
+<input id="q" type="search" placeholder="Ex.: diário, veículo, formações" autocomplete="off" style="margin-top:4px">
+<section><h2>Escolas e professores</h2>
+<div class="cx ap" data-n="Escola em Dia Turmas, frequência, notas, matrícula e documentos. Escolas, técnicos e Censo."><a class="ir" href="/monitoramento/" target="_blank" rel="noopener"><img src="/monitoramento/icons/icon-192.png" alt="" width="52" height="52"><span class="t"><b>Escola em Dia</b><span>Turmas, frequência, notas, matrícula e documentos. Escolas, técnicos e Censo.</span></span></a><button class="bt mandar" data-u="/monitoramento/" data-t="Escola em Dia" aria-label="Mandar o endereço: Escola em Dia">Mandar</button></div>
+<div class="cx ap" data-n="Diário de Classe Para o professor. Um só para todas as etapas."><a class="ir" href="/diario.html" target="_blank" rel="noopener"><img src="/icons/icon-192.png" alt="" width="52" height="52"><span class="t"><b>Diário de Classe</b><span>Para o professor. Um só para todas as etapas.</span></span></a><button class="bt mandar" data-u="/diario.html" data-t="Diário de Classe" aria-label="Mandar o endereço: Diário de Classe">Mandar</button></div>
+<div class="cx ap" data-n="Diagnóstico do Ciclo Avaliação diagnóstica do 1º ao 3º ano."><a class="ir" href="/diagnostico-ciclo/" target="_blank" rel="noopener"><img src="/diagnostico-ciclo/icons/icon-192.png" alt="" width="52" height="52"><span class="t"><b>Diagnóstico do Ciclo</b><span>Avaliação diagnóstica do 1º ao 3º ano.</span></span></a><button class="bt mandar" data-u="/diagnostico-ciclo/" data-t="Diagnóstico do Ciclo" aria-label="Mandar o endereço: Diagnóstico do Ciclo">Mandar</button></div>
+</section>
+<section><h2>Formações</h2>
+<div class="cx ap" data-n="Formações Inscrição e certificados, para os participantes."><a class="ir" href="/formacoes/" target="_blank" rel="noopener"><img src="/formacoes/icone-192.png" alt="" width="52" height="52"><span class="t"><b>Formações</b><span>Inscrição e certificados, para os participantes.</span></span></a><button class="bt mandar" data-u="/formacoes/" data-t="Formações" aria-label="Mandar o endereço: Formações">Mandar</button></div>
+<div class="cx ap" data-n="Painel das Formações Criar encontros, relatórios e programas. Para a gestão."><a class="ir" href="/formacoes/painel.html" target="_blank" rel="noopener"><img src="/formacoes/icone-192.png" alt="" width="52" height="52"><span class="t"><b>Painel das Formações</b><span>Criar encontros, relatórios e programas. Para a gestão.</span></span></a><button class="bt mandar" data-u="/formacoes/painel.html" data-t="Painel das Formações" aria-label="Mandar o endereço: Painel das Formações">Mandar</button></div>
+<div class="cx ap" data-n="Presença das Formações Marcar presença no dia. Para a equipe."><a class="ir" href="/formacoes/equipe.html" target="_blank" rel="noopener"><img src="/formacoes/icone-192.png" alt="" width="52" height="52"><span class="t"><b>Presença das Formações</b><span>Marcar presença no dia. Para a equipe.</span></span></a><button class="bt mandar" data-u="/formacoes/equipe.html" data-t="Presença das Formações" aria-label="Mandar o endereço: Presença das Formações">Mandar</button></div>
+</section>
+<section><h2>Setores da SEMED</h2>
+<div class="cx ap" data-n="Controle de Veículo Agenda, pedidos, viagens e abastecimento do carro."><a class="ir" href="/veiculos/" target="_blank" rel="noopener"><img src="/veiculos/icone-192.png" alt="" width="52" height="52"><span class="t"><b>Controle de Veículo</b><span>Agenda, pedidos, viagens e abastecimento do carro.</span></span></a><button class="bt mandar" data-u="/veiculos/" data-t="Controle de Veículo" aria-label="Mandar o endereço: Controle de Veículo">Mandar</button></div>
+<div class="cx ap" data-n="Setor de Arquivo Localizar pastas, pedidos e digitalização."><a class="ir" href="/arquivo/" target="_blank" rel="noopener"><img src="/arquivo/icone-192.png" alt="" width="52" height="52"><span class="t"><b>Setor de Arquivo</b><span>Localizar pastas, pedidos e digitalização.</span></span></a><button class="bt mandar" data-u="/arquivo/" data-t="Setor de Arquivo" aria-label="Mandar o endereço: Setor de Arquivo">Mandar</button></div>
+<div class="cx ap" data-n="Controle de Estoque Notas fiscais, entregas, pedidos e patrimônio."><a class="ir" href="/estoque/" target="_blank" rel="noopener"><img src="/estoque/icone-192.png" alt="" width="52" height="52"><span class="t"><b>Controle de Estoque</b><span>Notas fiscais, entregas, pedidos e patrimônio.</span></span></a><button class="bt mandar" data-u="/estoque/" data-t="Controle de Estoque" aria-label="Mandar o endereço: Controle de Estoque">Mandar</button></div>
+<div class="cx ap" data-n="Gerador de Contratos Contratos dos contratados da SEMED."><a class="ir" href="/contratos/" target="_blank" rel="noopener"><img src="/contratos/icon-192.png" alt="" width="52" height="52"><span class="t"><b>Gerador de Contratos</b><span>Contratos dos contratados da SEMED.</span></span></a><button class="bt mandar" data-u="/contratos/" data-t="Gerador de Contratos" aria-label="Mandar o endereço: Gerador de Contratos">Mandar</button></div>
+</section>
+<p class="vazio" id="nada" hidden>Nenhum sistema com esse nome.</p>
+<details id="etapas"><summary>Diários separados por etapa</summary><section><p class="d">O professor não precisa destes: o Diário de Classe geral abre a etapa certa.</p>
+<div class="cx ap" data-n="Diário: Educação Infantil Só desta etapa."><a class="ir" href="/diario-ei/" target="_blank" rel="noopener"><img src="/diario-ei/icons/icon-192.png" alt="" width="52" height="52"><span class="t"><b>Diário: Educação Infantil</b><span>Só desta etapa.</span></span></a><button class="bt mandar" data-u="/diario-ei/" data-t="Diário: Educação Infantil" aria-label="Mandar o endereço: Diário: Educação Infantil">Mandar</button></div>
+<div class="cx ap" data-n="Diário: 1º ao 3º ano Só desta etapa."><a class="ir" href="/diario-ciclo/" target="_blank" rel="noopener"><img src="/diario-ciclo/icons/icon-192.png" alt="" width="52" height="52"><span class="t"><b>Diário: 1º ao 3º ano</b><span>Só desta etapa.</span></span></a><button class="bt mandar" data-u="/diario-ciclo/" data-t="Diário: 1º ao 3º ano" aria-label="Mandar o endereço: Diário: 1º ao 3º ano">Mandar</button></div>
+<div class="cx ap" data-n="Diário: 4º e 5º ano Só desta etapa."><a class="ir" href="/diario-45/" target="_blank" rel="noopener"><img src="/diario-45/icons/icon-192.png" alt="" width="52" height="52"><span class="t"><b>Diário: 4º e 5º ano</b><span>Só desta etapa.</span></span></a><button class="bt mandar" data-u="/diario-45/" data-t="Diário: 4º e 5º ano" aria-label="Mandar o endereço: Diário: 4º e 5º ano">Mandar</button></div>
+<div class="cx ap" data-n="Diário: 6º ao 9º ano Só desta etapa."><a class="ir" href="/diario-69/" target="_blank" rel="noopener"><img src="/diario-69/icons/icon-192.png" alt="" width="52" height="52"><span class="t"><b>Diário: 6º ao 9º ano</b><span>Só desta etapa.</span></span></a><button class="bt mandar" data-u="/diario-69/" data-t="Diário: 6º ao 9º ano" aria-label="Mandar o endereço: Diário: 6º ao 9º ano">Mandar</button></div>
+<div class="cx ap" data-n="Diário: EJA 1ª e 2ª etapa Só desta etapa."><a class="ir" href="/diario-eja/" target="_blank" rel="noopener"><img src="/diario-eja/icons/icon-192.png" alt="" width="52" height="52"><span class="t"><b>Diário: EJA 1ª e 2ª etapa</b><span>Só desta etapa.</span></span></a><button class="bt mandar" data-u="/diario-eja/" data-t="Diário: EJA 1ª e 2ª etapa" aria-label="Mandar o endereço: Diário: EJA 1ª e 2ª etapa">Mandar</button></div>
+<div class="cx ap" data-n="Diário: EJA 3ª e 4ª etapa Só desta etapa."><a class="ir" href="/diario-eja34/" target="_blank" rel="noopener"><img src="/diario-eja34/icons/icon-192.png" alt="" width="52" height="52"><span class="t"><b>Diário: EJA 3ª e 4ª etapa</b><span>Só desta etapa.</span></span></a><button class="bt mandar" data-u="/diario-eja34/" data-t="Diário: EJA 3ª e 4ª etapa" aria-label="Mandar o endereço: Diário: EJA 3ª e 4ª etapa">Mandar</button></div>
+</section></details>
+<details id="como"><summary>Como instalar no celular ou no computador</summary><div class="cx"><p style="margin-bottom:10px">Instale <b>esta página</b> e você terá um ícone só, com todos os sistemas dentro. Para instalar um sistema separado, abra-o primeiro e siga os mesmos passos.</p><ul>
+<li><b>Celular Android, no Chrome:</b> menu ⋮ → <b>Adicionar à tela inicial</b> → <b>Instalar</b>.</li>
+<li><b>iPhone, no Safari:</b> Compartilhar → <b>Adicionar à Tela de Início</b>.</li>
+<li><b>Computador, no Chrome ou no Edge:</b> clique no ícone de instalar, no fim da barra de endereço. Se ele não aparecer, no Chrome use o menu ⋮ → <b>Transmitir, salvar e compartilhar</b> → <b>Instalar página como app</b>; no Edge, menu ⋯ → <b>Aplicativos</b> → <b>Instalar este site como um aplicativo</b>.</li>
+<li><b>Firefox:</b> os sistemas funcionam, mas no computador a opção de instalar pode não aparecer. Prefira o Chrome ou o Edge.</li>
+<li><b>Vai trocar de navegador?</b> Cada um guarda os próprios dados. Antes de trocar, espere o sistema mostrar "sincronizado".</li>
+</ul></div></details>
 <p class="rod">Secretaria Municipal de Educação de Viseu - Pará</p>
 </main>
+<div id="aviso" role="status" hidden></div>
+<script>
+(function(){
+function $(s){return document.querySelector(s)}
+function norm(s){return s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase()}
+$('#q').oninput=function(){var q=norm(this.value.trim()),n=0;
+  document.querySelectorAll('.ap').forEach(function(a){var v=norm(a.dataset.n).indexOf(q)>=0;a.hidden=!v;if(v)n++});
+  document.querySelectorAll('main>section').forEach(function(s){s.hidden=!s.querySelector('.ap:not([hidden])')});
+  var e=$('#etapas');e.hidden=!e.querySelector('.ap:not([hidden])');e.open=!!q&&!e.hidden;$('#nada').hidden=n>0};
+var T;function avisa(t){var a=$('#aviso');a.textContent=t;a.hidden=false;clearTimeout(T);T=setTimeout(function(){a.hidden=true},3500)}
+document.addEventListener('click',async function(ev){var b=ev.target.closest('.mandar');if(!b)return;var u=new URL(b.dataset.u,location.origin).href;
+  if(navigator.share&&matchMedia('(pointer:coarse)').matches){try{await navigator.share({title:b.dataset.t,text:b.dataset.t+' - SEMED Viseu',url:u});return}catch(e){if(e.name==='AbortError')return}}
+  try{await navigator.clipboard.writeText(u);avisa('Endereço copiado: é só colar na conversa.')}catch(e){prompt('Copie o endereço:',u)}});
+var P=null,I=$('#inst');window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();P=e;I.hidden=false});
+I.onclick=async function(){if(!P)return;P.prompt();try{await P.userChoice}catch(e){}P=null;I.hidden=true};window.addEventListener('appinstalled',function(){I.hidden=true});
+if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(function(){});
+})();
+</script>
 </body>
 </html>

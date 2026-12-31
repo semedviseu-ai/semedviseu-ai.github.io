@@ -2,6 +2,13 @@
 
 Toda conversa anota aqui ao terminar. Regras em `CLAUDE.md`.
 
+## 31/12/2026 15:23 · Página única "Sistemas da SEMED" (/apps/) 2.0
+- O Robson pediu um lugar só para achar tudo. `/apps/` reúne todos os sistemas e os diários por etapa, com busca e botão **Mandar** (compartilha ou copia o endereço), e agora se instala como aplicativo próprio (`manifest.webmanifest`, `sw.js`, ícones).
+- "Monitoramento Escolar" virou **Escola em Dia**. O endereço `/monitoramento/` não muda.
+- Instruções de instalação com o Firefox.
+- **Ao criar um sistema novo, incluir nesta página** e subir a versão no `apps/sw.js`.
+- Por enquanto só o Robson usa a página: **não divulgar nem criar link para ela** nos outros sistemas. O endereço é público (sem senha), por isso leva `noindex`; não pôr aqui link de planilha, Drive ou Apps Script.
+
 ## 30/12/2026 23:20 — Formações 1.8.1: responsável escolar
 - Função **RESPONSÁVEL ESCOLAR** na lista de cargos, na Presença por QR e na sala dos gestores. No relatório "Escolas que ainda faltam" conta junto com a direção. **Não desfazer** (há escolas sem diretor). Presença por QR criada antes desta versão não ganha a função: é preciso criar de novo. Central não muda (Api.gs 5.12).
 
