@@ -1086,7 +1086,7 @@ var _pollingTimer         = null;   // v4.2
 var _qrAtual              = null;   // v4.4 — { url, qrImg, eventoNome, turnoNome }
 
 var CARGOS_PRESET = [
-  'PROFESSOR(A)', 'DIRETOR(A)', 'VICE DIRETOR(A)', 'COORDENADOR(A)',
+  'PROFESSOR(A)', 'DIRETOR(A)', 'RESPONSÁVEL ESCOLAR', 'VICE DIRETOR(A)', 'COORDENADOR(A)',
   'SECRETÁRIO(A) ESCOLAR', 'AUXILIAR ADMINISTRATIVO', 'ASSISTENTE SOCIAL',
   'PSICÓLOGO(A)', 'NUTRICIONISTA', 'MERENDEIRO(A)', 'VIGILANTE', 'PORTEIRO(A)'
 ];
@@ -1540,7 +1540,7 @@ function grupos() { var m = {}; S.formacoes.forEach(function(f) { if (f.grupo) m
 function pintaPolos(id, l, muda) { var c = document.getElementById(id); c.innerHTML = ''; POLOS.forEach(function(p) { var b = document.createElement('button'), on = l.indexOf(p) >= 0; b.type = 'button'; b.className = 'cargo-preset-btn' + (on ? ' on' : ''); b.setAttribute('aria-pressed', on); b.textContent = (on ? '✓ ' : '') + p; b.onclick = function() { if (on) l.splice(l.indexOf(p), 1); else l.push(p); pintaPolos(id, l, muda); if (muda) muda(); }; c.appendChild(b); }); }
 
 // ─── SALAS DO TURNO ──────────────────────────────────────
-var SALAS_PERFIL = [['Gestores', ['DIRETOR(A)','VICE DIRETOR(A)']], ['Coordenadores', ['COORDENADOR(A)']], ['Secretários escolares', ['SECRETÁRIO(A) ESCOLAR']]];
+var SALAS_PERFIL = [['Gestores', ['DIRETOR(A)','RESPONSÁVEL ESCOLAR','VICE DIRETOR(A)']], ['Coordenadores', ['COORDENADOR(A)']], ['Secretários escolares', ['SECRETÁRIO(A) ESCOLAR']]];
 var PASTAS = ['Educação Infantil', 'Ciclo de Alfabetização (1º ao 3º ano)', '4º e 5º ano', '6º ao 9º ano', 'EJA', 'Educação Especial'];
 function novaSala(nome, cargos) { return { id: 'S' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6), nome: nome || '', cargos: cargos || [] }; }
 function abreSalas(i) { _turnosList[i].aberto = !_turnosList[i].aberto; renderTurnosLista(); }
@@ -2329,7 +2329,7 @@ function salvarSoPresenca() {
           return x.key === 'secretaria' ? Object.assign({}, x, { label: 'Escola ou setor', opcoes: [], fonte: 'ESCOLAS', tipo: 'select' }) : x;
         }));
       }).getCamposFormulario(fid);
-    }).addFormacao({ nome: n, pasta: p, dataInicio: d, dataFim: d, local: el('sp-local').value.trim(), grupo: el('sp-grupo').value.trim(), vagas: 0, inscricoesAbertas: true, exibirVagas: false, aprovarManual: false, arteUrl: '', listaCargos: ['DIRETOR(A)', 'VICE DIRETOR(A)', 'COORDENADOR(A)', 'SECRETÁRIO(A) ESCOLAR', 'OUTRA FUNÇÃO'], dataInscricaoInicio: d, dataInscricaoFim: d, turnos: [{ id: 'T' + Date.now(), nome: 'Encontro', ch: 0 }] });
+    }).addFormacao({ nome: n, pasta: p, dataInicio: d, dataFim: d, local: el('sp-local').value.trim(), grupo: el('sp-grupo').value.trim(), vagas: 0, inscricoesAbertas: true, exibirVagas: false, aprovarManual: false, arteUrl: '', listaCargos: ['DIRETOR(A)', 'RESPONSÁVEL ESCOLAR', 'VICE DIRETOR(A)', 'COORDENADOR(A)', 'SECRETÁRIO(A) ESCOLAR', 'OUTRA FUNÇÃO'], dataInscricaoInicio: d, dataInscricaoFim: d, turnos: [{ id: 'T' + Date.now(), nome: 'Encontro', ch: 0 }] });
   }).catch(erro);
 }
 function qrPresenca(f) {
@@ -2369,11 +2369,11 @@ function veio(p) { return (p.turnos || []).length > 0; }
 function escolasFaltam() {
   if (!REL.escolas) return { cab: [], l: [], resumo: 'Falta colar o Api.gs 5.11 no Apps Script das Formações e implantar uma nova versão.' };
   var n = function (s) { return String(s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toUpperCase().replace(/\s+/g, ' ').trim(); }, m = {}, po = {}, v = 0;
-  REL.gente.filter(veio).forEach(function (p) { var x = m[n(p.escola)] = m[n(p.escola)] || { d: {}, c: {}, s: {}, o: {} }, c = n(p.cargo); x[/DIRET|GESTOR/.test(c) ? 'd' : /COORD/.test(c) ? 'c' : /SECRET/.test(c) ? 's' : 'o'][p.k] = 1; });
+  REL.gente.filter(veio).forEach(function (p) { var x = m[n(p.escola)] = m[n(p.escola)] || { d: {}, c: {}, s: {}, o: {} }, c = n(p.cargo); x[/COORD/.test(c) ? 'c' : /SECRET/.test(c) ? 's' : /DIRET|GESTOR|RESPONS/.test(c) ? 'd' : 'o'][p.k] = 1; });
   var q = function (o) { return Object.keys(o).length || '-'; };
   var ls = {}, fo = {}; REL.escolas.forEach(function (e) { ls[n(e.nome)] = 1; }); REL.gente.filter(veio).forEach(function (p) { if (!ls[n(p.escola)]) fo[p.escola || 'sem escola'] = 1; }); fo = Object.keys(fo).sort();
   var l = REL.escolas.map(function (e) { var x = m[n(e.nome)], a = po[e.polo || 'Sem polo'] = po[e.polo || 'Sem polo'] || [0, 0]; a[1]++; if (x) { a[0]++; v++; } return [x ? 1 : 0, e.polo || 'Sem polo', e.nome, x]; }).sort(function (a, b) { return a[1].localeCompare(b[1]) || a[0] - b[0] || a[2].localeCompare(b[2]); });
-  return { cab: ['Polo', 'Escola', 'Situação', 'Direção', 'Coordenação', 'Secretaria', 'Outros'], l: l.map(function (r) { var x = r[3]; return [r[1], r[2], x ? 'Participou' : 'FALTA'].concat(x ? [q(x.d), q(x.c), q(x.s), q(x.o)] : ['', '', '', '']); }),
+  return { cab: ['Polo', 'Escola', 'Situação', 'Direção ou responsável', 'Coordenação', 'Secretaria', 'Outros'], l: l.map(function (r) { var x = r[3]; return [r[1], r[2], x ? 'Participou' : 'FALTA'].concat(x ? [q(x.d), q(x.c), q(x.s), q(x.o)] : ['', '', '', '']); }),
     resumo: v + ' de ' + REL.escolas.length + ' escolas já participaram, em ' + REL.formacoes.length + ' encontro(s). Faltam ' + (REL.escolas.length - v) + '.', polos: 'Faltam por polo: ' + (Object.keys(po).sort().filter(function (k) { return po[k][0] < po[k][1]; }).map(function (k) { return k + ' ' + (po[k][1] - po[k][0]); }).join(' · ') || 'nenhuma') + '.' + (fo.length ? ' Atenção, há presença com nome que não está na lista de escolas: ' + fo.join('; ') + '. Confira antes de cobrar.' : '') };
 }
 function dadosRelatorio() {

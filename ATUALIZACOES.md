@@ -2,6 +2,9 @@
 
 Toda conversa anota aqui ao terminar. Regras em `CLAUDE.md`.
 
+## 30/12/2026 23:20 — Formações 1.8.1: responsável escolar
+- Função **RESPONSÁVEL ESCOLAR** na lista de cargos, na Presença por QR e na sala dos gestores. No relatório "Escolas que ainda faltam" conta junto com a direção. **Não desfazer** (há escolas sem diretor). Presença por QR criada antes desta versão não ganha a função: é preciso criar de novo. Central não muda (Api.gs 5.12).
+
 ## 30/12/2026 23:08 — Formações 1.8.0 (Api.gs 5.12): Programas
 - Tela nova **Programas** (`programas.js`): Alfabetiza Pará, Pró-LEEI, Escola das Adolescências ou outro, com ano, módulos, públicos e frequência mínima. Fica na aba `Programas` da planilha.
 - A presença é uma só. A sala (ou o turno sem salas) leva `pg = {p, m, u}` e a mesma presença conta na jornada e no programa. Turno com `sc = 1` é de encontro só do programa.
