@@ -448,6 +448,7 @@ table { border-collapse: collapse; }
       <button class="nav-item" onclick="goto('certificados')"  id="nav-certificados"><i class="fa-solid fa-certificate"></i> Emitir Certificados</button>
       <button class="nav-item" onclick="goto('emails')"        id="nav-emails"><i class="fa-solid fa-envelope-circle-check"></i> Relatório de E-mails</button>
       <button class="nav-item" onclick="goto('validar')"       id="nav-validar"><i class="fa-solid fa-magnifying-glass"></i> Validar</button>
+      <button class="nav-item" onclick="goto('programas')" id="nav-programas"><i class="fa-solid fa-layer-group"></i> Programas</button>
       <button class="nav-item" onclick="goto('relatorios')" id="nav-relatorios"><i class="fa-solid fa-chart-column"></i> Relatórios</button>
       <a class="nav-item" href="equipe.html" style="text-decoration:none"><i class="fa-solid fa-mobile-screen"></i> Presença no celular</a>
       <div class="sb-section admin-only" style="display:none">Administração</div>
@@ -686,6 +687,20 @@ table { border-collapse: collapse; }
           <button class="btn btn-primary" onclick="imprimirRelatorio()"><i class="fa-solid fa-print"></i> Imprimir ou salvar PDF</button>
         </div></div>
         <div id="rel-corpo"></div>
+      </div>
+
+      <!-- ══ PROGRAMAS ══ -->
+      <div class="section" id="sec-programas">
+        <div class="page-title"><i class="fa-solid fa-layer-group"></i> Programas</div>
+        <div class="card" style="margin-bottom:16px"><div class="card-body">
+          <p style="margin-bottom:12px;color:var(--muted)">Junta os encontros do ano de cada programa. Uma sala da jornada pode contar também para ele: a pessoa confirma uma vez e sai nas duas listas.</p>
+          <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:flex-end"><span id="pg-tem" style="display:none;flex:1 1 100%;max-width:100%"><label for="pg-sel" style="font-size:12px;font-weight:600;color:var(--muted)">Programa</label><select id="pg-sel" onchange="abrirPrograma()" style="width:100%;min-height:44px"></select></span>
+          <button class="btn btn-primary admin-only" style="display:none" onclick="criarEncontrosModulo()"><i class="fa-solid fa-calendar-days"></i> Criar encontros do módulo</button>
+          <button class="btn btn-secondary admin-only" style="display:none" onclick="aproveitarJornada()"><i class="fa-solid fa-link"></i> Aproveitar uma jornada</button>
+          <button class="btn btn-secondary admin-only" style="display:none" onclick="editarPrograma()"><i class="fa-solid fa-pen"></i> Editar</button>
+          <button class="btn btn-secondary admin-only" style="display:none" onclick="editarPrograma(true)"><i class="fa-solid fa-plus"></i> Novo programa</button></div>
+        </div></div>
+        <div id="pg-corpo"></div>
       </div>
 
       <!-- ══ VALIDAR ══ -->
@@ -960,17 +975,39 @@ table { border-collapse: collapse; }
 </div></div>
 <!-- ══ JORNADA ══ -->
 <div class="modal-ov" id="modal-jornada"><div class="modal modal-lg">
-  <div class="modal-head"><div class="modal-head-icon"><i class="fa-solid fa-layer-group"></i></div><div class="modal-head-title">Jornada em encontros</div><button class="modal-close" aria-label="Fechar" onclick="closeModal('modal-jornada')"><i class="fa-solid fa-xmark"></i></button></div>
+  <div class="modal-head"><div class="modal-head-icon"><i class="fa-solid fa-layer-group"></i></div><div class="modal-head-title" id="jo-tit">Jornada em encontros</div><button class="modal-close" aria-label="Fechar" onclick="closeModal('modal-jornada')"><i class="fa-solid fa-xmark"></i></button></div>
   <div class="modal-body">
-    <p class="alert alert-info">Preencha uma vez e o sistema cria todos os encontros, com um link só de inscrição e a mesma arte de certificado.</p>
-    <div class="form-grid"><div class="fg"><label for="jo-nome">Nome que sai no certificado *</label><input type="text" id="jo-nome" placeholder="ex: Jornada Pedagógica 2027"></div><div class="fg"><label for="jo-pasta">Pasta ou setor responsável</label><input type="text" id="jo-pasta" list="lista-pastas"></div></div>
-    <div class="form-grid"><div class="fg"><label for="jo-ch">Horas de cada turno *</label><input type="number" id="jo-ch" min="1" max="12" value="4"><div class="hint">Cada dia tem manhã e tarde.</div></div><div class="fg"><label for="jo-salas">Salas por pasta, uma por linha</label><textarea id="jo-salas" rows="6"></textarea><div class="hint">A primeira manhã é o grupão. Nos outros turnos, cada pasta tem o próprio QR. Deixe vazio para não dividir.</div></div></div>
+    <p class="alert alert-info" id="jo-aviso">Preencha uma vez e o sistema cria todos os encontros, com um link só de inscrição e a mesma arte de certificado.</p>
+    <div class="form-grid"><div class="fg" id="jo-nome-cx"><label for="jo-nome">Nome que sai no certificado *</label><input type="text" id="jo-nome" placeholder="ex: Jornada Pedagógica 2027"></div><div class="fg"><label for="jo-pasta">Pasta ou setor responsável</label><input type="text" id="jo-pasta" list="lista-pastas"></div></div>
+    <div class="form-grid"><div class="fg"><label for="jo-ch">Horas de cada turno *</label><input type="number" id="jo-ch" min="1" max="12" value="4"><div class="hint">Cada dia tem manhã e tarde.</div></div><div class="fg" id="jo-prog" style="display:none"><label for="jo-mod">Módulo *</label><select id="jo-mod" onchange="jpNome()"></select><label style="display:flex;gap:8px;align-items:center;margin-top:10px;text-transform:none;font-size:13px;letter-spacing:0"><input type="checkbox" id="jo-junto"> Primeira manhã com todos juntos</label><div class="hint" id="jo-pubs"></div></div><div class="fg" id="jo-salas-cx"><label for="jo-salas">Salas por pasta, uma por linha</label><textarea id="jo-salas" rows="6"></textarea><div class="hint">A primeira manhã é o grupão. Nos outros turnos, cada pasta tem o próprio QR. Deixe vazio para não dividir.</div></div></div>
     <div class="fg"><label>Arte da inscrição e dos e-mails (opcional)</label><input type="hidden" id="jo-arte"><div class="banner-up" data-alvo="jo-arte"></div><div class="hint">Imagem deitada, de preferência 1200 × 400. Sem arte, entra o brasão com a logo do governo.</div></div>
     <p style="font-weight:700;margin:6px 0 8px">Encontros</p><div id="jo-enc"></div>
     <button type="button" class="btn btn-secondary btn-sm" onclick="maisEncontro()"><i class="fa-solid fa-plus"></i> Adicionar encontro</button>
     <p id="jo-falta" class="hint" role="status" style="margin-top:12px"></p>
   </div>
   <div class="modal-foot"><button class="btn btn-secondary" onclick="closeModal('modal-jornada')">Cancelar</button><button class="btn btn-primary" id="jo-btn" onclick="salvarJornada()"><i class="fa-solid fa-floppy-disk"></i> Criar encontros</button></div>
+</div></div>
+<!-- ══ PROGRAMA ══ -->
+<style>#pg-sel,.aj-ln select{border:1.5px solid var(--border);border-radius:var(--rs);padding:8px 12px;font-size:14px;background:var(--white)}.pg-abas .cargo-preset-btn{min-height:38px;padding:8px 14px;font-size:13px}.pg-abas{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}.aj-ln{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:8px 0;border-bottom:1px solid var(--border)}.aj-ln span{flex:1 1 200px;font-size:14px;font-weight:600}.aj-ln select{flex:1 1 180px;min-height:44px}#aj-t{display:flex;flex-wrap:wrap;gap:8px 18px}#aj-t label{display:flex;gap:7px;align-items:center;min-height:36px;font-size:14px}#aj-t input,#jo-junto{width:18px;height:18px}</style>
+<div class="modal-ov" id="modal-programa"><div class="modal">
+  <div class="modal-head"><div class="modal-head-icon"><i class="fa-solid fa-layer-group"></i></div><div class="modal-head-title" id="pe-tit">Novo programa</div><button class="modal-close" aria-label="Fechar" onclick="closeModal('modal-programa')"><i class="fa-solid fa-xmark"></i></button></div>
+  <div class="modal-body">
+    <div class="fg" id="pe-mod-cx"><label for="pe-modelo">Começar de um modelo</label><select id="pe-modelo" onchange="usaModelo()"></select><div class="hint">Confira os módulos e os públicos com a coordenação do programa.</div></div>
+    <div class="form-grid"><div class="fg"><label for="pe-nome">Nome do programa *</label><input type="text" id="pe-nome"></div><div class="fg"><label for="pe-ano">Ano *</label><input type="number" id="pe-ano" min="2024" max="2050"></div></div>
+    <div class="form-grid"><div class="fg"><label for="pe-pol">Faz parte de qual política?</label><input type="text" id="pe-pol" list="pe-pols"><datalist id="pe-pols"><option value="Compromisso Nacional Criança Alfabetizada"><option value="Escola das Adolescências"></datalist></div><div class="fg"><label for="pe-min">Frequência mínima (%)</label><input type="number" id="pe-min" min="0" max="100"></div></div>
+    <div class="form-grid"><div class="fg"><label for="pe-mods">Módulos, um por linha *</label><textarea id="pe-mods" rows="5"></textarea></div><div class="fg"><label for="pe-pubs">Públicos, um por linha *</label><textarea id="pe-pubs" rows="5"></textarea><div class="hint">Cada público tem a própria sala e a própria lista.</div></div></div>
+  </div>
+  <div class="modal-foot"><button class="btn btn-danger btn-sm" id="pe-del" style="margin-right:auto" onclick="excluirPrograma()"><i class="fa-solid fa-trash"></i> Excluir</button><button class="btn btn-secondary" onclick="closeModal('modal-programa')">Cancelar</button><button class="btn btn-primary" id="pe-ok" onclick="salvarPrograma()"><i class="fa-solid fa-floppy-disk"></i> Salvar</button></div>
+</div></div>
+<div class="modal-ov" id="modal-aproveita"><div class="modal">
+  <div class="modal-head"><div class="modal-head-icon"><i class="fa-solid fa-link"></i></div><div class="modal-head-title">Aproveitar uma jornada</div><button class="modal-close" aria-label="Fechar" onclick="closeModal('modal-aproveita')"><i class="fa-solid fa-xmark"></i></button></div>
+  <div class="modal-body">
+    <p class="alert alert-info">Diga quais salas contam para o programa. A lista e o certificado da jornada continuam iguais, e o programa ganha a lista dele. Vale também para presenças que já foram marcadas.</p>
+    <div class="form-grid"><div class="fg"><label for="aj-f">Jornada ou encontro</label><select id="aj-f" onchange="ajPinta()"></select></div><div class="fg"><label for="aj-m">Conta como</label><select id="aj-m" onchange="ajPinta()"></select></div></div>
+    <p style="font-weight:700;margin:6px 0">Salas</p><div id="aj-s"></div>
+    <p style="font-weight:700;margin:14px 0 6px">Em quais turnos</p><div id="aj-t"></div>
+  </div>
+  <div class="modal-foot"><button class="btn btn-secondary" onclick="closeModal('modal-aproveita')">Cancelar</button><button class="btn btn-primary" id="aj-ok" onclick="salvarAproveita()"><i class="fa-solid fa-link"></i> Salvar ligação</button></div>
 </div></div>
 <!-- ══ ARTE DO CERTIFICADO ══ -->
 <div class="modal-ov" id="modal-arte"><div class="modal modal-lg">
@@ -1015,7 +1052,7 @@ table { border-collapse: collapse; }
 
 <script src="config.js"></script>
 <script src="qrcode.js"></script>
-<script src="lista.js"></script><script src="comum.js"></script><script src="qrcode.js"></script><script src="divulga.js"></script>
+<script src="lista.js"></script><script src="comum.js"></script><script src="qrcode.js"></script><script src="divulga.js"></script><script src="programas.js"></script>
 <script>
 // Liga as telas à central: cada chamada leva o acesso de quem entrou
 var PN = 'formacoes_painel', acesso = ler(PN) || {};
@@ -1098,7 +1135,7 @@ var PAGE_TITLES = {
   dashboard:'Dashboard', formacoes:'Formações', inscricoes:'Inscrições',
   participantes:'Participantes', presenca:'Registro de Presença',
   certificados:'Emissão de Certificados', emails:'Relatório de E-mails',
-  validar:'Validar Certificado', relatorios:'Relatórios', historico:'Histórico', usuarios:'Usuários',
+  validar:'Validar Certificado', relatorios:'Relatórios', programas:'Programas', historico:'Histórico', usuarios:'Usuários',
 };
 function goto(sec) {
   document.querySelectorAll('.section').forEach(function(s) { s.classList.remove('active'); });
@@ -1116,6 +1153,7 @@ function goto(sec) {
   if (sec === 'usuarios')     loadUsuarios();
   if (sec === 'emails')       carregarRelatorioEmails();
   if (sec === 'relatorios' && !REL) carregarRelatorio();
+  if (sec === 'programas') carregarProgramas();
 }
 function toggleSidebar() { document.getElementById('sidebar').classList.toggle('open'); document.getElementById('sb-overlay').classList.toggle('open'); }
 function closeSidebar()  { document.getElementById('sidebar').classList.remove('open'); document.getElementById('sb-overlay').classList.remove('open'); }
@@ -1310,7 +1348,7 @@ function renderFormacoes() {
         '<td><span class="badge badge-' + (f.status === 'Ativa' ? 'green' : 'gray') + '">' + esc(f.status) + '</span></td>' +
         '<td style="min-width:180px"><div style="display:flex;flex-wrap:wrap;gap:4px">' +
           '<button class="btn btn-secondary btn-sm" onclick="abrirFormacao(\'' + f.id + '\')"><i class="fa-solid fa-arrow-right"></i> Abrir</button>' +
-          (isAdmin ? ' <button class="btn btn-secondary btn-sm" onclick=\'openModalFormacao(' + JSON.stringify(f).replace(/'/g,"&#39;") + ')\' title="Editar" aria-label="Editar"><i class="fa-solid fa-pen"></i></button>' + (soPresenca(f) ? ' <button class="btn btn-primary btn-sm" onclick="qrPresenca(achar(\'' + f.id + '\'))"><i class="fa-solid fa-qrcode"></i> QR</button>' : ' <button class="btn btn-secondary btn-sm" onclick="abrirArte(\'' + f.id + '\')"><i class="fa-solid fa-certificate"></i> Certificado</button> <button class="btn btn-secondary btn-sm" onclick="divulgar(\'' + f.id + '\')"><i class="fa-solid fa-bullhorn"></i> Divulgar</button> <button class="btn btn-secondary btn-sm" title="Duplicar" aria-label="Duplicar" onclick="duplicarFormacao(\'' + f.id + '\')"><i class="fa-solid fa-copy"></i></button>') : '') +
+          (isAdmin ? ' <button class="btn btn-secondary btn-sm" onclick=\'openModalFormacao(' + JSON.stringify(f).replace(/'/g,"&#39;") + ')\' title="Editar" aria-label="Editar"><i class="fa-solid fa-pen"></i></button>' + (soPresenca(f) ? ' <button class="btn btn-primary btn-sm" onclick="qrPresenca(achar(\'' + f.id + '\'))"><i class="fa-solid fa-qrcode"></i> QR</button>' : (/"sc":1/.test(f.turnos || '') ? ' <span class="badge b-blue" title="O certificado sai no fim do ano">Programa</span>' : ' <button class="btn btn-secondary btn-sm" onclick="abrirArte(\'' + f.id + '\')"><i class="fa-solid fa-certificate"></i> Certificado</button>') + ' <button class="btn btn-secondary btn-sm" onclick="divulgar(\'' + f.id + '\')"><i class="fa-solid fa-bullhorn"></i> Divulgar</button> <button class="btn btn-secondary btn-sm" title="Duplicar" aria-label="Duplicar" onclick="duplicarFormacao(\'' + f.id + '\')"><i class="fa-solid fa-copy"></i></button>') : '') +
         '</div></td></tr>';
     }).join('');
   } catch(err) {
@@ -1371,7 +1409,7 @@ function openModalFormacao(f) {
   onSecLabelChange();
   var turnos = [];
   if (isEdit && f.turnos) { try { turnos = JSON.parse(f.turnos); } catch(e) {} }
-  turnos = turnos.map(function(t, i) { return { id: t.id || ('T' + i), nome: t.nome, ch: Number(t.ch) === 0 && t.ch !== '' ? 0 : Number(t.ch) || 4, salas: t.salas || [] }; });
+  turnos = turnos.map(function(t, i) { return { id: t.id || ('T' + i), nome: t.nome, ch: Number(t.ch) === 0 && t.ch !== '' ? 0 : Number(t.ch) || 4, salas: t.salas || [], pg: t.pg, sc: t.sc }; });
   initTurnosEditor(turnos);
   document.getElementById('mf-del-btn').style.display = (isEdit && S.user && S.user.perfil === 'admin') ? '' : 'none';
   resetBtn('mf-save-btn');
@@ -1393,7 +1431,7 @@ function salvarFormacao() {
   var nome    = document.getElementById('mf-nome').value.trim();
   var dataIni = document.getElementById('mf-data-inicio').value;
   if (!nome || !dataIni) { _busy = false; toast('Preencha nome e data de início.', 'err'); return; }
-  var turnosValidos = _turnosList.filter(function(t) { return t.nome.trim(); }).map(function(t) { var x = { id: t.id, nome: t.nome.trim(), ch: t.ch }, s = (t.salas || []).filter(function(y) { return y.nome.trim(); }); if (s.length) x.salas = s; return x; });
+  var turnosValidos = _turnosList.filter(function(t) { return t.nome.trim(); }).map(function(t) { var x = { id: t.id, nome: t.nome.trim(), ch: t.ch }, s = (t.salas || []).filter(function(y) { return y.nome.trim(); }); if (s.length) x.salas = s; else if (t.pg) x.pg = t.pg; if (t.sc) x.sc = 1; return x; });   // pg e sc: ligação com o programa
   if (!turnosValidos.length) { _busy = false; toast('Adicione ao menos um turno.', 'err'); return; }
   if (JSON.stringify(turnosValidos).length > 45000) { _busy = false; toast('As listas de nomes das salas ficaram grandes demais. Cole os CPFs no lugar dos nomes ou use Definir salas, na Presença.', 'err'); return; }
   var payload = {
@@ -1479,6 +1517,7 @@ function renderTurnosLista() {
     });
     gerarHtml += '</div>';
   }
+  if (PG.lista === null && _turnosList.some(function(t) { return t.pg || (t.salas || []).some(function(s) { return s.pg; }); })) { PG.lista = []; pgCarregarLista(renderTurnosLista); }
   if (!_turnosList.length) { cont.innerHTML = gerarHtml + '<p style="font-size:12px;color:var(--muted);font-style:italic">Nenhum turno adicionado. Clique em "+ Adicionar Turno".</p>'; return; }
   cont.innerHTML = gerarHtml + _turnosList.map(function(t, i) {
     var diasOpts = dias.map(function(d) { return '<option value="' + d.label + '"' + (t.nome && t.nome.includes(d.label) ? ' selected' : '') + '>' + d.label + '</option>'; }).join('');
@@ -1490,7 +1529,7 @@ function renderTurnosLista() {
       '<input type="number" value="' + (t.ch === 0 ? 0 : t.ch || 4) + '" min="0" max="24" oninput="_turnosList[' + i + '].ch=Number(this.value)||0" style="width:70px;border:1px solid var(--border);border-radius:6px;padding:6px 8px;font-size:13px;min-height:36px">' +
       '<span style="font-size:11px;color:var(--muted);white-space:nowrap">h</span>' +
       '<button type="button" class="btn btn-secondary btn-sm" onclick="abreSalas(' + i + ')" aria-expanded="' + !!t.aberto + '"><i class="fa-solid fa-door-open"></i> Salas' + (ns ? ' (' + ns + ')' : '') + '</button>' +
-      '<button type="button" class="btn btn-danger btn-sm" title="Remover turno" aria-label="Remover turno" onclick="removeTurnoRow(' + i + ')"><i class="fa-solid fa-trash"></i></button></div>' + (t.aberto ? htmlSalas(t, i) : '') + '</div>';
+      '<button type="button" class="btn btn-danger btn-sm" title="Remover turno" aria-label="Remover turno" onclick="removeTurnoRow(' + i + ')"><i class="fa-solid fa-trash"></i></button></div>' + ((t.salas || []).length ? '' : pgRotulo(t.pg)) + (t.aberto ? htmlSalas(t, i) : '') + '</div>';
   }).join('');
 }
 
@@ -1526,7 +1565,7 @@ function htmlSalas(t, i) {
   var ant = _turnosList.slice(0, i).reverse().find(function(x) { return (x.salas || []).length; });
   return '<div style="margin-top:10px"><p style="font-size:12px;color:var(--muted);margin-bottom:6px">' + ((t.salas || []).length ? 'Diga quem vai para cada sala pelo cargo, por uma lista de nomes, ou deixe para definir na hora. Nada disso aparece na inscrição. A sala prevista só avisa: a pessoa pode ficar em outra.' : 'Sem salas, todos ficam juntos neste turno (grupão).') + '</p>' +
     (t.salas || []).map(function(s, k) {
-      return '<div class="sala-ln"><input type="text" value="' + esc(s.nome) + '" placeholder="Nome da sala ou da pasta" aria-label="Nome da sala" oninput="_turnosList[' + i + '].salas[' + k + '].nome=this.value"><button type="button" class="btn btn-secondary btn-sm" aria-label="Remover sala" onclick="_turnosList[' + i + '].salas.splice(' + k + ',1);renderTurnosLista()"><i class="fa-solid fa-xmark"></i></button>' +
+      return '<div class="sala-ln"><input type="text" value="' + esc(s.nome) + '" placeholder="Nome da sala ou da pasta" aria-label="Nome da sala" oninput="_turnosList[' + i + '].salas[' + k + '].nome=this.value"><button type="button" class="btn btn-secondary btn-sm" aria-label="Remover sala" onclick="_turnosList[' + i + '].salas.splice(' + k + ',1);renderTurnosLista()"><i class="fa-solid fa-xmark"></i></button>' + pgRotulo(s.pg) +
         '<div style="flex-basis:100%;display:flex;flex-wrap:wrap;gap:5px">' + _cargosList.map(function(c, z) { var on = s.cargos.indexOf(c) >= 0; return '<button type="button" class="cargo-preset-btn' + (on ? ' on' : '') + '" aria-pressed="' + on + '" onclick="cargoSala(' + i + ',' + k + ',' + z + ')">' + (on ? '✓ ' : '') + esc(c) + '</button>'; }).join('') + '</div>' + (central59() ? '<div style="flex-basis:100%;display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:12px;color:var(--muted)"><label style="display:flex;gap:6px;align-items:center">Lugares<input type="number" min="0" value="' + (s.vagas || '') + '" placeholder="livre" style="flex:none;width:76px" oninput="_turnosList[' + i + '].salas[' + k + '].vagas=Number(this.value)||0"></label><button type="button" class="cargo-preset-btn" onclick="abreNomes(' + i + ',' + k + ')"><i class="fa-solid fa-users"></i> <span id="qt-' + i + '-' + k + '">' + rotNomes(s) + '</span></button></div><div id="nm-' + i + '-' + k + '" hidden style="flex-basis:100%"><textarea rows="5" style="width:100%" aria-label="Pessoas desta sala" placeholder="Um nome completo ou CPF por linha" onchange="nomesSala(' + i + ',' + k + ',this.value)">' + esc((s.nomes || []).join('\n')) + '</textarea><div class="hint">Pode colar do Excel. O nome precisa estar igual ao da inscrição; com o CPF não há erro.</div></div>' : '') + '</div>';
     }).join('') + (central59() ? '<div id="cl-' + i + '" hidden style="margin-top:8px"><textarea rows="6" style="width:100%" aria-label="Lista de pessoas e salas" placeholder="Cole duas colunas do Excel: nome ou CPF, e sala"></textarea><div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:6px"><button type="button" class="btn btn-primary btn-sm" onclick="usarLista(' + i + ')">Usar esta lista</button><label class="btn btn-secondary btn-sm" style="cursor:pointer">Abrir arquivo CSV<input type="file" accept=".csv,.txt" hidden onchange="arqLista(' + i + ',this)"></label></div></div>' : '') +
     '<div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:8px"><button type="button" class="cargo-preset-btn" onclick="porSalas(' + i + ',\'nova\')">+ Sala</button><button type="button" class="cargo-preset-btn" onclick="porSalas(' + i + ',\'perfil\')">+ Por perfil (gestores, coordenadores, secretários)</button><button type="button" class="cargo-preset-btn" onclick="porSalas(' + i + ',\'pasta\')">+ Por pasta</button>' + (central59() ? '<button type="button" class="cargo-preset-btn" onclick="abreColar(' + i + ')">+ Colar lista com nome e sala</button>' : '') + (ant ? '<button type="button" class="cargo-preset-btn" onclick="porSalas(' + i + ',\'igual\')">Copiar do turno anterior</button>' : '') + '</div></div>';
@@ -1540,7 +1579,7 @@ function porSalas(i, tipo) {
   if (tipo === 'nova') l.push(novaSala());
   if (tipo === 'pasta') PASTAS.forEach(function(p) { l.push(novaSala(p)); });
   if (tipo === 'perfil') SALAS_PERFIL.forEach(function(p) { p[1].forEach(addCargoTag); l.push(novaSala(p[0], p[1].slice())); });
-  if (tipo === 'igual') { var a = _turnosList.slice(0, i).reverse().find(function(x) { return (x.salas || []).length; }); t.salas = a.salas.map(function(s) { var n = novaSala(s.nome, s.cargos.slice()); if (s.vagas) n.vagas = s.vagas; if (s.nomes) n.nomes = s.nomes.slice(); return n; }); }
+  if (tipo === 'igual') { var a = _turnosList.slice(0, i).reverse().find(function(x) { return (x.salas || []).length; }); t.salas = a.salas.map(function(s) { var n = novaSala(s.nome, s.cargos.slice()); if (s.vagas) n.vagas = s.vagas; if (s.pg) n.pg = Object.assign({}, s.pg); if (s.nomes) n.nomes = s.nomes.slice(); return n; }); }
   renderTurnosLista();
 }
 
@@ -2240,7 +2279,8 @@ function duplicarFormacao(id) {
   ['mf-data-inicio', 'mf-data-fim', 'mf-insc-inicio', 'mf-insc-fim'].forEach(function (x) { el(x).value = ''; });
   _turnosList.forEach(function (t, i) { t.id = 'T' + Date.now() + i; t.nome = t.nome.replace(/^\S+ \d\d\/\d\d — /, ''); (t.salas || []).forEach(function (s) { s.id = novaSala().id; delete s.nomes; }); }); renderTurnosLista(); el('mf-nome').focus(); toast('Mude o nome, as datas e confira os turnos.', 'inf');
 }
-function abrirJornada() { el('jo-arte').value = ''; pintaBanner('jo-arte'); el('jo-nome').value = el('jo-pasta').value = ''; el('jo-ch').value = 4; el('jo-salas').value = PASTAS.join('\n'); _enc = []; for (var i = 0; i < 5; i++) _enc.push({ ini: '', fim: '', local: '', polos: [] }); pintaEnc(); openModal('modal-jornada'); }
+var JO_AVISO = '';
+function abrirJornada() { _jp = null; JO_AVISO = JO_AVISO || el('jo-aviso').textContent; el('jo-aviso').textContent = JO_AVISO; el('jo-tit').textContent = 'Jornada em encontros'; el('jo-nome-cx').style.display = el('jo-salas-cx').style.display = ''; el('jo-prog').style.display = 'none'; el('jo-arte').value = ''; pintaBanner('jo-arte'); el('jo-nome').value = el('jo-pasta').value = ''; el('jo-ch').value = 4; el('jo-salas').value = PASTAS.join('\n'); _enc = []; for (var i = 0; i < 5; i++) _enc.push({ ini: '', fim: '', local: '', polos: [] }); pintaEnc(); openModal('modal-jornada'); }
 function maisEncontro() { _enc.push({ ini: '', fim: '', local: '', polos: [] }); pintaEnc(); }
 function pintaEnc() {
   el('jo-enc').innerHTML = _enc.map(function (e, i) { return '<fieldset style="border:1px solid var(--border);border-radius:10px;padding:10px 12px;margin-bottom:10px;min-width:0"><legend style="font-weight:700;font-size:13px;padding:0 6px">' + (i + 1) + 'º encontro</legend><div class="form-grid-3"><div class="fg"><label>Primeiro dia</label><input type="date" id="je-i' + i + '" value="' + e.ini + '" onchange="diaEnc(' + i + ',this.value)"></div><div class="fg"><label>Último dia</label><input type="date" id="je-f' + i + '" value="' + e.fim + '" onchange="_enc[' + i + '].fim=this.value"></div><div class="fg"><label>Local</label><input type="text" value="' + esc(e.local) + '" oninput="_enc[' + i + '].local=this.value"></div></div><p style="font-size:12px;color:var(--muted);margin-bottom:6px">Polos deste encontro (pode marcar vários)</p><div style="display:flex;gap:8px;align-items:flex-end"><div id="je-p' + i + '" style="display:flex;flex-wrap:wrap;gap:6px;flex:1"></div>' + (_enc.length > 1 ? '<button type="button" class="btn btn-danger btn-sm" aria-label="Remover o ' + (i + 1) + 'º encontro" onclick="_enc.splice(' + i + ',1);pintaEnc()"><i class="fa-solid fa-trash"></i></button>' : '') + '</div></fieldset>'; }).join('');
@@ -2254,12 +2294,12 @@ function salvarJornada() {
   var n = el('jo-nome').value.trim(), ch = Number(el('jo-ch').value), nomes = el('jo-salas').value.split('\n').map(function (x) { return x.trim(); }).filter(Boolean), l = _enc.filter(function (e) { return e.ini; });
   if (!n || !(ch > 0)) return toast('Informe o nome da jornada e as horas de cada turno.', 'err'); if (!l.length) return toast('Informe a data de pelo menos um encontro.', 'err');
   if (l.some(function (e) { return !e.fim || e.fim < e.ini || somaDia(e.ini, 9) < e.fim; })) return toast('Confira as datas: cada encontro pode ter até 10 dias.', 'err');
-  if (grupos().indexOf(n) >= 0) return toast('Já existe uma jornada com esse nome.', 'err');
+  if (grupos().indexOf(n) >= 0) return toast(_jp ? 'Este módulo já tem encontros criados. Para acrescentar um, duplique um deles na lista de formações.' : 'Já existe uma jornada com esse nome.', 'err');
   l.sort(function (a, b) { return a.ini < b.ini ? -1 : 1; }); var b = el('jo-btn'), t = b.innerHTML, feitos = 0, prim = ''; b.disabled = true;
-  function fim(e) { b.disabled = false; b.innerHTML = t; loadInitData(); loadDashboard(); if (e) { closeModal('modal-jornada'); return toast(feitos + ' encontro(s) criados. Parou por: ' + (e.message || e) + '. Crie o resto duplicando um deles.', 'err'); } closeModal('modal-jornada'); formacaoPronta(prim, n + ' (' + feitos + ' encontros)'); }
+  function fim(e) { b.disabled = false; b.innerHTML = t; loadInitData(); loadDashboard(); if (e) { closeModal('modal-jornada'); return toast(feitos + ' encontro(s) criados. Parou por: ' + (e.message || e) + '. Crie o resto duplicando um deles.', 'err'); } closeModal('modal-jornada'); if (_jp) { toast(feitos + ' encontro(s) criados.', 'ok'); return abrirPrograma(); } formacaoPronta(prim, n + ' (' + feitos + ' encontros)'); }
   (function passo(i) {
     if (i >= l.length) return fim(); b.innerHTML = '<i class="fa-solid fa-circle-notch fa-spin"></i> Criando ' + (i + 1) + ' de ' + l.length + '…';
-    var e = l[i], ts = [], k = 0; for (var d = e.ini; d <= e.fim; d = somaDia(d, 1)) ['Manhã', 'Tarde'].forEach(function (p) { var x = { id: 'T' + Date.now().toString(36) + i + 'x' + k, nome: d.slice(8) + '/' + d.slice(5, 7) + ' — ' + p, ch: ch }; if (k++ && nomes.length) x.salas = nomes.map(function (s) { return novaSala(s); }); ts.push(x); });
+    var e = l[i], ts = [], k = 0; for (var d = e.ini; d <= e.fim; d = somaDia(d, 1)) ['Manhã', 'Tarde'].forEach(function (p) { var x = { id: 'T' + Date.now().toString(36) + i + 'x' + k, nome: d.slice(8) + '/' + d.slice(5, 7) + ' — ' + p, ch: ch }; if (_jp) { jpTurno(x, k++); } else if (k++ && nomes.length) x.salas = nomes.map(function (s) { return novaSala(s); }); ts.push(x); });
     google.script.run.withSuccessHandler(function (r) { if (!r.ok) return fim(r.error); feitos++; prim = prim || r.id; ajustarCampos(r.id, 'Escola ou setor', []); passo(i + 1); }).withFailureHandler(fim)
       .addFormacao({ nome: n + ' — ' + (i + 1) + 'º encontro', grupo: n, polos: e.polos, pasta: el('jo-pasta').value.trim(), dataInicio: e.ini, dataFim: e.fim, local: e.local.trim(), vagas: 0, inscricoesAbertas: true, exibirVagas: false, aprovarManual: false, arteUrl: el('jo-arte').value, listaCargos: CARGOS_PRESET.slice(), dataInscricaoFim: e.fim, turnos: ts });
   })(0);

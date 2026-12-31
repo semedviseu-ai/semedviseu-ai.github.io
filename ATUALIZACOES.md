@@ -2,6 +2,14 @@
 
 Toda conversa anota aqui ao terminar. Regras em `CLAUDE.md`.
 
+## 30/12/2026 23:08 — Formações 1.8.0 (Api.gs 5.12): Programas
+- Tela nova **Programas** (`programas.js`): Alfabetiza Pará, Pró-LEEI, Escola das Adolescências ou outro, com ano, módulos, públicos e frequência mínima. Fica na aba `Programas` da planilha.
+- A presença é uma só. A sala (ou o turno sem salas) leva `pg = {p, m, u}` e a mesma presença conta na jornada e no programa. Turno com `sc = 1` é de encontro só do programa.
+- **Decisão do Robson:** a lista da jornada e a do programa são separadas; agora só a jornada emite certificado. O do programa sai no fim do ano, depois de todos os módulos (ainda a fazer).
+- Cria os encontros do módulo de uma vez, com uma sala por público; "Aproveitar uma jornada" liga salas já criadas.
+- **Não desfazer:** o editor de formação precisa manter `pg` e `sc` ao salvar; `emitir_` recusa turno com `sc`.
+- O Api.gs 5.12 substitui o 5.10 e o 5.11. O Code.gs continua 5.9.
+
 ## 30/12/2026 14:35 — Formações 1.7.6 (Api.gs 5.11)
 - Relatórios contam como presente quem tem turno marcado, e não quem tem carga horária (a presença por QR tem 0 hora).
 - Novo relatório "Escolas que ainda faltam", por polo, somando os encontros da mesma série; avisa quando há presença com nome fora da lista de escolas.
