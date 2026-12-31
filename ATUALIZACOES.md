@@ -2,6 +2,10 @@
 
 Toda conversa anota aqui ao terminar. Regras em `CLAUDE.md`.
 
+## 31/12/2026 15:32 · Sistemas da SEMED (/apps/) 2.1
+- Cada sistema mostra o que é e quem usa. O botão **Mandar** leva essa explicação junto com o endereço. Sistema novo entra com os dois textos (`data-d` e "Quem usa").
+- O Diagnóstico do Ciclo continua na página, por decisão do Robson.
+
 ## 31/12/2026 15:23 · Página única "Sistemas da SEMED" (/apps/) 2.0
 - O Robson pediu um lugar só para achar tudo. `/apps/` reúne todos os sistemas e os diários por etapa, com busca e botão **Mandar** (compartilha ou copia o endereço), e agora se instala como aplicativo próprio (`manifest.webmanifest`, `sw.js`, ícones).
 - "Monitoramento Escolar" virou **Escola em Dia**. O endereço `/monitoramento/` não muda.
