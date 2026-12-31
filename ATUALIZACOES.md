@@ -9,6 +9,7 @@ Toda conversa anota aqui ao terminar. Regras em `CLAUDE.md`.
 - Cria os encontros do módulo de uma vez, com uma sala por público; "Aproveitar uma jornada" liga salas já criadas.
 - **Não desfazer:** o editor de formação precisa manter `pg` e `sc` ao salvar; `emitir_` recusa turno com `sc`.
 - O Api.gs 5.12 substitui o 5.10 e o 5.11. O Code.gs continua 5.9.
+- `Api.gs` 5.12 colado (conferido, igual) e implantado em 30/12 à noite, conforme o Robson.
 
 ## 30/12/2026 14:35 — Formações 1.7.6 (Api.gs 5.11)
 - Relatórios contam como presente quem tem turno marcado, e não quem tem carga horária (a presença por QR tem 0 hora).
