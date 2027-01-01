@@ -2,6 +2,12 @@
 
 Toda conversa anota aqui ao terminar. Regras em `CLAUDE.md`.
 
+## 01/01/2027 · Ícones novos em todos os sistemas
+- Sistemas da SEMED (/apps/) 2.2, Diário de Classe 1.5.1, Formações 1.8.4, Arquivo 1.0.4, Estoque 1.0.3 e Veículo 1.1.6. Cada diário, o Escola em Dia, o Diagnóstico do Ciclo e os Contratos também trocaram, nos próprios repositórios.
+- Cada sistema tem um desenho só dele, pedido do Robson. Painel e Presença das Formações têm ícone próprio (`icone-painel-192`, `icone-equipe-192`), mas continuam no mesmo aplicativo das Formações. **Não desfazer.**
+- Os `manifest` e a página /apps/ usam `?v=2` no endereço do ícone para o aparelho perceber a troca. Se trocar um ícone de novo, suba esse número.
+- `icone-maskable-512` é o desenho com margem, para o Android recortar; `icone-180` é o do iPhone, sem transparência. O ícone da página /apps/ não mudou.
+
 ## 31/12/2026 22:00 · Formações 1.8.3 · arte na página de Presença por QR
 - A página da lista de presença (Presença por QR, sem inscrição) agora mostra a **arte do encontro**, quando a formação tem arte própria. Sem arte própria, continua como era. O Apps Script não mudou.
 
