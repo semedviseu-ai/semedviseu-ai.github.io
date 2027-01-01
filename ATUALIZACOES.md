@@ -2,6 +2,9 @@
 
 Toda conversa anota aqui ao terminar. Regras em `CLAUDE.md`.
 
+## 31/12/2026 22:00 · Formações 1.8.3 · arte na página de Presença por QR
+- A página da lista de presença (Presença por QR, sem inscrição) agora mostra a **arte do encontro**, quando a formação tem arte própria. Sem arte própria, continua como era. O Apps Script não mudou.
+
 ## 31/12/2026 15:53 — Formações 1.8.2: link por sala e lista de inscritos por sala
 - **Links por sala** (Painel → Presença), opcional, a pedido do Robson: `equipe.html#EVENTO.TURNO~SALA.sala`. O formador entra com o próprio usuário e cai na sala, no turno de agora, e continua nela ao trocar de turno. As outras salas seguem disponíveis. **Não desfazer:** o endereço só é limpo depois que a pessoa entra.
 - **Listas para imprimir:** opções "Inscritos", por sala ou uma folha por sala, com assinatura e uma folha à parte para quem está sem sala. Antes da primeira presença, já vem escolhida.
